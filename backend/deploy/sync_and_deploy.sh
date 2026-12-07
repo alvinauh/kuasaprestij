@@ -22,7 +22,8 @@ set -euo pipefail
 
 BACKEND_SRC="/root/kuasaprestij"
 FRONTEND_SRC="/root/frontend/learn-play-shine-96"
-MONOREPO="/root/kuasaprestij-monorepo"
+MONOREPO="/tmp/kuasaprestij-monorepo-clone"   # throwaway: cloned fresh each run, deleted on exit
+MONOREPO_REMOTE="git@github.com:alvinauh/kuasaprestij.git"
 SCRATCH="/tmp/cloudrun-deploy-scratch"
 FRONTEND_SCRATCH="/tmp/cloudrun-frontend-deploy-scratch"
 
@@ -85,6 +86,12 @@ FRONTEND_EXCLUDES=(
   --exclude='.env.*'
   --exclude='*.log'
 )
+
+# ── Step 0: fresh clone of the monorepo (no persistent copy to drift) ─────────
+trap 'rm -rf "$MONOREPO" "$SCRATCH" "$FRONTEND_SCRATCH"' EXIT
+rm -rf "$MONOREPO"
+echo "==> [0/4] Cloning monorepo..."
+git clone -q --branch main "$MONOREPO_REMOTE" "$MONOREPO"
 
 # ── Step 1: Sync backend → monorepo/backend/ ──────────────────────────────────
 echo "==> [1/4] Syncing backend to monorepo..."

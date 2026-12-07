@@ -90,7 +90,7 @@ curl http://localhost:8000/docs
 - LLM provider cooldown: on 429, `llm_client.py` marks the provider cooling for 65s and immediately fails over. When ALL providers cool, it sleeps until earliest recovery — no call ever silently fails.
 - `isinstance(data, list)` guard in `parse_llm_json` (`schemas/assessment.py`) unwraps list-wrapped JSON responses — LLMs occasionally return `[{...}]` instead of `{...}`.
 - `agent_traces` table must be applied in Supabase SQL Editor (`schema/agent_traces.sql`) before telemetry writes succeed.
-- **The monorepo is a mirror of the VPS.** `deploy/sync_and_deploy.sh` rsyncs `/root/kuasaprestij` → `backend/` and `/root/frontend/learn-play-shine-96` → `frontend/` with `--delete`. Edit the VPS folders first; anything that exists only in this repo is erased by the next sync. The VPS can be ahead of GitHub (check with `find … -newermt <last sync time>`).
+- **The monorepo is a mirror of the VPS and has no persistent copy (since 2026-12-07).** `deploy/sync_and_deploy.sh` clones it fresh to /tmp, rsyncs `/root/kuasaprestij` → `backend/` and `/root/frontend/learn-play-shine-96` → `frontend/` with `--delete`. Edit the VPS folders first; anything that exists only in this repo is erased by the next sync. The VPS can be ahead of GitHub (check with `find … -newermt <last sync time>`).
 - **Domain: `skor.space`** (API `https://api.skor.space`). `kuasa.tech` expired in Oct 2026. Public ports 80/443 are the thesissifu project's Caddy (`/root/thesissifu_project/Caddyfile`); Skor's nginx listens on 8443 (TLS) and 8445 (plain HTTP, path-routed to :8001 / :3000). Supabase Site URL and Redirect URLs must list the current domains.
 
 ## graphify
