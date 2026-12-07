@@ -162,6 +162,11 @@ def deterministic_issues(q: Dict[str, Any], subject: str = "", topic: str = "", 
     # A language-medium subject's item must be written in that language (older cache rows were generated in English for BM).
     if "melayu" in subj and _looks_english(f"{stim} {stem} {' '.join(opts)}"):
         issues.append("Bahasa Melayu item is written in English")
+    body = f"{stim} {stem} {' '.join(opts)}"
+    if "inggeris" in subj and _looks_malay(body):
+        issues.append("Bahasa Inggeris item is written in Malay")
+    if any(k in subj for k in _CHINESE_SUBJECTS) and not _CJK.search(body) and (_looks_english(body) or _looks_malay(body)):
+        issues.append("Bahasa Cina item is not written in Chinese")
     return issues
 
 
@@ -176,6 +181,15 @@ def _looks_english(text: str) -> bool:
     en = sum(w in _EN_COMMON for w in words) / len(words)
     ms = sum(w in _MS_COMMON for w in words) / len(words)
     return en > 0.12 and en > 2 * ms
+
+
+def _looks_malay(text: str) -> bool:
+    words = re.findall(r"[a-zA-Z']+", text.lower())
+    if len(words) < 8:
+        return False
+    en = sum(w in _EN_COMMON for w in words) / len(words)
+    ms = sum(w in _MS_COMMON for w in words) / len(words)
+    return ms > 0.07 and ms > 2 * en
 
 
 class _Review(BaseModel):

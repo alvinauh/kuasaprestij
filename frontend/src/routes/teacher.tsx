@@ -1,4 +1,5 @@
 import { toast } from "sonner";
+import { ProctorReport } from "@/components/teacher/ProctorReport";
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import {
@@ -692,6 +693,7 @@ function StudentDiagnosticCard({
 
       {expanded && (
         <div className="px-4 pb-4 space-y-3 border-t border-border/60">
+          <div className="pt-3"><ProctorReport studentId={student.student_id} /></div>
           {/* Topic breakdown */}
           <div className="pt-3 space-y-1.5">
             {student.topics.map((t, idx) => (

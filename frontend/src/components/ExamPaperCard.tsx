@@ -257,6 +257,7 @@ export function ExamPaperCard({
                   )}
                 </div>
                 <Textarea
+  spellCheck={false} autoComplete="off" autoCorrect="off" autoCapitalize="off"
                   value={subPartAnswers[part.label] ?? ""}
                   onChange={(e) =>
                     setSubPartAnswers((prev) => ({ ...prev, [part.label]: e.target.value }))
@@ -292,6 +293,7 @@ export function ExamPaperCard({
         {qt === "short_answer" && (session.sub_parts?.length ?? 0) === 0 && (
           <div className="space-y-3">
             <Textarea
+  spellCheck={false} autoComplete="off" autoCorrect="off" autoCapitalize="off"
               value={textAnswer}
               onChange={(e) => setTextAnswer(e.target.value)}
               disabled={!!feedback || submittingText}
@@ -320,6 +322,7 @@ export function ExamPaperCard({
           <div className="space-y-3">
             <div className="relative">
               <Textarea
+  spellCheck={false} autoComplete="off" autoCorrect="off" autoCapitalize="off"
                 value={textAnswer}
                 onChange={(e) => setTextAnswer(e.target.value)}
                 disabled={!!feedback || submittingText}

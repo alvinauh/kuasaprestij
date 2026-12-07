@@ -11,7 +11,7 @@ export function ProfileBanner({ banner, avatar, name, score }: Props) {
   const bannerDef = BANNERS.find((b) => b.key === banner) ?? BANNERS[0];
 
   return (
-    <div className="relative w-full" style={{ height: 120 }}>
+    <div className="dark relative w-full" style={{ height: 120 }}>
       {/* Gradient background */}
       <div
         className="absolute inset-0 rounded-t-xl"

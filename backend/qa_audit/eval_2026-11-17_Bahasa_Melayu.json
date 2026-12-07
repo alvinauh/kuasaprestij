@@ -1,0 +1,328 @@
+{
+ "questions": [
+  {
+   "row_id": "eab61baf-3ba0-4d6d-9eab-6584c4c4023c",
+   "subject": "Bahasa Melayu",
+   "topic": "Warisan Bangsa dan Negara",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "Malaysia merupakan sebuah negara yang kaya dengan pelbagai warisan budaya yang telah diwarisi turun-temurun sejak zaman berzaman. Namun, arus pemodenan dan pengaruh budaya asing menyebabkan generasi muda semakin kurang mengenali warisan bangsa dan negara sendiri.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 Bahagian B (Karangan berformat / soalan esei) - specifically the stimulus-based 'pendapat anda' sub-items, though this reads more like a Bahasa Melayu Karangan/Novel-style set than a single SPM item",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 2,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The command words (Nyatakan/Jelaskan/Cadangkan) and Baku register are sound, but a 3-part 6-mark stimulus set with a 'sebab + dua langkah' bundle in (c) is not a real SPM BM item shape — SPM splits such demands across separate questions or a full esei. The (c) part crams a cause plus two solutions into 2 marks, which no examiner would set.",
+    "student_view": "Part (c) is the giveaway: it asks for a reason AND two steps for only 2 marks, so I can't tell how marks are split — one per point? two for steps only? Real SPM would never make me guess the mark breakdown like that. Parts (a) and (b) are fine but feel like textbook recall I've answered a hundred times, not a stimulus-driven KBAT item.",
+    "fixes": [
+     "Split (c) into two separate items: 'Nyatakan dua sebab...' [2] and 'Cadangkan dua langkah...' [2], or raise (c) to 4 marks with an explicit 1-mark-per-point scheme.",
+     "Make (a) stimulus-based (e.g., a short petikan/gambar) rather than pure list recall, to match SPM's habit of anchoring even 'Nyatakan' items to a bahan.",
+     "State the mark scheme explicitly per point (1 mark = 1 idea + brief elaboration) so the answer key teaches scoring, and align the KBAT label — (a) is C1/C2 recall, only (c) approaches C4."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "eb45136d-e724-4640-994b-f6111baee402",
+   "subject": "Bahasa Melayu",
+   "topic": "Kesihatan dan Kebersihan",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Apakah tujuan utama penulis dalam petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Bahagian B Pemahaman (petikan + soalan pemahaman)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "Soalan 'tujuan utama penulis' dengan pilihan jawapan pendek lebih menyerupai item pemahaman objektif peringkat rendah, bukan aras SPM yang menuntut inferens atau analisis. Pilihan jawapan juga terlalu mudah dibezakan kerana B jauh lebih panjang dan paling lengkap berbanding yang lain.",
+    "student_view": "Jawapan B jelas menang hanya dengan melihat panjang dan kelengkapannya, jadi saya tak perlu betul-betul faham petikan untuk dapat markah. Ini tak melatih saya membezakan antara 'tujuan penulis' dengan 'idea sampingan' atau 'cadangan', yang selalu diuji dalam SPM.",
+    "fixes": [
+     "Jadikan pilihan jawapan lebih seimbang panjang dan arasnya, contohnya semua berbentuk pernyataan tujuan yang memerlukan pembezaan halus antara 'menyatakan kejayaan', 'menyokong kempen', dan 'menyimpulkan punca masalah'.",
+     "Naikkan aras kognitif dengan soalan seperti 'Apakah kesimpulan yang boleh dibuat daripada petikan?' atau 'Apakah andaian tersirat penulis?' supaya menepati KBAT aplikasi/analisis.",
+     "Selaraskan label KBAT: soalan 'tujuan utama penulis' pada petikan mudah ini lebih hampir aras pemahaman (aplikasi hanya jika pelajar perlu mengaitkan sebab-akibat), jadi nyatakan aras dengan lebih tepat atau ubah soalan agar benar-benar aplikasi."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "fa6424f5-5d2d-48bd-a366-195a77d1e343",
+   "subject": "Bahasa Melayu",
+   "topic": "Tatabahasa dan Peribahasa",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Manakah peribahasa yang paling menggambarkan sikap Ahmad?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Bahagian A (Objektif) Tatabahasa/Peribahasa",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is structurally close to an SPM objective peribahasa question, but the stimulus is too thin and the key is inferable from a single keyword ('berlatih'), making it more recall than analysis. Real SPM items usually embed the peribahasa in a short situation with a clearer moral dilemma.",
+    "student_view": "This feels like a textbook exercise, not a real paper: the answer is obvious from 'berlatih setiap hari' and the distractors are too easily eliminated by topic. It would not teach me to handle SPM items where two peribahasa are semantically close and I must weigh the exact nuance.",
+    "fixes": [
+     "Lengthen the stimulus to a 2–3 sentence situation that includes a clear obstacle and a choice, so the peribahasa must be matched to the whole situation, not one keyword.",
+     "Replace at least one distractor with a peribahasa that is semantically closer (e.g. 'Usaha tangga kejayaan' or 'Di mana ada kemahuan, di situ ada jalan') to test finer discrimination.",
+     "Adjust the claimed KBAT level to 'Memahami' or 'Mengaplikasi' unless the item is rewritten to require analysis of competing interpretations."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "eccaf7d8-50da-4a46-9735-e30bc65988fc",
+   "subject": "Bahasa Melayu",
+   "topic": "Rumusan",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Petikan menyebut: 'Penggunaan plastik pakai-buang menyebabkan pencemaran laut yang serius.' Seorang pelajar merumuskan: 'Plastik pakai-buang menyebabkan pencemaran laut yang serius.' Mengapakah rumusan ini tidak mendapat markah penuh?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 Bahagian B Rumusan (but this is not an MCQ section - Rumusan is a written-response task, not objective)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "Rumusan in SPM 1103/2 is a written task marked on content and language, never an MCQ; this item invents an objective format that does not exist in the real paper. The 'answer' also misrepresents the mark scheme, since copying an idea is not automatically penalised if the isi is accurate - the real deduction is for language/paraphrase quality, not a binary 'no full marks'.",
+    "student_view": "This doesn't look like any Rumusan question I've seen - Rumusan is always 'Tulis rumusan...' in Bahagian B, not a multiple-choice about a student's sentence. It also wouldn't teach me how marks are actually awarded: I'd need to know the isi mark and bahasa mark breakdown, not just 'don't copy'.",
+    "fixes": [
+     "Replace with a real SPM-style Rumusan task: give a petikan and ask 'Berdasarkan petikan, tulis satu rumusan...' with the standard 30-mark structure (isi + bahasa).",
+     "If testing paraphrase awareness, use a stimulus-based written item asking students to rewrite a copied sentence in their own words, marked against a real scheme.",
+     "Remove the MCQ format entirely for this topic; Rumusan is not assessed objectively in SPM 1103/2."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "de7c5e15-ec6c-4d4b-9e76-261d77f72b92",
+   "subject": "Bahasa Melayu",
+   "topic": "KOMSAS: Cerpen",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah tema utama yang tersirat dalam petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Kertas 1 Bahagian B (KOMSAS/cerpen) - but SPM does not use standalone MCQ on a 2-sentence stimulus for tema; closest real format is a structured soalan KOMSAS (soalan 2/3) in 1103/2",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM KOMSAS items are structured (nyatakan/jelaskan/huraikan with mark scheme), not a 4-option MCQ on a generic 2-sentence stimulus with no named cerpen; 'tema utama yang tersirat' is also loose because tema is stated, not 'tersirat' (that is persoalan/nilai). The distractors are textbook-topic labels, not misconceptions a real candidate would hold.",
+    "student_view": "This is not from any cerpen I have studied - no title, no author - so I cannot anchor 'tema' to the actual text; and 'tema tersirat' is a contradiction I would flag. It teaches me nothing about how SPM awards marks for KOMSAS (isi + huraian + contoh from the text).",
+    "fixes": [
+     "Replace with a structured KOMSAS item tied to a named Form 4 cerpen (e.g. 'Berdasarkan cerpen X, nyatakan tema dan jelaskan dengan dua contoh daripada teks') with a 3-4 mark scheme.",
+     "If keeping MCQ, use a real excerpt from a set cerpen and ask 'Apakah tema cerpen ini?' with distractors drawn from actual persoalan/nilai of that text, not generic labels.",
+     "Remove 'tersirat' with 'tema' (tema is explicit); if testing inference, use 'persoalan' or 'nilai murni' which SPM does ask as inferred."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "8f0ad8e9-dae2-45a8-99fa-db9761ea7b98",
+   "subject": "Bahasa Melayu",
+   "topic": "Nilai Murni Amalan Hidup",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah nilai murni yang paling tepat digambarkan oleh tindakan Ali?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Bahagian A (Petikan/Objektif) - Kefahaman Nilai Murni",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 4,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is a straightforward recall of a nilai murni label, which is below the KBAT 'Memahami' claim and unlike SPM's stimulus-based inference. The distractors are weak because 'kejujuran' is the only value that fits the action, making the answer guessable without reading the stimulus.",
+    "student_view": "This feels like a textbook definition question, not an SPM item; the answer is obvious from the options alone. It would not teach me to infer values from a stimulus or to distinguish between close values like 'amanah' vs 'jujur'.",
+    "fixes": [
+     "Replace the direct 'Apakah nilai murni' question with a stimulus-based inference, e.g. 'Apakah nilai yang paling sesuai dengan tindakan Ali berdasarkan petikan?' and include a short dialogue or situation that requires reading.",
+     "Make distractors plausible by using values that could also be argued (e.g. 'Amanah', 'Tanggungjawab', 'Kebijaksanaan') so students must justify the best fit.",
+     "Align the KBAT level with the actual demand: either raise the question to 'Menganalisis' by asking for the best justification, or change the claimed level to 'Mengetahui'."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "ed94deb9-e3ba-40e2-b7b1-ded47217476b",
+   "subject": "Bahasa Melayu",
+   "topic": "Kesihatan dan Kebersihan",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah idea utama yang ingin disampaikan oleh penulis dalam petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Bahagian B Pemahaman (petikan + soalan objektif/berstruktur) — closest real format is the comprehension section, not a standalone MCQ",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "SPM BM does not run a standalone 4-option MCQ on 'idea utama' with a 5-sentence petikan; comprehension in 1103/1 is structured/short-answer, and if objective items appear they are embedded in a longer stimulus with tighter, non-overlapping options. The stem is acceptable Baku but the item is a textbook exercise, not an SPM Pemahaman item.",
+    "student_view": "Options A, B and D are lifted verbatim from the petikan, so I can eliminate them by matching strings without understanding 'idea utama' — that teaches me nothing about scoring. Also, C is the longest and most general option, which is a giveaway pattern real SPM papers avoid.",
+    "fixes": [
+     "Recast as a structured Pemahaman question (e.g. 'Nyatakan idea utama petikan' 2 marks + 'Berikan dua contoh amalan...' 2 marks) to match 1103/1 Bahagian B, or embed the MCQ in a longer multi-paragraph stimulus with 5–6 items.",
+     "Rewrite distractors so they are paraphrased misconceptions (e.g. 'Kebersihan hanya tanggungjawab pihak berkuasa' / 'Penyakit berjangkit hanya berpunca daripada makanan') rather than verbatim lifted sentences.",
+     "Balance option lengths and remove the 'longest = correct' cue; make all four options similar in length and specificity."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "e31dc643-d27c-4637-8663-9eb478a5e78d",
+   "subject": "Bahasa Melayu",
+   "topic": "Pendidikan dan Ilmu",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan maklumat di atas, apakah matlamat utama program 'Kembara Ilmu'?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Bahagian A (Petikan/Objektif) - but stimulus-based objective items of this type are not standard in SPM BM",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM Bahasa Melayu Paper 1 does not test short stimulus-based comprehension MCQs like this; the item reads like a generic 'KBAT' worksheet question, not a Lembaga Peperiksaan item. The 'Berdasarkan maklumat di atas' stem with a single obvious answer is below SPM standard.",
+    "student_view": "The answer is basically a paraphrase of the stimulus, so it teaches me nothing about scoring - I just match 'ilmu' to 'ilmu'. Real SPM BM would test pemahaman petikan or tatabahasa with tighter distractors, not this giveaway.",
+    "fixes": [
+     "Replace with a genuine SPM BM item type: either a pemahaman petikan question (soalan pemahaman) or a tatabahasa/kesalahan bahasa objective item, not a generic stimulus MCQ.",
+     "If keeping the stimulus, make distractors test real misconceptions (e.g. confuse 'matlamat' with 'kaedah'/'kesan') so the item requires inference, not word-matching.",
+     "Drop the 'Menganalisis' KBAT label - this is recall/paraphrase at best; if KBAT is intended, require evaluation or synthesis across the stimulus."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "61574bc5-8c08-42ed-91e0-262d37c2cd9a",
+   "subject": "Bahasa Melayu",
+   "topic": "Budaya dan Kesenian",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan stimulus di atas, apakah yang membuktikan kewujudan budaya serumpun dalam kalangan penduduk Alam Melayu?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Bahasa Melayu Kertas 1 - Bahagian A (Pemahaman Petikan/Objektif)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is a straightforward 'lift the answer from the stimulus' MCQ, which is below the KBAT/Aplikasi level claimed and unlike the inference-based items in SPM Bahasa Melayu. The distractors are also too obviously wrong because they are all 'perbezaan' while the stem asks for 'persamaan'.",
+    "student_view": "This feels like a comprehension exercise from a textbook, not an SPM question — the answer is basically copied from the stimulus and the other options are eliminated by one keyword ('perbezaan'). It would not teach me to handle SPM-style inference or to distinguish between close distractors.",
+    "fixes": [
+     "Rewrite the stem to require inference, e.g. 'Apakah kesimpulan yang dapat dibuat tentang budaya serumpun berdasarkan stimulus?' so the answer is not a direct lift.",
+     "Replace the three 'perbezaan' distractors with plausible but incorrect 'persamaan' statements (e.g. persamaan sistem pemerintahan, persamaan mata wang) so students must evaluate each option against the stimulus.",
+     "Adjust the claimed KBAT level to 'Pemahaman' or 'Aplikasi' only if the item is revised to require application to a new situation; otherwise label it 'Pemahaman'."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "52c3da05-3d5d-4a46-a64f-0571cb9205ad",
+   "subject": "Bahasa Melayu",
+   "topic": "Jati Diri, Patriotisme dan Kewarganegaraan",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Apakah maksud tersirat bagi ungkapan 'teras utama' dalam petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Bahagian B Pemahaman (petikan + soalan pemahaman) - but as an objective item it resembles none; SPM BM objective items are in 1103/1 Bahagian A (tatabahasa, peribahasa, kosa kata), not 'maksud tersirat' of a phrase",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "The fatal flaw is that the phrase 'teras utama' does not appear anywhere in the stimulus, so the question asks for the meaning of an expression the candidate never read. SPM pemahaman items always anchor the phrase in the passage; this is a broken item, not a hard one.",
+    "student_view": "I read the petikan twice looking for 'teras utama' and it is not there - so I am guessing which option sounds most patriotic, not reading comprehension. It teaches me nothing about how SPM marks 'maksud tersirat' because the answer is not derivable from the text.",
+    "fixes": [
+     "Insert the phrase into the stimulus (e.g. 'Persepakatan ialah teras utama kesejahteraan taman perumahan itu') so the question refers to actual text.",
+     "If keeping it objective, reframe as a kosa kata/peribahasa item in Bahagian A style, or move it to Bahagian B pemahaman with a 2-mark 'berikan maksud rangkai kata' sub-question.",
+     "Tighten distractors: B and D are too obviously wrong (keuntungan sama / bantuan kewangan); make them plausible misreadings of the passage instead of caricatures."
+    ],
+    "kbat_claim_ok": false
+   }
+  }
+ ]
+}

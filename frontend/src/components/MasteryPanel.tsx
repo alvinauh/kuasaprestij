@@ -204,7 +204,7 @@ export function MasteryPanel({ data, isBM = false }: Props) {
         {/* Day-1 welcome state */}
         <div className="rounded-2xl border border-indigo-400/30 bg-indigo-500/10 p-6 text-center">
           <div className="text-4xl mb-3">🚀</div>
-          <h2 className="font-bold text-lg text-white">
+          <h2 className="font-bold text-lg text-foreground">
             {isBM ? "Perjalanan anda bermula di sini" : "Your journey starts here"}
           </h2>
           <p className="mt-2 text-sm text-white/70 leading-relaxed">

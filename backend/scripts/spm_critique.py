@@ -150,7 +150,7 @@ def deterministic_flags(q, language):
         subs = q.get("sub_parts") or []
         if not subs and not re.search(r"\[\s*\d+\s*(marks?|markah)\s*\]|\(\s*\d+\s*(marks?|markah)\s*\)", text, re.I):
             flags.append("no marks shown (every SPM structured part carries a mark allocation)")
-        if subs and not all(s.get("marks") for s in subs):
+        if subs and not all(isinstance(s, dict) and s.get("marks") for s in subs):
             flags.append("a sub-part has no marks")
     pat = COMMAND_WORDS["ms" if re.search(r"melayu|malay|bm", language or "", re.I) else "en"]
     if t != "essay" and not re.search(pat, text.lower()):
@@ -191,6 +191,9 @@ def render_question(q):
             lines.append(f"  {'ABCD'[i] if i < 4 else i}. {o}")
         lines.append(f"KEY: {q.get('correct_answer')}")
     for s in q.get("sub_parts") or []:
+        if not isinstance(s, dict):
+            lines.append(f"  {s}")
+            continue
         lines.append(f"  {s.get('label')} [{s.get('marks')}] {s.get('question')}  || ANSWER: {s.get('sample_answer')}")
     if q.get("model_answer"):
         lines.append(f"MODEL ANSWER: {str(q['model_answer'])[:1200]}")

@@ -15,7 +15,7 @@ export function GameTopBar({ streak, score, questionNumber, pointsAwarded }: Pro
   }, [pointsAwarded]);
 
   return (
-    <div className="relative flex items-center justify-between gap-3 rounded-2xl bg-black/40 px-4 py-2 text-white shadow-lg ring-1 ring-white/10 backdrop-blur">
+    <div className="relative flex items-center justify-between gap-3 rounded-2xl bg-black/40 px-4 py-2 text-white shadow-lg ring-1 ring-white/10 backdrop-blur light:bg-card/90 light:text-foreground light:shadow-card">
       <div
         className={cn(
           "flex items-center gap-1.5 text-base font-bold transition-opacity",
@@ -32,7 +32,7 @@ export function GameTopBar({ streak, score, questionNumber, pointsAwarded }: Pro
         {pop > 0 && pointsAwarded > 0 && (
           <div
             key={pop}
-            className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 animate-[scorePop_1s_ease-out_forwards] text-sm font-extrabold text-yellow-300"
+            className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 animate-[scorePop_1s_ease-out_forwards] text-sm font-extrabold text-yellow-300 light:text-amber-600"
           >
             +{pointsAwarded}
           </div>

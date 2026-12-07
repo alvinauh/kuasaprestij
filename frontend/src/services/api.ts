@@ -2447,3 +2447,87 @@ export async function deleteTeacherMaterial(id: string): Promise<void> {
   });
   if (!res.ok) throw new Error(await errorDetail(res));
 }
+
+// ===== SPM Exam proctoring + stuck-student scaffolds =====
+
+export interface ProctorEventPayload {
+  event: string;
+  ts: string;
+  detail?: Record<string, unknown>;
+}
+
+/** Best-effort: integrity events must never block the exam, so failures are swallowed
+ *  (callers re-queue). `keepalive` lets the last batch survive a tab close. */
+export async function postProctorEvents(
+  attemptId: string,
+  subject: string,
+  events: ProctorEventPayload[],
+): Promise<boolean> {
+  if (!events.length) return true;
+  try {
+    const res = await fetch(`${BASE_URL}/proctor/events`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(await authHeader()) },
+      body: JSON.stringify({ attempt_id: attemptId, subject, events }),
+      keepalive: true,
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export interface ProctorAttempt {
+  attempt_id: string;
+  subject: string | null;
+  last_at: string;
+  strikes: number;
+  odd_typing: number;
+  flagged: boolean;
+  duration_s: number | null;
+  events: { event: string; at: string; detail: Record<string, unknown> | null }[];
+}
+
+export async function fetchProctorReport(studentId: string): Promise<ProctorAttempt[]> {
+  const res = await fetch(`${BASE_URL}/teacher/proctor/${studentId}`, { headers: await authHeader() });
+  if (!res.ok) throw new Error(`proctor report ${res.status}`);
+  return ((await res.json()).attempts ?? []) as ProctorAttempt[];
+}
+
+export interface ScaffoldStep {
+  title: string;
+  body?: string;
+  items?: string[];
+}
+export interface Scaffold {
+  family: "math" | "language" | "science" | "humanities";
+  lang: "en" | "ms" | "zh";
+  title: string;
+  steps: ScaffoldStep[];
+  similar_example?: string | null;
+  connectors?: string[];
+}
+
+export async function fetchScaffold(p: {
+  subject: string;
+  topic: string;
+  language?: string;
+  question: string;
+  stimulus?: string;
+  questionType?: string;
+  marks?: number;
+}): Promise<Scaffold | null> {
+  try {
+    const res = await fetch(`${BASE_URL}/scaffold`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(await authHeader()) },
+      body: JSON.stringify({
+        subject: p.subject, topic: p.topic, language: p.language, question: p.question,
+        stimulus: p.stimulus, question_type: p.questionType ?? "mcq", marks: p.marks,
+      }),
+    });
+    return res.ok ? ((await res.json()) as Scaffold) : null;
+  } catch {
+    return null;
+  }
+}

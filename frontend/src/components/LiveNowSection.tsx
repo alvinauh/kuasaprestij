@@ -70,7 +70,7 @@ export function LiveNowSection({ feed, hostsOnline, lobby, peers, onOpenRound, o
                   {game ? <Gamepad2 className="h-4 w-4" /> : r.by_teacher ? <Brain className="h-4 w-4" /> : <Zap className="h-4 w-4" />}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-white">{title}</span>
+                  <span className="block truncate text-sm font-bold text-foreground">{title}</span>
                   <span className="block truncate text-xs text-white/50">
                     {[r.classroom_name, r.topic].filter(Boolean).join(" · ")}
                   </span>
@@ -100,7 +100,7 @@ export function LiveNowSection({ feed, hostsOnline, lobby, peers, onOpenRound, o
                   <Radio className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-white">Live Arena open</span>
+                  <span className="block truncate text-sm font-bold text-foreground">Live Arena open</span>
                   <span className="flex min-w-0 items-center gap-1 text-xs text-white/50">
                     <span className="truncate">{[c.teacher_name, c.classroom_name].filter(Boolean).join(" · ")}</span>
                     <span className="flex shrink-0 items-center gap-1">· <Users className="h-3 w-3" /> {waiting} online</span>
@@ -123,7 +123,7 @@ export function LiveNowSection({ feed, hostsOnline, lobby, peers, onOpenRound, o
             >
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/20 text-lg">🏁</span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-bold text-white">{p.name} is studying now</span>
+                <span className="block truncate text-sm font-bold text-foreground">{p.name} is studying now</span>
                 <span className="block truncate text-xs text-white/50">{p.topic}</span>
               </span>
               <span className="shrink-0 rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-bold text-black">Race</span>

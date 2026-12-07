@@ -3,6 +3,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* light: applies in light mode, except inside a .dark island (quiz card, video, games). */
+@custom-variant light (&:is(html.light *):not(.dark, .dark *));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -86,6 +88,8 @@
   --gradient-primary: linear-gradient(135deg, oklch(0.65 0.24 295), oklch(0.70 0.22 240));
   --gradient-feed: linear-gradient(180deg, oklch(0.18 0.03 285), oklch(0.14 0.02 280));
   --gradient-glow: radial-gradient(circle at 50% 0%, oklch(0.65 0.24 295 / 0.35), transparent 60%);
+  --gradient-hero: linear-gradient(180deg, #1a0533 0%, #2d0a6e 100%);
+  --gradient-page: linear-gradient(180deg, #0a0118 0%, #130328 60%, #0a0118 100%);
 
   --shadow-glow: 0 0 32px oklch(0.65 0.24 295 / 0.45);
   --shadow-glow-success: 0 0 32px oklch(0.78 0.24 145 / 0.5);
@@ -126,6 +130,9 @@
 @layer utilities {
   .bg-gradient-primary { background: var(--gradient-primary); }
   .bg-gradient-feed { background: var(--gradient-feed); }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-page { background: var(--gradient-page); }
+  .bg-gradient-glow { background: var(--gradient-glow); }
   .shadow-glow { box-shadow: var(--shadow-glow); }
   .shadow-glow-success { box-shadow: var(--shadow-glow-success); }
   .shadow-card { box-shadow: var(--shadow-card); }
@@ -350,6 +357,9 @@ html.light {
   --neon-pink: oklch(0.58 0.22 350);
   --gradient-feed: linear-gradient(180deg, oklch(0.985 0.01 285), oklch(0.945 0.02 280));
   --gradient-glow: radial-gradient(circle at 50% 0%, oklch(0.65 0.24 295 / 0.18), transparent 60%);
+  --gradient-hero: linear-gradient(180deg, oklch(0.975 0.012 290) 0%, oklch(0.94 0.03 285) 100%);
+  --gradient-page: linear-gradient(180deg, oklch(0.985 0.006 285) 0%, oklch(0.965 0.015 285) 100%);
+  --primary-glow: oklch(0.50 0.22 290);
   --shadow-glow: 0 4px 20px oklch(0.55 0.24 295 / 0.25);
   --shadow-glow-success: 0 4px 20px oklch(0.55 0.17 150 / 0.3);
   --shadow-card: 0 4px 20px oklch(0.3 0.05 280 / 0.10);
@@ -490,3 +500,92 @@ html.light .text-yellow-400{color:var(--color-yellow-700)}
 html.light .dark .text-yellow-400{color:var(--color-yellow-400)}
 html.light .text-zinc-400{color:var(--color-zinc-600)}
 html.light .dark .text-zinc-400{color:var(--color-zinc-400)}
+
+/* ===== theme-adaptive: pages opted in with .theme-adaptive follow the light theme for the
+   white/black alpha utilities they were written with. A .dark island inside keeps dark styling. ===== */
+html.light .theme-adaptive .text-white\/20:not(.dark,.dark *){color:color-mix(in oklab,var(--muted-foreground) 70%,transparent)}
+html.light .theme-adaptive .hover\:text-white\/20:hover:not(.dark,.dark *){color:color-mix(in oklab,var(--muted-foreground) 70%,transparent)}
+html.light .theme-adaptive .text-white\/30:not(.dark,.dark *){color:color-mix(in oklab,var(--muted-foreground) 70%,transparent)}
+html.light .theme-adaptive .hover\:text-white\/30:hover:not(.dark,.dark *){color:color-mix(in oklab,var(--muted-foreground) 70%,transparent)}
+html.light .theme-adaptive .text-white\/35:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .hover\:text-white\/35:hover:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .text-white\/40:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .hover\:text-white\/40:hover:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .text-white\/45:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .hover\:text-white\/45:hover:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .text-white\/50:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .hover\:text-white\/50:hover:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .text-white\/55:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .hover\:text-white\/55:hover:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .text-white\/60:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .hover\:text-white\/60:hover:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .text-white\/65:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .hover\:text-white\/65:hover:not(.dark,.dark *){color:var(--muted-foreground)}
+html.light .theme-adaptive .text-white\/70:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 70%,transparent)}
+html.light .theme-adaptive .hover\:text-white\/70:hover:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 70%,transparent)}
+html.light .theme-adaptive .text-white\/75:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 75%,transparent)}
+html.light .theme-adaptive .hover\:text-white\/75:hover:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 75%,transparent)}
+html.light .theme-adaptive .text-white\/80:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 80%,transparent)}
+html.light .theme-adaptive .hover\:text-white\/80:hover:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 80%,transparent)}
+html.light .theme-adaptive .text-white\/85:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 85%,transparent)}
+html.light .theme-adaptive .hover\:text-white\/85:hover:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 85%,transparent)}
+html.light .theme-adaptive .text-white\/90:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 90%,transparent)}
+html.light .theme-adaptive .hover\:text-white\/90:hover:not(.dark,.dark *){color:color-mix(in oklab,var(--foreground) 90%,transparent)}
+html.light .theme-adaptive .bg-white\/5:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/5:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .bg-white\/8:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 5%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/8:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 5%,transparent)}
+html.light .theme-adaptive .bg-white\/10:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 6%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/10:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 6%,transparent)}
+html.light .theme-adaptive .bg-white\/15:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 9%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/15:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 9%,transparent)}
+html.light .theme-adaptive .bg-white\/20:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 12%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/20:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 12%,transparent)}
+html.light .theme-adaptive .bg-white\/25:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 15%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/25:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 15%,transparent)}
+html.light .theme-adaptive .bg-white\/30:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 18%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/30:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 18%,transparent)}
+html.light .theme-adaptive .bg-white\/\[0\.03\]:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/\[0\.03\]:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .bg-white\/\[0\.035\]:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/\[0\.035\]:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .bg-white\/\[0\.04\]:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/\[0\.04\]:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .bg-white\/\[0\.05\]:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/\[0\.05\]:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .bg-white\/\[0\.06\]:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/\[0\.06\]:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 80%,transparent)}
+html.light .theme-adaptive .bg-white\/\[0\.09\]:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 5%,transparent)}
+html.light .theme-adaptive .hover\:bg-white\/\[0\.09\]:hover:not(.dark,.dark *){background-color:color-mix(in oklab,var(--foreground) 5%,transparent)}
+html.light .theme-adaptive .border-white\/5:not(.dark,.dark *){border-color:var(--border)}
+html.light .theme-adaptive .hover\:border-white\/5:hover:not(.dark,.dark *){border-color:var(--border)}
+html.light .theme-adaptive .border-white\/10:not(.dark,.dark *){border-color:var(--border)}
+html.light .theme-adaptive .hover\:border-white\/10:hover:not(.dark,.dark *){border-color:var(--border)}
+html.light .theme-adaptive .border-white\/15:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 15%,transparent)}
+html.light .theme-adaptive .hover\:border-white\/15:hover:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 15%,transparent)}
+html.light .theme-adaptive .border-white\/20:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 20%,transparent)}
+html.light .theme-adaptive .hover\:border-white\/20:hover:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 20%,transparent)}
+html.light .theme-adaptive .border-white\/25:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 25%,transparent)}
+html.light .theme-adaptive .hover\:border-white\/25:hover:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 25%,transparent)}
+html.light .theme-adaptive .border-white\/30:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 30%,transparent)}
+html.light .theme-adaptive .hover\:border-white\/30:hover:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 30%,transparent)}
+html.light .theme-adaptive .border-white\/40:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 30%,transparent)}
+html.light .theme-adaptive .hover\:border-white\/40:hover:not(.dark,.dark *){border-color:color-mix(in oklab,var(--foreground) 30%,transparent)}
+html.light .theme-adaptive .border-white\/\[0\.07\]:not(.dark,.dark *){border-color:var(--border)}
+html.light .theme-adaptive .hover\:border-white\/\[0\.07\]:hover:not(.dark,.dark *){border-color:var(--border)}
+html.light .theme-adaptive .border-white\/\[0\.08\]:not(.dark,.dark *){border-color:var(--border)}
+html.light .theme-adaptive .hover\:border-white\/\[0\.08\]:hover:not(.dark,.dark *){border-color:var(--border)}
+html.light .theme-adaptive .divide-white\/5>:not(:last-child):not(.dark,.dark *){border-color:var(--border)}
+html.light .theme-adaptive .ring-white\/10:not(.dark,.dark *){--tw-ring-color:color-mix(in oklab,var(--foreground) 15%,transparent)}
+html.light .theme-adaptive .ring-white\/15:not(.dark,.dark *){--tw-ring-color:color-mix(in oklab,var(--foreground) 15%,transparent)}
+html.light .theme-adaptive .ring-white\/20:not(.dark,.dark *){--tw-ring-color:color-mix(in oklab,var(--foreground) 15%,transparent)}
+html.light .theme-adaptive .bg-black\/20:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 75%,transparent)}
+html.light .theme-adaptive .bg-black\/30:not(.dark,.dark *){background-color:color-mix(in oklab,var(--card) 75%,transparent)}
+html.light .theme-adaptive .placeholder\:text-white\/50::placeholder,html.light .theme-adaptive .placeholder\:text-white\/30::placeholder{color:var(--muted-foreground)}
+html.light .theme-adaptive .hover\:text-white:hover:not(.dark,.dark *),html.light .theme-adaptive .group:hover .group-hover\:text-white:not(.dark,.dark *){color:var(--foreground)}
+html.light .theme-adaptive :is(.bg-white\/5,.bg-white\/\[0\.035\],.bg-white\/\[0\.04\],.bg-card\/60,.bg-card\/50):not(.dark,.dark *){box-shadow:0 1px 2px oklch(0.3 0.05 280/0.06),0 4px 16px oklch(0.3 0.05 280/0.05)}
+html.light .text-gradient-primary:not(.dark,.dark *){background:linear-gradient(135deg,oklch(0.50 0.22 285),oklch(0.52 0.24 330));-webkit-background-clip:text;background-clip:text}
+html.light .text-gradient-gold:not(.dark,.dark *){background:linear-gradient(135deg,oklch(0.62 0.16 70),oklch(0.56 0.18 50));-webkit-background-clip:text;background-clip:text}
+html.light .text-gradient-rose:not(.dark,.dark *){background:linear-gradient(135deg,oklch(0.55 0.22 15),oklch(0.52 0.24 350));-webkit-background-clip:text;background-clip:text}
+html.light .text-gradient-emerald:not(.dark,.dark *){background:linear-gradient(135deg,oklch(0.52 0.15 152),oklch(0.50 0.12 185));-webkit-background-clip:text;background-clip:text}
+html.light .text-gradient-blue:not(.dark,.dark *){background:linear-gradient(135deg,oklch(0.50 0.20 240),oklch(0.48 0.22 265));-webkit-background-clip:text;background-clip:text}

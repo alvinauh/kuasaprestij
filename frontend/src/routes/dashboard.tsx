@@ -41,6 +41,7 @@ import { ProfileBanner } from "@/components/ProfileBanner";
 import { MasteryPanel } from "@/components/MasteryPanel";
 import { OfflineStatusBadge } from "@/components/OfflineStatusBadge";
 import { OfflineAppCard } from "@/components/OfflineAppCard";
+import { useTheme } from "@/hooks/useTheme";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -57,6 +58,7 @@ const FALLBACK_ID = "00000000-0000-0000-0000-000000000001";
 function StudentDashboard() {
   const { user, profile, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
+  const { resolved: theme } = useTheme();
   const { lang } = useI18n();
   const isBM = lang === "ms";
   const { prefs } = useStudentPrefs();
@@ -117,27 +119,27 @@ function StudentDashboard() {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0a0118]">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[linear-gradient(180deg,#0a0118_0%,#130328_60%,#0a0118_100%)] text-white">
+    <div className="theme-adaptive relative min-h-screen overflow-x-hidden bg-gradient-page text-foreground">
       <OfflineStatusBadge />
       {/* Aurora background orbs */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true" data-nonessential>
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden light:opacity-30" aria-hidden="true" data-nonessential>
         <div className="animate-aurora-drift absolute -left-40 -top-40 h-[600px] w-[600px] rounded-full bg-indigo-600/40 blur-[120px]" />
         <div className="animate-aurora-drift-2 absolute -right-20 top-1/4 h-[500px] w-[500px] rounded-full bg-fuchsia-600/35 blur-[100px]" />
         <div className="animate-aurora-drift-3 absolute bottom-0 left-1/3 h-[450px] w-[450px] rounded-full bg-violet-700/30 blur-[90px]" />
       </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-white/[0.07] bg-black/30 backdrop-blur-2xl">
+      <header className="sticky top-0 z-20 border-b border-white/[0.07] bg-black/30 light:bg-background/80 backdrop-blur-2xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-fuchsia-500">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-white">
               <GraduationCap className="h-5 w-5" />
             </div>
             <div>
@@ -400,7 +402,7 @@ function StudentDashboard() {
         </section>
 
         {/* Offline app: install + question bank */}
-        <OfflineAppCard lang={lang} variant="dark" />
+        <OfflineAppCard lang={lang} variant={theme === "light" ? "light" : "dark"} />
       </main>
 
       <StudentSettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />

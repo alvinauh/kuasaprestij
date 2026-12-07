@@ -114,8 +114,8 @@ export function StudyModeSelect({
   const fresh = !complete && answered === 0;
 
   return (
-    <div className="relative min-h-[100dvh] bg-[linear-gradient(180deg,#1a0533_0%,#2d0a6e_100%)] text-foreground overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_-10%,oklch(0.65_0.24_295/0.35),transparent_60%)]" />
+    <div className="theme-adaptive relative min-h-[100dvh] bg-gradient-hero text-foreground overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-glow" />
       <main className="relative z-10 mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-6 px-4 py-10">
         <div className="flex items-center justify-center gap-2">
           <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary shadow-glow">
@@ -124,8 +124,8 @@ export function StudyModeSelect({
           <span className="font-display text-xl font-bold tracking-tight">Skor</span>
         </div>
 
-        <div className="rounded-2xl border border-indigo-400/40 bg-[#1a0e3f]/80 p-6 backdrop-blur shadow-glow">
-          <h1 className="text-center font-display text-2xl font-bold text-white">
+        <div className="rounded-2xl border border-indigo-400/40 bg-[#1a0e3f]/80 light:bg-card/90 light:border-indigo-200 p-6 backdrop-blur shadow-glow">
+          <h1 className="text-center font-display text-2xl font-bold text-foreground">
             {isMs ? "Bagaimana anda ingin belajar hari ini?" : "How do you want to study today?"}
           </h1>
 
@@ -137,17 +137,17 @@ export function StudyModeSelect({
               className={cn(
                 "rounded-xl border-2 p-5 text-left transition",
                 selected === "diagnostic"
-                  ? "border-white ring-2 ring-white bg-indigo-500/20"
-                  : "border-indigo-400 bg-indigo-900/30 hover:bg-indigo-800/40",
+                  ? "border-foreground ring-2 ring-foreground bg-indigo-500/20"
+                  : "border-indigo-400 bg-indigo-900/30 hover:bg-indigo-800/40 light:border-indigo-200 light:bg-indigo-50 light:hover:bg-indigo-100",
               )}
             >
               <div className="flex items-start gap-3">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30 light:bg-indigo-100">
                   <Target className="h-6 w-6 text-indigo-200" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <h2 className="font-display text-lg font-bold text-white">
+                    <h2 className="font-display text-lg font-bold text-foreground">
                       {isMs ? "Ujian Diagnostik" : "Diagnostic Test"}
                     </h2>
                     {fresh && (
@@ -171,9 +171,9 @@ export function StudyModeSelect({
                       <p className="mt-1 text-sm text-indigo-100">
                         {isMs ? `Sambung — ${answered}/${total} selesai` : `Resume — ${answered}/${total} done`}
                       </p>
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-indigo-800">
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-indigo-800 light:bg-indigo-100">
                         <div
-                          className="h-full rounded-full bg-indigo-300 transition-all"
+                          className="h-full rounded-full bg-indigo-300 light:bg-indigo-500 transition-all"
                           style={{ width: `${(answered / Math.max(1, total)) * 100}%` }}
                         />
                       </div>
@@ -196,14 +196,14 @@ export function StudyModeSelect({
             <button
               type="button"
               onClick={() => void navigate({ to: "/dashboard" })}
-              className="rounded-xl border-2 border-indigo-400 bg-indigo-900/30 p-5 text-left transition hover:bg-indigo-800/40"
+              className="rounded-xl border-2 border-indigo-400 bg-indigo-900/30 p-5 text-left transition hover:bg-indigo-800/40 light:border-indigo-200 light:bg-indigo-50 light:hover:bg-indigo-100"
             >
               <div className="flex items-start gap-3">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30 light:bg-indigo-100">
                   <LayoutDashboard className="h-6 w-6 text-indigo-200" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-display text-lg font-bold text-white">
+                  <h2 className="font-display text-lg font-bold text-foreground">
                     {isMs ? "Papan Pemuka" : "Dashboard"}
                   </h2>
                   <p className="mt-1 text-sm text-indigo-100">
@@ -222,16 +222,16 @@ export function StudyModeSelect({
               className={cn(
                 "rounded-xl border-2 p-5 text-left transition",
                 selected === "free_practice"
-                  ? "border-white ring-2 ring-white bg-indigo-500/20"
-                  : "border-indigo-400 bg-indigo-900/30 hover:bg-indigo-800/40",
+                  ? "border-foreground ring-2 ring-foreground bg-indigo-500/20"
+                  : "border-indigo-400 bg-indigo-900/30 hover:bg-indigo-800/40 light:border-indigo-200 light:bg-indigo-50 light:hover:bg-indigo-100",
               )}
             >
               <div className="flex items-start gap-3">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30 light:bg-indigo-100">
                   <BookOpen className="h-6 w-6 text-indigo-200" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-display text-lg font-bold text-white">
+                  <h2 className="font-display text-lg font-bold text-foreground">
                     {isMs ? "Latihan Bebas" : "Free Practice"}
                   </h2>
                   <p className="mt-1 text-sm text-indigo-100">
@@ -258,10 +258,10 @@ export function StudyModeSelect({
                           <select
                             value={fpSubject}
                             onChange={(e) => setFpSubject(e.target.value)}
-                            className="w-full appearance-none rounded-xl border border-indigo-400/50 bg-indigo-950/60 px-4 py-2.5 pr-8 text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                            className="w-full appearance-none rounded-xl border border-indigo-400/50 bg-indigo-950/60 light:bg-white px-4 py-2.5 pr-8 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-indigo-400"
                           >
                             {fpSubjects.map((s) => (
-                              <option key={s.subject} value={s.subject} className="bg-indigo-950">
+                              <option key={s.subject} value={s.subject} className="bg-indigo-950 light:bg-white">
                                 {s.display_label}
                               </option>
                             ))}
@@ -280,10 +280,10 @@ export function StudyModeSelect({
                             <select
                               value={fpTopic}
                               onChange={(e) => setFpTopic(e.target.value)}
-                              className="w-full appearance-none rounded-xl border border-indigo-400/50 bg-indigo-950/60 px-4 py-2.5 pr-8 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                              className="w-full appearance-none rounded-xl border border-indigo-400/50 bg-indigo-950/60 light:bg-white px-4 py-2.5 pr-8 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-indigo-400"
                             >
                               {(fpSubjects.find((s) => s.subject === fpSubject)?.topics ?? []).map((t) => (
-                                <option key={t} value={t} className="bg-indigo-950">{t}</option>
+                                <option key={t} value={t} className="bg-indigo-950 light:bg-white">{t}</option>
                               ))}
                             </select>
                             <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-300/60" />
@@ -303,16 +303,16 @@ export function StudyModeSelect({
               className={cn(
                 "rounded-xl border-2 p-5 text-left transition",
                 selected === "assignments"
-                  ? "border-white ring-2 ring-white bg-indigo-500/20"
-                  : "border-indigo-400 bg-indigo-900/30 hover:bg-indigo-800/40",
+                  ? "border-foreground ring-2 ring-foreground bg-indigo-500/20"
+                  : "border-indigo-400 bg-indigo-900/30 hover:bg-indigo-800/40 light:border-indigo-200 light:bg-indigo-50 light:hover:bg-indigo-100",
               )}
             >
               <div className="flex items-start gap-3">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30 light:bg-indigo-100">
                   <ClipboardList className="h-6 w-6 text-indigo-200" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-display text-lg font-bold text-white">
+                  <h2 className="font-display text-lg font-bold text-foreground">
                     {isMs ? "Tugasan Diberi" : "Assigned Tasks"}
                   </h2>
                   <p className="mt-1 text-sm text-indigo-100">
@@ -329,16 +329,16 @@ export function StudyModeSelect({
               className={cn(
                 "rounded-xl border-2 p-5 text-left transition",
                 selected === "join_class"
-                  ? "border-white ring-2 ring-white bg-indigo-500/20"
-                  : "border-indigo-400 bg-indigo-900/30 hover:bg-indigo-800/40",
+                  ? "border-foreground ring-2 ring-foreground bg-indigo-500/20"
+                  : "border-indigo-400 bg-indigo-900/30 hover:bg-indigo-800/40 light:border-indigo-200 light:bg-indigo-50 light:hover:bg-indigo-100",
               )}
             >
               <div className="flex items-start gap-3">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/30 light:bg-indigo-100">
                   <School className="h-6 w-6 text-indigo-200" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-display text-lg font-bold text-white">
+                  <h2 className="font-display text-lg font-bold text-foreground">
                     {isMs ? "Sertai Kelas" : "Join Class"}
                   </h2>
                   <p className="mt-1 text-sm text-indigo-100">
@@ -355,14 +355,14 @@ export function StudyModeSelect({
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value)}
                 placeholder={isMs ? "Kod jemputan" : "Invite code"}
-                className="h-12 rounded-xl border-indigo-400/60 bg-indigo-900/40 text-center text-lg font-bold uppercase tracking-widest text-white placeholder:text-indigo-300/60 focus-visible:ring-white"
+                className="h-12 rounded-xl border-indigo-400/60 bg-indigo-900/40 light:bg-white text-center text-lg font-bold uppercase tracking-widest text-foreground placeholder:text-indigo-300/60 focus-visible:ring-foreground"
                 maxLength={16}
               />
             </div>
           )}
 
           {selected === "assignments" && (
-            <div className="mt-3 space-y-2 max-h-72 overflow-auto rounded-xl border border-indigo-400/40 bg-indigo-950/40 p-2">
+            <div className="mt-3 space-y-2 max-h-72 overflow-auto rounded-xl border border-indigo-400/40 bg-indigo-950/40 light:bg-indigo-50/60 p-2">
               {isTeacherPreview ? (
                 <div className="space-y-3 p-3 text-center">
                   <p className="text-sm text-indigo-100">
@@ -399,7 +399,7 @@ export function StudyModeSelect({
                       key={a.id}
                       type="button"
                       onClick={() => onStartAssignment?.(a)}
-                      className="w-full rounded-lg border border-indigo-400/40 bg-indigo-900/40 p-3 text-left text-white hover:bg-indigo-800/50 transition"
+                      className="w-full rounded-lg border border-indigo-400/40 bg-indigo-900/40 p-3 text-left text-foreground hover:bg-indigo-800/50 light:bg-indigo-50 light:hover:bg-indigo-100 transition"
                     >
                       <div className="font-semibold text-sm">{a.title}</div>
                       <div className="mt-0.5 text-xs text-indigo-200/80">
@@ -462,7 +462,7 @@ export function StudyModeSelect({
                           created_at: t.assigned_at,
                         });
                       }}
-                      className="w-full rounded-lg border border-violet-400/50 bg-violet-900/30 p-3 text-left text-white hover:bg-violet-800/40 transition"
+                      className="w-full rounded-lg border border-violet-400/50 bg-violet-900/30 p-3 text-left text-foreground hover:bg-violet-800/40 light:bg-violet-50 light:hover:bg-violet-100 transition"
                     >
                       <div className="flex items-center gap-2">
                         <span className="rounded-full bg-violet-500/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-200">

@@ -1,0 +1,330 @@
+{
+ "questions": [
+  {
+   "row_id": "844e548c-9c8c-4763-9256-5a6e04b1bb5f",
+   "subject": "Bahasa Inggeris",
+   "topic": "Friendships and Relationships",
+   "language": "English",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "Read the following situation. Amir and Daniel have been best friends since primary school. Recently, Daniel began spending all his time with a new group of friends and stopped replying to Amir's messages. Amir feels hurt and confused about the change in their friendship.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "English 1119/2 Paper 2 Section A (short answer / stimulus-based comprehension) — closest analogue, but not an exact SPM item type",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The three-part structure with 'State TWO / Explain / In your opinion' is plausible for a school-based assessment or a Section A stimulus, but SPM 1119 Paper 2 does not typically run a single situation into three sub-items with this exact mark split. The 'In your opinion' item is the weakest fit — SPM would usually frame it as 'Give your opinion' with a clear 2-mark scheme (opinion + reason), not a forced binary choice.",
+    "student_view": "Part (c) feels like a textbook exercise, not SPM — the 'confront or move on' binary is too neat and the answer is obviously one-sided, so it does not test judgement. Part (a) is pure lift-from-text for 2 marks, which is fine for comprehension but does not match the 'signs' wording SPM would use (SPM would say 'State two changes in Daniel's behaviour').",
+    "fixes": [
+     "Rewrite (a) as 'State two changes in Daniel's behaviour towards Amir' and make the mark scheme require paraphrase, not direct lifting, to match SPM comprehension style.",
+     "Replace (c) with 'In your opinion, what is the best way for Amir to handle this situation? Give a reason for your answer.' — this removes the forced binary and matches SPM's open opinion item with 1 mark for opinion + 1 mark for reason.",
+     "Add a line reference or short extract (e.g. a message thread) as stimulus, since SPM 1119 Paper 2 Section A is text-based, not situation-only."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "844e548c-9c8c-4763-9256-5a6e04b1bb5f",
+   "subject": "Bahasa Inggeris",
+   "topic": "Friendships and Relationships",
+   "language": "English",
+   "form_level": 4,
+   "type": "essay",
+   "question": "Write a composition on the theme 'Friendships and Relationships'. Choose ONE of the following titles and write at least 250 words.\n\nTitle: The Qualities of a True Friend\n\nIn your composition, you should:\n• describe the essential qualities you look for in a true friend.\n• explain why mutual respect and trust are important in maintaining a friendship.\n• discuss how friendships can influence a teenager's well-being and personal growth.\n\n[250 words minimum]",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "English 1119/2 Paper 2 Section B (Continuous Writing) — SPM English essay, one title from a set of five",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The three-bullet prompt is a KSSM textbook/PT3-style scaffold, not the real SPM 1119/2 format where a single title is given with no bullet points; also the model answer is truncated mid-sentence, which no real scheme would do. The topic and register are within scope, but the item is a hybrid that would confuse a candidate trained on actual SPM papers.",
+    "student_view": "Real SPM gives me one title and lets me choose my own structure — these bullets feel like a guided worksheet, and the cut-off model answer teaches me nothing about how the examiner awards Content, Language and Organisation marks. I also can't tell what band this model is meant to be, so I can't calibrate my own writing against it.",
+    "fixes": [
+     "Remove the three bullet points and present the title alone, matching the SPM 1119/2 Section B format (one title, 250+ words, no scaffolding).",
+     "Complete the model answer to full length and annotate it against the real SPM English marking bands (Content, Language, Organisation) so it functions as a mark-scheme exemplar.",
+     "Add a realistic mark allocation (e.g. 30 marks) and a brief band descriptor so the effort-to-marks relationship is visible to the student."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "20f1e760-2801-47f0-87e4-3429d1c379f2",
+   "subject": "Bahasa Inggeris",
+   "topic": "Environment and Nature",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "What can be inferred about the writer's perspective on human intervention in the environment?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "English 1119/1 Paper 1 Section A (Reading Comprehension) - but SPM uses a full passage, not a one-line stimulus",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is a generic inference MCQ with a one-sentence stimulus, which is not how SPM English presents reading comprehension; SPM requires a full passage and questions that test specific textual evidence. The distractors are also too obviously wrong and not grounded in the passage.",
+    "student_view": "This doesn't feel like a real SPM paper because there's no passage to read, and the answer is guessable from the question alone. It wouldn't teach me how to locate evidence or eliminate close distractors, which is what SPM actually tests.",
+    "fixes": [
+     "Provide a full SPM-length passage (e.g., 300-400 words) on the environment topic, with the question referring to specific lines or paragraphs.",
+     "Rewrite distractors so they are plausible misinterpretations of the passage, not extreme statements that can be rejected without reading.",
+     "Align the question with SPM command words (e.g., 'What does the writer suggest about...' or 'Which statement best reflects the writer's view?') and ensure the key is clearly supported by textual evidence."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "17f5563c-a6c6-4aea-8fd1-de6625c36725",
+   "subject": "Bahasa Inggeris",
+   "topic": "People and Work",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which of the following best describes the primary purpose of awareness campaigns on human trafficking and migration smuggling conducted through schools and media in Malaysia?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "English 1119/1 Paper 1 Section A (Directed Writing stimulus) or 1119/2 comprehension — but as a standalone objective item, none; SPM English does not use this 'purpose of a campaign' MCQ type",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM English 1119 does not test content knowledge about human trafficking campaigns via a four-option 'best description' MCQ; this is a Civics/PSHE-style item dressed as English. The stem is a long textbook-recall question, not a language-skill item.",
+    "student_view": "The answer is obviously the longest, most 'official-sounding' option — I can score without reading B, C or D properly, so it teaches me nothing about inference or vocabulary. Real 1119 items give a short stimulus and test a reading skill, not whether I know what a campaign is for.",
+    "fixes": [
+     "Replace with a genuine 1119-style item: a short stimulus (e.g. a poster or news snippet on a school anti-trafficking campaign) followed by an inference/vocabulary question, not a definitional 'primary purpose' MCQ.",
+     "If kept as a content item, move it to a Civics/PSHE or Bahasa Melayu Karangan context, not English 1119, and shorten the stem.",
+     "Make all four options similar in length and plausibility so the answer cannot be guessed from option length; remove the 'solely/without formal action' giveaway in D."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "2cfd3d2a-47c0-4f23-a579-317ad78d5979",
+   "subject": "Bahasa Inggeris",
+   "topic": "Society and Community",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which term best describes the type of community involvement demonstrated by the volunteers?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "English 1119/1 Paper 1 Section A (objective/reading comprehension) — closest fit, but the item type is not a standard SPM English objective format",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM English 1119 does not test sociology terminology like 'social stratification' or 'civic engagement' as a discrete MCQ; this is a textbook-recall item dressed as a stimulus question. The stimulus is decorative — the answer is retrievable from the definition alone without reading the scenario.",
+    "student_view": "The four options are all sociology terms I have never been asked to distinguish in any past-year or trial paper, and the 'stimulus' adds nothing — I could answer from the word 'volunteers' alone. It would not teach me any SPM scoring skill because SPM English MCQs test comprehension of the passage, not vocabulary labels for community concepts.",
+    "fixes": [
+     "Replace the definition-matching MCQ with an SPM-style comprehension item: ask what the volunteers' action shows about the community, or infer the writer's attitude, with distractors drawn from the stimulus text rather than from a glossary of sociology terms.",
+     "If the topic must stay 'Society and Community', frame it as a short reading passage (80–120 words) followed by 1–2 inference/vocabulary-in-context questions, matching the 1119 Paper 1 Section A style.",
+     "Remove or replace distractors 'social stratification', 'cultural diffusion', 'economic globalization' — these are above KSSM Form 4 English scope and would not appear as options in a real SPM English paper."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "02c4aeb4-4975-4e7f-9971-a5b0281d579a",
+   "subject": "Bahasa Inggeris",
+   "topic": "Media and Communication",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "What is the main purpose of the news article that Aini reads?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "English 1119/1 Paper 1 (Reading) - comprehension MCQ style, but SPM 1119 does not use standalone 4-option 'main purpose' MCQs on a one-line stimulus; closest real analogue is a reading comprehension sub-item",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is a one-sentence description of an article rather than the article itself, so students answer from the summary, not from text - real SPM reading items always give the actual passage. The 'main purpose' question is a legitimate reading skill but here it is answerable without reading anything, which is not how SPM tests it.",
+    "student_view": "I can pick A just from the stimulus line without ever seeing the article, so this teaches me nothing about locating purpose from a text. Option C (mobile phone) is a giveaway joke distractor that no real paper would include.",
+    "fixes": [
+     "Provide the actual short news article (3-5 sentences with the photo caption and organiser quote) as the stimulus, then ask the purpose question on it.",
+     "Replace the implausible 'advertise a new mobile phone model' distractor with a plausible misconception such as 'to warn readers about a road closure' or 'to review the food quality'.",
+     "Align to a real SPM 1119 reading item stem, e.g. 'What is the writer's main aim in this article?' and keep options parallel in length and register."
+    ],
+    "kbat_claim_ok": true
+   }
+  },
+  {
+   "row_id": "a93a33ec-f77b-4f98-92e9-f824e3ad31fb",
+   "subject": "Bahasa Inggeris",
+   "topic": "People and Work",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Ayat berikut yang betul untuk menggambarkan aktiviti Ali ialah:",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "English 1119/1 Paper 1 Section A (grammar/usage MCQ) — closest analogue, but SPM 1119 does not use this isolated-sentence grammar MCQ format; it uses error-correction and cloze in a stimulus",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is in Bahasa Melayu while all options and the key are English, which no real SPM English paper does — SPM 1119 keeps instructions and rubrics in English. Also, an isolated four-option tense MCQ with one obviously correct continuous form is not how SPM tests grammar; it embeds it in a cloze or error-correction passage.",
+    "student_view": "The Malay stem with English options is jarring and the answer is guessable from 'sedang terlibat sekarang' alone — I learn nothing about how SPM actually awards grammar marks inside a text. The distractors are too easy to eliminate by tense-matching rather than by real usage discrimination.",
+    "fixes": [
+     "Rewrite the stem and rubric fully in English to match SPM 1119 register (e.g. 'Choose the best answer to complete the sentence').",
+     "Embed the item in a short stimulus/passage (cloze or error-correction) rather than a standalone sentence, matching real SPM grammar testing.",
+     "Make distractors genuinely competing (e.g. 'has worked', 'works', 'was working') so the discrimination is about aspect/context, not just spotting the continuous form."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "5dc21999-135c-4455-a40a-77ed19e8277a",
+   "subject": "Bahasa Inggeris",
+   "topic": "Directed Writing",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "You are writing a formal letter of complaint to a hotel manager about poor service during your stay. Which opening salutation is MOST appropriate?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "English 1119/2 Paper 2 Section A Directed Writing (but this is not an SPM item type — SPM Directed Writing is a guided writing task, not an MCQ on salutations)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 1,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 1,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM English 1119/2 Directed Writing is a continuous guided-writing task (report/letter/article) marked on format, content and language — never a 4-option MCQ on salutations. This is a textbook-recall worksheet item, not an SPM item type.",
+    "student_view": "This is a Form 1 worksheet question, not SPM — real Directed Writing makes me actually write the letter and awards format marks for salutation, closing and signature in context. Answering this teaches me nothing about how the 15 format marks are actually earned.",
+    "fixes": [
+     "Replace the MCQ with a real Directed Writing prompt: give a stimulus (e.g. notes on poor service) and ask candidates to write a formal letter of complaint to the hotel manager in about 200 words.",
+     "If a format-check is wanted, embed it in the mark scheme: award 1 mark each for 'Dear Sir/Madam', complimentary close 'Yours faithfully', and signature — as SPM format marks, not as a standalone MCQ.",
+     "Remove 'To Whom It May Concern' as a distractor since it is also acceptable formal usage; ambiguous options do not appear in SPM."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "20030977-6a78-4ae5-9fed-465db0a571c0",
+   "subject": "Bahasa Inggeris",
+   "topic": "Vocabulary Building",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "In the sentence, what does the word 'lucid' most nearly mean?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "English 1119/1 Paper 1 Section A (Vocabulary/Cloze-style objective) — closest analogue, though SPM 1119 does not use standalone 'what does X mean' MCQ items",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "SPM 1119 objective items are embedded in a cloze/gap-fill or reading passage, not a standalone 'what does the word mean' MCQ with a one-sentence stimulus; the item is also answerable by matching the definition to the sentence's paraphrase, which is recall-level, not Applying. The distractors are weak because three of them are semantically unrelated to the context clue, so the key is guessable by elimination without understanding 'lucid'.",
+    "student_view": "This doesn't look like any 1119 Paper 1 I've done — real vocabulary items sit inside a passage with numbered gaps, and the options are usually near-synonyms that all fit grammatically, so you actually have to use the context. Here option D just repeats the sentence's own paraphrase ('easy to understand'), so it teaches me nothing about scoring; I'd get the mark without knowing what 'lucid' means.",
+    "fixes": [
+     "Embed the item in a short cloze/reading passage (e.g. a 120–150 word text with numbered gaps) as in 1119 Paper 1, rather than a standalone sentence.",
+     "Replace distractors with near-synonyms that are contextually plausible (e.g. 'vague but concise', 'detailed but confusing', 'simple but boring') so the key cannot be found by elimination.",
+     "Remove the paraphrase 'easy to understand' from the stimulus sentence so the answer is not given away by lexical overlap; use a context clue that requires inference."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "844e548c-9c8c-4763-9256-5a6e04b1bb5f",
+   "subject": "Bahasa Inggeris",
+   "topic": "Friendships and Relationships",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which of the following statements best reflects an appropriate response Ali should adopt to maintain a healthy friendship?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "English 1119/1 Paper 1 (Section A directed writing / Section B) — but this item is not a real SPM objective item type; SPM English 1119 does not use this kind of 'best response' MCQ",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM Bahasa Inggeris 1119 does not test 'appropriate response' MCQs; it uses comprehension, summary, directed writing and continuous writing. The stem and options read like a school counselling worksheet, not a Lembaga Peperiksaan item.",
+    "student_view": "This is not an SPM question — I have never seen a 'best reflects an appropriate response' MCQ in 1119. The answer is obvious from the options' length and tone, so it teaches me nothing about scoring real SPM marks.",
+    "fixes": [
+     "Replace with a real 1119 item type: e.g. a directed writing task (email/letter/article) where students advise a friend about communication, marked on content, format and language.",
+     "If an objective item is required, use a comprehension passage with inference/author's purpose questions in the 1119 Paper 1 Section A style, not a values-based 'best response' MCQ.",
+     "Remove the 'KBAT Menilai' label unless the item genuinely requires evaluation against a stimulus with plausible competing interpretations; this item is answerable by common sense."
+    ],
+    "kbat_claim_ok": false
+   }
+  }
+ ]
+}

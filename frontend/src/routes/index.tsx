@@ -65,6 +65,8 @@ import { useAuth } from "@/lib/auth";
 import { useStudentPrefs, FONT_SIZE_CLASS } from "@/hooks/useStudentPrefs";
 import { StudentSettingsSheet } from "@/components/StudentSettingsSheet";
 import { ExamPaperCard } from "@/components/ExamPaperCard";
+import { ProctoredExam } from "@/components/ProctoredExam";
+import { StuckCoach } from "@/components/StuckCoach";
 import { ExamPrefsSheet } from "@/components/ExamPrefsSheet";
 import { LogOut, BookOpen, Gamepad2 } from "lucide-react";
 import { LessonNotesModal } from "@/components/LessonNotesModal";
@@ -225,7 +227,7 @@ function KineticLyrics({
   };
 
   return (
-    <div className="relative aspect-[9/14] sm:aspect-[16/10] overflow-hidden rounded-3xl border border-primary/40 bg-black shadow-glow">
+    <div className="dark relative aspect-[9/14] sm:aspect-[16/10] overflow-hidden rounded-3xl border border-primary/40 bg-black text-white shadow-glow">
       {/* Layer 1 — Video b-roll background */}
       {safeVideo && !videoError ? (
         <video
@@ -1223,7 +1225,7 @@ function StudentFeed() {
       user?.email?.split("@")[0] ??
       "Student";
     return (
-      <div className="min-h-[100dvh] bg-[linear-gradient(180deg,#1a0533_0%,#2d0a6e_100%)]">
+      <div className="theme-adaptive min-h-[100dvh] bg-gradient-hero text-foreground">
         <div className="mx-auto max-w-lg">
           <ProfileBanner
             banner={prefs.banner}
@@ -1298,10 +1300,10 @@ function StudentFeed() {
     inDiagnostic && diagStatus && !diagStatus.diagnostic_complete ? diagStatus.questions_answered + 1 : questionNumber;
 
   return (
-    <div className="relative min-h-[100dvh] bg-[linear-gradient(180deg,#1a0533_0%,#2d0a6e_100%)] text-foreground overflow-hidden">
+    <div className="theme-adaptive relative min-h-[100dvh] bg-gradient-hero text-foreground overflow-hidden">
       <OfflineStatusBadge />
       {/* Ambient glow */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_-10%,oklch(0.65_0.24_295/0.35),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-glow" />
 
       {/* Essay marking countdown — live LLM grading can take minutes; show the
           remaining time before the 5-min timeout instead of a bare spinner. */}
@@ -1417,7 +1419,7 @@ function StudentFeed() {
 
         {/* Study Coach banner — diagnostic complete */}
         {diagStatus?.diagnostic_complete && !coachBannerDismissed && (
-          <section className="rounded-2xl border border-[oklch(0.65_0.22_300/0.55)] bg-[linear-gradient(135deg,oklch(0.35_0.18_300/0.5),oklch(0.3_0.18_260/0.5))] p-4 backdrop-blur shadow-glow">
+          <section className="rounded-2xl border border-[oklch(0.65_0.22_300/0.55)] bg-gradient-to-br from-primary/25 to-[oklch(0.55_0.2_260/0.2)] p-4 backdrop-blur shadow-glow">
             <div className="flex items-start gap-3">
               <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-primary text-lg">
                 🎯
@@ -1714,7 +1716,7 @@ function StudentFeed() {
           />
         ) : session && !useLegacyPlayer && diagramSvg ? (
           /* Collapsible diagram — collapsed by default to reduce visual noise */
-          <div className="rounded-2xl border border-neutral-800 bg-neutral-950 overflow-hidden">
+          <div className="dark rounded-2xl border border-neutral-800 bg-neutral-950 text-white overflow-hidden">
             <button
               type="button"
               onClick={() => setDiagramOpen((v) => !v)}
@@ -1821,7 +1823,7 @@ function StudentFeed() {
         ) : ((loading && !session) || hookPhase) && !inDiagnostic && !prefs.examMode ? (
           /* Loading interstitial: spinner (< 3s) → game (≥ 3s) → object_lesson card → question. */
           hookPhase && session?.object_lesson ? (
-            <div className="flex min-h-[76vh] flex-col overflow-hidden rounded-2xl shadow-md relative bg-black">
+            <div className="dark flex min-h-[76vh] flex-col overflow-hidden rounded-2xl shadow-md relative bg-black">
               {session.video_broll ? (
                 <video src={session.video_broll} autoPlay muted loop playsInline
                   className="absolute inset-0 w-full h-full object-cover" />
@@ -1943,6 +1945,33 @@ function StudentFeed() {
 
             {/* Exam Paper mode */}
             {prefs.examMode ? (
+              <ProctoredExam
+                sessionKey={session?.session_id}
+                qType={session?.question_type ?? "mcq"}
+                marks={(session?.sub_parts ?? []).reduce((n, p) => n + (p.marks ?? 0), 0) || null}
+                subject={session?.subject ?? activeSubject}
+                isLanguage={/bahasa|english|inggeris|melayu|cina/i.test(session?.subject ?? activeSubject)}
+                lang={activeLanguage === "ms" ? "ms" : "en"}
+                answered={!!feedback}
+                loading={loading || !session}
+                onExit={() => save({ examMode: false })}
+                onTimeUp={() => {
+                  if (!session || feedback || submittingText || checking) return;
+                  const qt = session.question_type ?? "mcq";
+                  const typed = qt === "short_answer" && (session.sub_parts?.length ?? 0) > 0
+                    ? Object.values(subPartAnswers).some((v) => v.trim())
+                    : textAnswer.trim().length > 0;
+                  if (qt === "mcq" || qt === "listening") {
+                    void (selected ? Promise.resolve() : submitToBackend("No answer"));
+                  } else if (!typed) {
+                    void submitToBackend("No answer");
+                  } else if (qt === "short_answer" && (session.sub_parts?.length ?? 0) > 0) {
+                    void handleSubPartsSubmit();
+                  } else {
+                    void handleTextSubmit();
+                  }
+                }}
+              >
               <ExamPaperCard
                 session={session}
                 examPrefs={prefs.examPrefs}
@@ -1965,6 +1994,7 @@ function StudentFeed() {
                 onTextSubmit={handleTextSubmit}
                 onAnswer={handleAnswer}
               />
+              </ProctoredExam>
             ) : (
             <>
 
@@ -1984,7 +2014,7 @@ function StudentFeed() {
             )}
 
             <section className={cn(
-              "rounded-2xl border p-5 transition-all shadow-md",
+              "dark rounded-2xl border p-5 transition-all shadow-md",
               "bg-neutral-950 text-white border-neutral-800",
               feedback && !isBossMode && "opacity-75",
               isBossMode && "ring-2 ring-red-500 border-red-500/60 shadow-[0_0_24px_rgba(239,68,68,0.35)]",
@@ -2097,6 +2127,21 @@ function StudentFeed() {
               </section>
             )}
 
+            {/* Practice-mode help: idle nudge + step-by-step start, from cached notes. Off in the
+                diagnostic (it measures what they know) and in SPM Exam mode (separate branch). */}
+            <StuckCoach
+              resetKey={session?.session_id}
+              subject={session?.subject ?? activeSubject}
+              topic={session?.topic ?? activeTopic}
+              language={langToApi(activeLanguage)}
+              question={session?.question ?? ""}
+              stimulus={session?.stimulus}
+              questionType={session?.question_type ?? "mcq"}
+              marks={(session?.sub_parts ?? []).reduce((n, p) => n + (p.marks ?? 0), 0) || undefined}
+              lang={activeLanguage === "ms" ? "ms" : "en"}
+              activity={`${selected ?? ""}|${textAnswer}|${JSON.stringify(subPartAnswers)}`}
+              disabled={loading || !session || !!feedback || inDiagnostic || isAwaitingQuestion}
+            />
 
             {(() => {
               const qt: QuestionType = session?.question_type ?? "mcq";
@@ -2218,7 +2263,7 @@ function StudentFeed() {
                 D: "border-emerald-400/80 bg-emerald-500 text-white",
               };
               return (
-                <div className="grid gap-2.5">
+                <div className="dark grid gap-2.5">
                   {LETTERS.map((letter) => {
                     const isChecking = checking === letter;
                     const isSelected = selected === letter;

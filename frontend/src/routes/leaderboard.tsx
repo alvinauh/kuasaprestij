@@ -73,19 +73,18 @@ function LeaderboardPage() {
   const medals = ["🥇", "🥈", "🥉"];
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#1a0533_0%,#2d0a6e_100%)] text-foreground">
-      <header className="mx-auto flex max-w-3xl items-center justify-between px-5 pt-6">
+    <div className="theme-adaptive min-h-screen bg-gradient-hero text-foreground">
+      <header className="mx-auto flex max-w-3xl items-center gap-3 px-5 pt-6">
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-card/50 px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" /> Back
         </Link>
-        <div className="flex items-center gap-2 font-display text-lg font-bold">
-          <Trophy className="h-5 w-5 text-yellow-400" />
-          Class Leaderboard 🏆
-        </div>
-        <div className="w-16" />
+        <h1 className="flex min-w-0 items-center gap-2 whitespace-nowrap font-display text-lg font-bold">
+          <Trophy className="h-5 w-5 shrink-0 text-yellow-400 light:text-amber-500" />
+          Class Leaderboard
+        </h1>
       </header>
 
       <main className="mx-auto max-w-3xl space-y-5 px-5 py-6">
@@ -135,16 +134,21 @@ function LeaderboardPage() {
                         "w-full rounded-t-2xl border border-border/60 px-2 py-3 text-center backdrop-blur",
                         heights[order],
                         order === 0
-                          ? "bg-yellow-500/20 border-yellow-400/50"
+                          ? "bg-yellow-500/20 border-yellow-400/50 light:bg-yellow-100 light:border-yellow-400"
                           : order === 1
-                            ? "bg-zinc-300/15 border-zinc-200/40"
-                            : "bg-amber-700/20 border-amber-500/40",
+                            ? "bg-zinc-300/15 border-zinc-200/40 light:bg-zinc-100 light:border-zinc-300"
+                            : "bg-amber-700/20 border-amber-500/40 light:bg-orange-100 light:border-orange-300",
                         isMe && "ring-2 ring-primary",
                       )}
                     >
                       <div className="truncate text-xs font-semibold">
                         {e.display_name ?? shortName(e.student_id, order)}
                       </div>
+                      {isMe && (
+                        <span className="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[10px] uppercase text-primary-foreground">
+                          You
+                        </span>
+                      )}
                       <div className="mt-1 font-display text-xl font-bold">
                         {e.total_score}
                       </div>

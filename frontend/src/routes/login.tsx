@@ -244,8 +244,9 @@ function LoginPage() {
     setInfo(null);
   };
 
+  // Login is a dark design in both themes: .dark keeps its tokens and accent colours dark.
   return (
-    <div className="min-h-[100dvh] lg:grid lg:grid-cols-[55%_45%]">
+    <div className="dark min-h-[100dvh] text-foreground lg:grid lg:grid-cols-[55%_45%]">
       {/* Left: hero panel (desktop only) */}
       <HeroPanel />
 

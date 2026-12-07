@@ -1,0 +1,328 @@
+{
+ "questions": [
+  {
+   "row_id": "6f0fd95c-5c78-44ff-bc65-5ebd6cb4a4e1",
+   "subject": "Mathematics",
+   "topic": "Probability",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Two marbles are drawn at random without replacement. What is the probability that both marbles are red?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (SPM KSSM)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 5,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is structurally sound and within KSSM scope, but the distractors are weak and the cognitive demand is routine application, not the KBAT level claimed. Real SPM Paper 1 would typically embed this in a slightly richer context or use more plausible misconception traps.",
+    "student_view": "The distractors are too easy to eliminate—2/9 is the only answer that comes from the correct two-step multiplication, so I can guess without understanding. It doesn't teach me to distinguish between with/without replacement errors because the wrong options don't reflect those mistakes clearly.",
+    "fixes": [
+     "Replace distractors with values from common errors: 1/4 (5/10 × 5/10 with replacement), 1/5 (5/10 × 4/10), and 5/9 (5/10 + 4/9 or similar).",
+     "Add a second part or rephrase as a two-mark structured item to match the effort, or keep as MCQ but ensure distractors are plausible.",
+     "Consider embedding in a context (e.g., 'A box contains...') to align with SPM stimulus style, though not strictly necessary for Paper 1."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "0c7585db-b1ad-4e3e-8b40-4395a06616b6",
+   "subject": "Mathematics",
+   "topic": "Number Bases",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which of the following correctly shows the place values, digit values, and number value of 234₅ in base 10?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (Number Bases)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is over-specified and reads like a textbook worked example rather than an SPM objective item; real SPM would ask a single direct conversion or place-value identification, not a three-part 'which correctly shows' checklist. The distractors are plausible but the option lengths and repeated structure make the key visually obvious.",
+    "student_view": "This doesn't feel like a real Paper 1 question — it's too wordy and the answer options are all the same shape, so I can spot the right one by pattern rather than by doing the maths. It also wouldn't teach me how SPM actually tests this: usually one clean conversion or a 'state the value of the digit' item, not a triple-check.",
+    "fixes": [
+     "Shorten the stem to a single command: 'Express 234₅ as a number in base 10.' and keep only the number-value options as distractors.",
+     "If testing place value and digit value, split into two separate 1-mark items rather than one compound MCQ.",
+     "Make distractors differ in structure (e.g., one with wrong place values, one with wrong arithmetic, one with base-10 confusion) so the key is not identifiable by option length or format."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "0ea3d729-9527-4014-80d3-d29683a946dc",
+   "subject": "Mathematics",
+   "topic": "Plans and Elevations",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berapakah luas lantai bilik A?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (but topic is not an SPM Form 4 KSSM topic in this form)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 1,
+     "syllabus_precision": 1,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "This is a primary-school area question dressed with an irrelevant elevation stimulus; SPM Mathematics does not test 'Plans and Elevations' as a Form 4 KSSM topic, and the cognitive demand is far below SPM. The distractor set is arbitrary and the stimulus is decorative, not functional.",
+    "student_view": "The 2.5 m wall height is a red herring that no real SPM paper would include just to be ignored, and the options 10/12/13/14 are not built from real misconceptions. It teaches me nothing about how SPM would actually assess plans and elevations.",
+    "fixes": [
+     "Replace the topic with an actual KSSM Form 4 Mathematics topic (e.g. Plans and Elevations is not in KSSM Form 4 Mathematics; use a genuine SPM topic such as 'Matriks' or 'Garis Lurus').",
+     "If keeping a plan/elevation context, make the stimulus essential: ask for a quantity that requires interpreting the elevation (e.g. total surface area to be painted, or volume), not a trivial length×width.",
+     "Rebuild distractors from plausible errors (e.g. 4×3×2.5 = 30, 4+3 = 7, 2(4+3) = 14) and remove the unused height if it is not needed."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "aff31a99-132f-4fc7-825d-4b1ded1755f5",
+   "subject": "Mathematics",
+   "topic": "Patterns and Sequences",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "What is the 8th term of the sequence?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (Patterns and Sequences)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is structurally close to an SPM Paper 1 objective question, but the distractors are too weak and the KBAT claim is overstated for a straightforward pattern-recognition task.",
+    "student_view": "The options are too easy to eliminate because only 65 fits the pattern, so it doesn't test careful working; a real SPM question would have distractors from common mistakes like using n² or off-by-one errors.",
+    "fixes": [
+     "Replace distractors with plausible errors: 64 (n²), 67 (n²+3), 50 (7th term), 82 (n²+18) to test misconception.",
+     "Remove the 'Or use the rule n² + 1' from the explanation if the question is meant to be KBAT; instead, ask for the rule or a term further out to increase demand.",
+     "Change the stem to a stimulus-based context (e.g., a diagram of tiles) to match SPM's tendency to use real-world contexts for pattern questions."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "fe885484-ad48-410f-b061-57e042635db4",
+   "subject": "Mathematics",
+   "topic": "Quadratic Functions",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which statement correctly describes the graph of this function?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 2,
+     "syllabus_precision": 5,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The content and vertex-form stimulus are within KSSM Form 4 and the wording is acceptable, but the item is pure recall of 'negative a means opens down, vertex is max' with no calculation or interpretation. Real SPM Paper 1 would more likely ask for the axis of symmetry, the range, or the effect of a transformation, not a four-way sign check.",
+    "student_view": "This is a one-step sign check dressed as a description question; the four options are just the two binary choices (up/down and max/min) crossed, so I can eliminate by knowing one fact. It does not train me to handle SPM items where I must form the vertex from completed-square form or read off the range.",
+    "fixes": [
+     "Replace the stimulus with a function not already in vertex form, e.g. f(x) = -2x^2 + 12x - 13, so the student must complete the square or use x = -b/2a to find the vertex before judging max/min.",
+     "Make the distractors reflect real misconceptions: e.g. vertex at (-3, 5), maximum value 5 vs maximum point (3,5), or 'opens downward and has minimum value 5'.",
+     "Add a second required judgement in the stem, such as 'state the maximum value and the equation of the axis of symmetry', to lift the demand to SPM applying level."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "f90ff916-148c-49c7-a65f-e8e8de957612",
+   "subject": "Mathematics",
+   "topic": "Angles of Elevation and Depression",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "What is the height of the flagpole, in metres?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 5,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem and command word are SPM-appropriate, but the key is wrong (should be 16√3 m, not 24√3 m) and the distractors are not built from real misconceptions. A real SPM MCQ would have one correct answer and three plausible wrong answers from common errors.",
+    "student_view": "The answer key doesn't match the working, and the options are just different surd forms—I can't tell which mistake each distractor is testing. It wouldn't teach me to spot the classic tan vs sin/cos mix-up or the 48/√3 rationalisation error.",
+    "fixes": [
+     "Correct the key to A (24√3 m) and ensure the explanation matches.",
+     "Replace distractors with values from common errors: 48 tan 30° = 16√3 (correct), 48 sin 30° = 24, 48 cos 30° = 24√3, 48 / tan 30° = 48√3.",
+     "Add a simple diagram or keep the stimulus but make the numbers less 'textbook-perfect' to match SPM style."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "fe885484-ad48-410f-b061-57e042635db4",
+   "subject": "Mathematics",
+   "topic": "Quadratic Functions",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which statement correctly describes the relationship between the graphs of f and g?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (Quadratic Functions)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 5,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is within KSSM scope and uses a clean stimulus, but the distractors are too easy to eliminate by length and the 'Analyse' KBAT label overstates a straightforward vertex comparison. Real SPM Paper 1 would make the options more parallel and include a distractor that tests a genuine misconception such as confusing the sign of the horizontal shift.",
+    "student_view": "Option A is the longest and the only one that matches the key, so I can guess it without doing the maths; that would not teach me to distinguish vertical from horizontal translations. Also, calling this 'Analyse' is a stretch when it is just reading two vertices.",
+    "fixes": [
+     "Make all four options similar in length and structure, e.g. 'shifted 3 units down', 'shifted 3 units up', 'shifted 3 units left', 'shifted 3 units right'.",
+     "Replace option C with a misconception distractor such as 'g has vertex (0, 1)' or 'g is wider than f' to test understanding of the coefficient.",
+     "Relabel the KBAT level as 'Applying' rather than 'Analyse' to match the actual cognitive demand."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "d5463539-5731-4a19-80b8-f36ae28bc1d9",
+   "subject": "Mathematics",
+   "topic": "Trigonometry",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Hitungkan tinggi tiang bendera itu, dalam m, betul kepada dua tempat perpuluhan.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (Trigonometry)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 5,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is structurally sound and within KSSM Form 4 trigonometry, but the distractors are weak: two are not plausible from the given data, so the key is guessable without trigonometry. Real SPM MCQ distractors usually encode specific misconceptions.",
+    "student_view": "I can eliminate A and C immediately because they don't come from 12 and 35°, so it's really a two-way guess. It doesn't test whether I know when to use tan versus sin/cos, which is what SPM actually rewards.",
+    "fixes": [
+     "Replace distractors A and C with values from plausible errors: 12 × sin 35° ≈ 6.88 (already B), 12 ÷ tan 35° ≈ 17.14, or 12 ÷ sin 35° ≈ 20.92.",
+     "Make the stem slightly more SPM-like by specifying 'sudut dongak' is measured from the horizontal at eye level, or add a small diagram reference as real papers do.",
+     "Consider raising cognitive demand by asking for the distance from the student to the top of the flagpole (hypotenuse) or combining with a second observation, to justify the 'Aplikasi' label more strongly."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "0c7585db-b1ad-4e3e-8b40-4395a06616b6",
+   "subject": "Mathematics",
+   "topic": "Number Bases",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "What is the 4‑bit binary representation of the decimal number 13 that the clock would use for a single digit display?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (Number Bases)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is over-decorated with a 7-segment clock scenario that adds no mathematical demand, and the item is a straight decimal-to-binary conversion that SPM would normally set as a short structured question or a simpler objective item. The distractors are weak because they are not anchored to common base-conversion errors.",
+    "student_view": "This feels like a textbook exercise dressed up with a clock story; the answer is just 13 in binary and the options do not punish the usual mistakes like reading remainders top-to-bottom or confusing 8+4+1 with 8+2+1. It would not teach me how SPM actually tests number bases, where they usually ask for conversion in context or a comparison of values.",
+    "fixes": [
+     "Remove the 7-segment clock framing or make it functional: e.g. ask which 4-bit code would light segments for digit 13, or give a faulty clock output and ask for the decimal digit.",
+     "Replace distractors with misconception-based options such as 1011 (reading remainders top-to-bottom), 1110 (13 in excess-1 or misplacing bits), and 1100 (dropping the 1s bit).",
+     "Align wording with SPM objective style: 'State the 4-bit binary representation of 13' or '13 in base two is' rather than a narrative about a digital clock."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "0c7585db-b1ad-4e3e-8b40-4395a06616b6",
+   "subject": "Mathematics",
+   "topic": "Number Bases",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "What is the digit value of the digit 4 in the numeral 342₅?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Mathematics 1449/1 Paper 1 objective (Number Bases)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item tests a single recall-level fact (digit value = digit × place value) and the distractors are weak, with D being a symbolic expression rather than a plausible numerical misconception. Real SPM Number Bases MCQs usually embed the digit-value concept in a conversion or comparison task, not a standalone definitional recall.",
+    "student_view": "This feels like a textbook checkpoint, not an SPM question — the answer is basically the definition, and option D is obviously not a number so it cannot be the digit value. It would not teach me to handle the actual SPM style where I have to convert or compare numerals in different bases.",
+    "fixes": [
+     "Replace the standalone recall with a stimulus that requires using digit value in a conversion or comparison, e.g. 'State the value of the numeral 342₅ in base 10' or 'Which numeral has the largest value?'",
+     "Replace distractor D (4 × 5²) with a plausible numerical misconception such as 4 × 5² = 100 or 4 × 5⁰ = 4, so all options are numbers a student might actually compute.",
+     "Remove the redundant 'A student is asked to determine...' sentence from the stimulus; SPM stems are direct and do not narrate the task."
+    ],
+    "kbat_claim_ok": false
+   }
+  }
+ ]
+}

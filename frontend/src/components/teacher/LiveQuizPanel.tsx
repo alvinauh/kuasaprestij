@@ -55,7 +55,10 @@ const LETTER_BG: Record<Letter, string> = {
   C: "bg-amber-500",
   D: "bg-emerald-500",
 };
-const QUESTION_SECONDS = 20;
+const QUESTION_SECONDS_PRESETS = [30, 60, 90];
+const fmtPreset = (sec: number) => (sec < 60 ? `${sec}s` : sec % 60 === 0 ? `${sec / 60} min` : `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`);
+const MIN_QUESTION_SECONDS = 5;
+const MAX_QUESTION_SECONDS = 300;  // mirrors the backend clamp in /classroom_live/start
 /** Pause on the results screen before the next round starts by itself. */
 const BETWEEN_ROUNDS_MS = 8000;
 const QUESTION_COUNTS = [3, 5, 8, 10];
@@ -78,6 +81,7 @@ interface Match {
   topic: string;
   game: string | null;
   gameSeconds: number;
+  questionSeconds: number;
   steps: MatchStep[];
 }
 
@@ -131,6 +135,7 @@ export function LiveQuizPanel({ classroomId, classroomName, classroomSubject, in
   const [questionCount, setQuestionCount] = useState(5);
   const [game, setGame] = useState<string>("dino");
   const [gameSeconds, setGameSeconds] = useState(60);
+  const [questionSeconds, setQuestionSeconds] = useState(30);
 
   // Match run
   const [phase, setPhase] = useState<"setup" | "preparing" | "ready" | "running" | "done">("setup");
@@ -298,7 +303,7 @@ export function LiveQuizPanel({ classroomId, classroomName, classroomSubject, in
               subject: m.subject,
               topic: m.topic,
               arena_id: m.arenaId,
-              duration_s: QUESTION_SECONDS,
+              duration_s: m.questionSeconds,
             })
           : await startLiveGame({
               classroom_id: classroomId,
@@ -344,7 +349,7 @@ export function LiveQuizPanel({ classroomId, classroomName, classroomSubject, in
       const steps: MatchStep[] = Array.from({ length: count }, (_, index) => ({ kind: "question" as const, index }));
       if (game !== "none") steps.push({ kind: "game" });
       if (steps.length === 0) throw new Error("Nothing to play — pick some questions or a game.");
-      const m: Match = { arenaId: freshArena, quizId, subject: subject.subject, topic, game: game === "none" ? null : game, gameSeconds, steps };
+      const m: Match = { arenaId: freshArena, quizId, subject: subject.subject, topic, game: game === "none" ? null : game, gameSeconds, questionSeconds: Math.max(MIN_QUESTION_SECONDS, Math.min(MAX_QUESTION_SECONDS, questionSeconds)), steps };
       setMatch(m);
       setPaused(false);
       // Wait for the teacher: the match only starts when they press Start game.
@@ -524,6 +529,8 @@ export function LiveQuizPanel({ classroomId, classroomName, classroomSubject, in
               setGame={setGame}
               gameSeconds={gameSeconds}
               setGameSeconds={setGameSeconds}
+              questionSeconds={questionSeconds}
+              setQuestionSeconds={setQuestionSeconds}
               players={lobby.length}
               error={matchError}
               onStart={() => void prepareMatch()}
@@ -545,7 +552,7 @@ export function LiveQuizPanel({ classroomId, classroomName, classroomSubject, in
             <div className="flex flex-col items-center gap-3 py-16 text-center">
               <Loader2 className="h-10 w-10 animate-spin text-violet-300" />
               <p className="text-2xl font-black">Preparing {questionCount} questions…</p>
-              <p className="text-white/60">{subject?.subject} · {topic} · usually 15–40 seconds</p>
+              <p className="text-white/60">{subject?.subject} · {topic} · </p>
               <p className="text-sm text-white/40">Students can keep joining with the PIN while you wait.</p>
             </div>
           )}
@@ -675,6 +682,8 @@ function MatchSetup(props: {
   setGame: (g: string) => void;
   gameSeconds: number;
   setGameSeconds: (s: number) => void;
+  questionSeconds: number;
+  setQuestionSeconds: (s: number) => void;
   players: number;
   error: string | null;
   onStart: () => void;
@@ -687,7 +696,7 @@ function MatchSetup(props: {
     `flex-1 rounded-lg border py-1.5 text-sm ${on ? "border-amber-400 bg-amber-500/20 font-bold" : "border-white/15 text-white/60 hover:bg-white/5"}`;
   const questionsOn = p.questionCount > 0;
   const minutes = Math.ceil(
-    (p.questionCount * (QUESTION_SECONDS + BETWEEN_ROUNDS_MS / 1000) + (p.game !== "none" ? p.gameSeconds + BETWEEN_ROUNDS_MS / 1000 : 0)) / 60,
+    (p.questionCount * (p.questionSeconds + BETWEEN_ROUNDS_MS / 1000) + (p.game !== "none" ? p.gameSeconds + BETWEEN_ROUNDS_MS / 1000 : 0)) / 60,
   );
   const canStart = !!p.subjectLabel && (!questionsOn || !!p.topic) && (questionsOn || p.game !== "none");
   return (
@@ -731,13 +740,38 @@ function MatchSetup(props: {
           </select>
         </label>
         <div className="space-y-1 text-xs text-white/50">
-          Number of questions ({QUESTION_SECONDS}s each)
+          Number of questions 
           <div className="flex gap-2">
             {[0, ...QUESTION_COUNTS].map((n) => (
               <button key={n} type="button" onClick={() => p.setQuestionCount(n)} className={chip(p.questionCount === n)}>
                 {n === 0 ? "None" : n}
               </button>
             ))}
+          </div>
+        </div>
+        <div className="space-y-1 text-xs text-white/50">
+          Time per question
+          <div className="flex flex-wrap items-center gap-2">
+            {QUESTION_SECONDS_PRESETS.map((sec) => (
+              <button key={sec} type="button" onClick={() => p.setQuestionSeconds(sec)} className={`${chip(p.questionSeconds === sec)} min-w-[3.5rem]`}>{fmtPreset(sec)}</button>
+            ))}
+            <label className="flex items-center gap-1 text-white/60">
+              Custom
+              <input
+                type="number"
+                inputMode="numeric"
+                min={MIN_QUESTION_SECONDS}
+                max={MAX_QUESTION_SECONDS}
+                value={p.questionSeconds}
+                onChange={(e) => {
+                  const n = Math.round(Number(e.target.value));
+                  if (Number.isFinite(n) && n >= 0) p.setQuestionSeconds(Math.min(MAX_QUESTION_SECONDS, n));
+                }}
+                onBlur={() => p.setQuestionSeconds(Math.max(MIN_QUESTION_SECONDS, p.questionSeconds))}
+                className="w-16 rounded-lg border border-white/15 bg-[#1a0f3a] px-2 py-1.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+              />
+              s
+            </label>
           </div>
         </div>
       </div>
@@ -772,7 +806,7 @@ function MatchSetup(props: {
         <Brain className="h-5 w-5" /> Prepare match
       </button>
       <p className="text-center text-xs text-white/40">
-        {[questionsOn && `${p.questionCount} questions`, p.game !== "none" && `${p.gameSeconds}s ${liveGame(p.game).name}`]
+        {[questionsOn && `${p.questionCount} questions × ${p.questionSeconds}s`, p.game !== "none" && `${p.gameSeconds}s ${liveGame(p.game).name}`]
           .filter(Boolean)
           .join(" → ")}
         {canStart && ` · about ${minutes} min · you start it when players have joined`}

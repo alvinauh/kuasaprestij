@@ -78,6 +78,20 @@ _SUBJECT_LANGUAGE_MAP = {
 # Q1 is always served from the anchor cache (studio_node) at Memahami.
 # Q2+ are generated fresh by generator_node at escalating cognitive levels.
 KBAT_SEQUENCE = ["Memahami", "Mengaplikasi", "Menganalisis", "Menilai"]
+_KBAT_DIFFICULTY_RANK = {level: i for i, level in enumerate(KBAT_SEQUENCE)}
+
+def _easiest_q1_candidates(candidates: list) -> list:
+    """Q1 is a warm-up (see _Q1_WARMUP_RULE in orchestrator.py), but a non-MCQ
+    question_bank accumulates items generated at every KBAT level across many
+    sessions (Q2+ generator_node output gets cached there too). Narrow to the
+    lowest kbat_level actually present so Q1 never hands a non-MCQ student a
+    Q3/Q4-difficulty item at random. Items missing kbat_level (legacy cache)
+    rank last — included only if nothing easier exists."""
+    if not candidates:
+        return candidates
+    ranked = [(c, _KBAT_DIFFICULTY_RANK.get(c.get("kbat_level"), len(KBAT_SEQUENCE))) for c in candidates]
+    min_rank = min(r for _, r in ranked)
+    return [c for c, r in ranked if r == min_rank]
 
 # ── Accommodation / pace profile (special-needs support) ──────────────────────
 # A student's condition-derived profile (set by a teacher via /derive_accommodations)
@@ -888,7 +902,7 @@ async def start_session(req: StartSessionRequest, background_tasks: BackgroundTa
                     _q1_full = _q1row.get("question_bank") or []
                     _q1_typed = [q for q in _q1_full if (q.get("question_type") or "mcq") == req.question_type and not _is_fallback_draft(q)]
                     if _q1_typed:
-                        state["draft"] = random.choice(_q1_typed)
+                        state["draft"] = random.choice(_easiest_q1_candidates(_q1_typed))
                         lesson_data = await asyncio.to_thread(
                             get_cached_lesson, req.topic, effective_subject, req.form_level, effective_language
                         )
@@ -6823,7 +6837,7 @@ async def export_mastery(
 # or kind="game" (timed arcade round, best run counts). Question points and
 # game points are scored and ranked separately. Schema: schema/classroom_arena.sql
 
-LIVE_QUESTION_SECONDS = 20
+LIVE_QUESTION_SECONDS = 30
 LIVE_GAME_SECONDS = 60
 LIVE_GAMES = {"dino": "Dino Run", "flappy": "Flappy Bird", "catch": "Catch Stars"}  # keep in sync with frontend src/lib/liveGames.ts
 
@@ -6862,6 +6876,115 @@ class LiveAnswerRequest(BaseModel):
     student_id: Optional[str] = None
     student_name: Optional[str] = None
     answer: str
+
+# ── SPM Exam proctoring ─────────────────────────────────────────────────────
+PROCTOR_EVENTS = {
+    "start", "end", "tab_hidden", "window_blur", "fullscreen_exit", "fullscreen_unsupported",
+    "copy", "cut", "paste", "context_menu", "strike_limit",
+    "paste_blocked", "bulk_insert", "timeout", "typing_summary",
+}
+PROCTOR_STRIKE_EVENTS = {"tab_hidden", "window_blur", "fullscreen_exit", "copy", "cut", "paste", "context_menu",
+                         "paste_blocked", "bulk_insert"}
+# typing_summary.detail = {q, keys, chars, blocked, secs}; more characters entered than
+# keystrokes made means text arrived some way other than typing (autofill, injected, dictated).
+def _typing_suspicious(d: Optional[dict]) -> bool:
+    if not isinstance(d, dict):
+        return False
+    try:
+        chars, keys = int(d.get("chars") or 0), int(d.get("keys") or 0)
+    except (TypeError, ValueError):
+        return False
+    return chars >= 60 and chars > 2 * max(keys, 1)
+
+
+class ProctorEvent(BaseModel):
+    event: str
+    ts: Optional[str] = None
+    detail: Optional[dict] = None
+
+
+class ProctorBatch(BaseModel):
+    attempt_id: str
+    subject: Optional[str] = None
+    events: list[ProctorEvent]
+
+
+@app.post("/proctor/events")
+async def proctor_events(req: ProctorBatch, auth: tuple = Depends(require_any_auth)):
+    """Student's browser reports integrity signals while SPM Exam mode is active."""
+    uid, _role = auth
+    attempt = req.attempt_id[:64]
+    rows = []
+    for ev in req.events[:25]:
+        if ev.event not in PROCTOR_EVENTS:
+            continue
+        detail = ev.detail if ev.detail and len(json.dumps(ev.detail)) < 500 else None
+        client_ts = None
+        if ev.ts:
+            try:
+                client_ts = _parse_ts(ev.ts).isoformat()
+            except Exception:
+                client_ts = None
+        rows.append({"student_id": uid, "attempt_id": attempt, "event": ev.event,
+                     "subject": (req.subject or "")[:80] or None, "detail": detail, "client_ts": client_ts})
+    if rows:
+        await asyncio.to_thread(lambda: supabase.table("proctor_events").insert(rows).execute())
+    return {"stored": len(rows)}
+
+
+class ScaffoldRequest(BaseModel):
+    subject: str
+    topic: str = ""
+    language: Optional[str] = None
+    question: str = ""
+    stimulus: Optional[str] = None
+    question_type: str = "mcq"
+    marks: Optional[int] = None
+
+
+@app.post("/scaffold")
+async def scaffold(req: ScaffoldRequest, auth: tuple = Depends(require_any_auth)):
+    """Start-here prompts for a student who is stuck in practice mode (built from cached
+    syllabus notes / worked examples, no LLM call). Never returns the current answer."""
+    from agents.scaffold import build_scaffold
+    return await asyncio.to_thread(
+        build_scaffold, supabase,
+        subject=req.subject[:80], topic=req.topic[:160], language=req.language or "",
+        question=req.question[:2000], stimulus=(req.stimulus or "")[:3000],
+        question_type=req.question_type, marks=req.marks,
+    )
+
+
+@app.get("/teacher/proctor/{student_id}")
+async def teacher_proctor_report(student_id: str, limit: int = 20, teacher_uid: str = Depends(require_teacher)):
+    """Integrity report: recent SPM Exam attempts for one of the teacher's students."""
+    if not await _is_admin(teacher_uid) and not await _teacher_owns_student(teacher_uid, student_id):
+        raise HTTPException(403, "Not your student")
+    res = await asyncio.to_thread(
+        lambda: supabase.table("proctor_events").select("attempt_id,event,subject,detail,created_at")
+            .eq("student_id", student_id).order("created_at", desc=True).limit(1000).execute()
+    )
+    attempts: dict = {}
+    for r in res.data or []:
+        a = attempts.setdefault(r["attempt_id"], {"attempt_id": r["attempt_id"], "subject": r["subject"],
+                                                  "last_at": r["created_at"], "strikes": 0, "events": []})
+        if r["event"] in PROCTOR_STRIKE_EVENTS:
+            a["strikes"] += 1
+        if r["event"] == "typing_summary" and _typing_suspicious(r["detail"]):
+            a["odd_typing"] = a.get("odd_typing", 0) + 1
+        a["events"].append({"event": r["event"], "at": r["created_at"], "detail": r["detail"]})
+    out = sorted(attempts.values(), key=lambda a: a["last_at"], reverse=True)[:max(1, min(limit, 50))]
+    for a in out:
+        a["events"].reverse()
+        a["odd_typing"] = a.get("odd_typing", 0)
+        a["flagged"] = a["strikes"] >= 3 or a["odd_typing"] >= 2
+        # Server-side clock: first to last event, independent of the browser timer.
+        try:
+            a["duration_s"] = int((_parse_ts(a["events"][-1]["at"]) - _parse_ts(a["events"][0]["at"])).total_seconds())
+        except Exception:
+            a["duration_s"] = None
+    return {"student_id": student_id, "attempts": out}
+
 
 class LiveGameScoreRequest(BaseModel):
     live_session_id: str
@@ -7206,7 +7329,7 @@ async def classroom_live_start(req: LiveStartRequest, authorization: Optional[st
         "status": "active",
         "kind": "question",
         "arena_id": req.arena_id,
-        "duration_s": req.duration_s or LIVE_QUESTION_SECONDS,
+        "duration_s": max(5, min(300, req.duration_s or LIVE_QUESTION_SECONDS)),
     }
     res = await asyncio.to_thread(
         lambda: supabase.table("classroom_live_sessions").insert(row).execute()

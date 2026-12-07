@@ -1,0 +1,328 @@
+{
+ "questions": [
+  {
+   "row_id": "70a3d212-834c-42ee-bd9a-3c7d577994ee",
+   "subject": "Bahasa Cina",
+   "topic": "Tatabahasa Lanjutan",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Manakah antara berikut merupakan cara yang betul untuk menukar ayat di atas ke dalam bentuk pasif?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Paper 1 Bahagian Sistem Bahasa / Tatabahasa objektif (soalan tukar ayat aktif-pasif)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a single long sentence and the task is a mechanical active-to-passive conversion of an embedded relative clause, which is a legitimate Sistem Bahasa skill but SPM would normally test it on a shorter, cleaner sentence. The real killer is that the distractors are not principled misconceptions but word-order shuffles, so the item tests careful reading of four near-identical strings rather than grammar.",
+    "student_view": "Options A and B differ only by where 'semalam' sits, and C/D just move the whole clause around, so I am comparing strings, not grammar. Also the key is given as a full sentence rather than a letter, and the explanation says 'semalam' can go in two places while only one option is keyed, which would not teach me how the examiner awards the mark.",
+    "fixes": [
+     "Shorten the stem to a single-clause sentence (e.g. 'Ali membeli buku sejarah Melayu semalam.') so the passive conversion is the only issue, not relative-clause word order.",
+     "Replace the word-order-shuffle distractors with genuine misconceptions: missing 'oleh', wrong passive prefix (terbeli/membeli), and 'dia' not converted to the named pelaku.",
+     "Key the answer as a letter (A/B/C/D) and make the explanation state the single rule tested, removing the 'boleh diletakkan di dua tempat' hedge that contradicts a single keyed answer."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "cc04b829-96c8-4e93-91fe-bc27946b9677",
+   "subject": "Bahasa Cina",
+   "topic": "Kosa Kata Lanjutan",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah maksud perkataan \"menggelisahkan\" dalam ayat di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Bahagian A (Kosa Kata / Peribahasa objective) — closest match, though SPM kosa kata items are usually embedded in a passage or sentence with a clearer context",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus sentence is semantically incoherent — 'kejayaan... memang menggelisahkan' is a contradiction that no SPM passage would contain, and it makes the item a giveaway rather than a vocabulary test. SPM kosa kata items use natural, context-rich sentences where the target word's meaning is inferable but not trivially signposted.",
+    "student_view": "The sentence doesn't make sense — success that 'causes worry' but then 'proves you're ready' is contradictory, so I'd pick D just because it's the only negative option that fits 'gelisah'. This wouldn't teach me to distinguish near-synonyms the way real SPM kosa kata items do.",
+    "fixes": [
+     "Replace the stimulus with a natural sentence where 'menggelisahkan' is used coherently, e.g. 'Berita tentang banjir di kampung halamannya sungguh menggelisahkan ibu bapa mangsa.'",
+     "Make distractors plausible near-synonyms or confusable words (e.g. 'menyebabkan rasa kecewa', 'menyebabkan rasa takut', 'menyebabkan rasa sedih') rather than obviously wrong emotions.",
+     "Align the claimed KBAT level: this is 'Memahami' only if the context requires inference; as written it is recall of the root word 'gelisah'."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "9021d869-0ac7-4568-98bf-31072136294e",
+   "subject": "Bahasa Cina",
+   "topic": "Menulis",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which of the following opening sentences best follows the conventions for such a letter?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Bahasa Cina 6351/2 Bahagian A (Karangan Berformat - Surat Kiriman Rasmi) - but as an MCQ it does not match any real SPM section",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 2,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM Bahasa Cina tests letter-writing as a full guided composition in 6351/2, never as a 4-option MCQ on opening sentences; this item type does not exist in the real paper. The content is syllabus-relevant but the assessment format is fabricated.",
+    "student_view": "I have never seen an SPM paper ask me to pick an opening line from four options - real papers make me write the whole surat rasmi. This would not teach me how marks are actually awarded for format, isi, and bahasa in the karangan.",
+    "fixes": [
+     "Convert to a structured response: give the stimulus (restaurant scenario) and ask students to write the full formal complaint letter per SPM 6351/2 Bahagian A format, with mark scheme for format/isi/bahasa.",
+     "If keeping MCQ, reframe as a 'pilih kesalahan format' item within a longer karangan sample, matching the error-correction style used in 6351/1.",
+     "Remove the 'Menganalisis' KBAT label - selecting a greeting is recall/application, not analysis."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "c2f6d722-1e47-4ec4-b0a3-5527f65b68e7",
+   "subject": "Bahasa Cina",
+   "topic": "Tatabahasa",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which particle should be inserted in the blank to complete the sentence correctly?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (SPM Bahasa Cina 6351/1 Paper 1 is comprehension/objective on passages; grammar is not tested as isolated fill-in-the-blank particle items)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 1,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM Bahasa Cina does not test 助词 through a single isolated fill-in-the-blank sentence; grammar is assessed inside reading comprehension and 汉语知识 within a passage context. The item is a textbook drill, not a Lembaga Peperiksaan item.",
+    "student_view": "This is a one-line textbook exercise, not something I have ever seen in a real 6351/1 paper — there is no passage, no context, and the answer is guessable from the 'verb + 得 + complement' pattern alone. It would not teach me how SPM actually awards marks, because SPM never gives a mark for a bare particle insertion.",
+    "fixes": [
+     "Embed the particle test inside a short passage or dialogue (as in 汉语知识/理解文 sections) so the item matches SPM stimulus-based format.",
+     "Replace the isolated blank with a 'choose the correct sentence' or 'which sentence uses 得/地/的 correctly' item that requires comparing full sentences, matching SPM objective style.",
+     "Drop the 'Menganalisis' KBAT claim — a single particle insertion is recall/application, not analysis; if KBAT is intended, require inference from context."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "549a79b0-11a2-4127-a3bc-5f66d6af276c",
+   "subject": "Bahasa Cina",
+   "topic": "Membaca Teks",
+   "language": "Bahasa Cina",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "根据上述情境，小明应该怎么做才符合老师的指令？",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Bahasa Cina 6351/1 Kertas 1 Bahagian B Pemahaman (petikan/soalan pemahaman) — but this item is not a real SPM item type",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 1,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM Bahasa Cina comprehension items use a longer authentic passage and ask for inference, meaning-in-context or author's intent, not a one-line classroom vignette testing the literal meaning of '读一读'. The answer is recoverable by matching the word '读' to '朗读', which is primary-school recall, not Form 4 SPM standard.",
+    "student_view": "This feels like a UPSR/primary item: the stimulus is two sentences and the 'correct' option just repeats the verb in the teacher's instruction, so I don't have to read or infer anything. It teaches me nothing about how SPM marks comprehension — no inference, no vocabulary-in-context, no 'mengapa penulis...' style demand.",
+    "fixes": [
+     "Replace the vignette with a 150–250 word authentic BM/BC passage (e.g. a short article or narrative) and ask an inference or meaning-in-context question tied to it, as in the real 6351/1 Pemahaman section.",
+     "Make the distractors test genuine misconceptions (e.g. confusing '读一读' with '默读'/'背诵'/'抄写' in a context where the teacher's purpose is ambiguous), not a simple verb-match.",
+     "Remove the 'KBAT: Aplikasi' label or raise the demand to application/analysis by requiring the student to justify why the action fits the instruction, with a mark scheme that rewards reasoning."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "d0bec3a8-ed34-4fd7-9bfa-bc2a37ee8f25",
+   "subject": "Bahasa Cina",
+   "topic": "Pemahaman Teks Lanjutan",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "What is the primary purpose of 李老师's statement?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Bahasa Cina 6351/1 Paper 1 (Pemahaman Teks) — objective comprehension section",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is a single short quote with an explicit '我们必须共同努力' cue, so the answer is lifted almost verbatim rather than inferred — this is recall-level, not the analysis the item claims. Real SPM Pemahaman items use a longer passage and require inference across sentences, not matching a keyword to an option.",
+    "student_view": "Option C is the longest and restates the quote's own words, so I can pick it without reading the passage — that teaches me nothing about scoring inference marks. The distractors (criticize government, humorous anecdote) are too obviously wrong to be real SPM traps.",
+    "fixes": [
+     "Lengthen the stimulus into a 3–5 sentence passage where the purpose must be inferred from tone and context, not from a single explicit '共同努力' phrase.",
+     "Rewrite distractors so each is a plausible misreading of the passage (e.g. 'to inform about recycling methods', 'to report a community complaint'), and equalise option lengths.",
+     "If the KBAT claim is Menganalisis, require the student to distinguish purpose from the supporting example — currently the explanation itself admits the example is subordinate, which is the giveaway."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "b45986e7-8702-40c5-bea2-6f001f16fa04",
+   "subject": "Bahasa Cina",
+   "topic": "Sastera Cina",
+   "language": "Bahasa Cina",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "根据上述散文片段，作者通过描写'鱼鳞在阳光下闪闪发亮'这一细节，主要想传达什么？",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Bahasa Cina 6351/1 Kertas 1 (Pemahaman) - soalan pemahaman petikan sastera",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is a reasonable literary extract, but the question asks for an abstract 'author's intent' that is not anchored in the text, and the distractors are too obviously wrong. Real SPM pemahaman items usually test explicit or closely inferable meaning with tighter, more plausible options.",
+    "student_view": "This feels like a textbook 'what is the theme' question rather than a real SPM item — the answer is just the longest, most abstract option, and I could pick it without reading the passage carefully. It doesn't teach me how to distinguish between close distractors, which is what SPM actually tests.",
+    "fixes": [
+     "Replace the abstract option D with a more concrete, text-based inference (e.g., '作者通过细节描写表现劳动人民的勤劳与朴实') and make the distractors closer in plausibility.",
+     "Add a second question or sub-question that requires quoting or paraphrasing a specific detail from the passage to justify the answer, aligning with SPM's emphasis on textual evidence.",
+     "Adjust the command word to 'jelaskan' or 'terangkan' with a short written response (2 marks) rather than a single MCQ, since SPM Kertas 1 pemahaman sastera often uses structured short-answer format."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "6dbf4118-345e-4f1e-8197-1759690e423c",
+   "subject": "Bahasa Cina",
+   "topic": "Kosa Kata",
+   "language": "Bahasa Cina",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "下列哪个拼音标注符合“上声的变调”规则？",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Bahasa Cina 6351/1 Paper 1 (Objektif) — Bahagian Kosa Kata / Sistem Bahasa",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The content (上声变调) is within KSSM Sistem Bahasa, but the item is a bare textbook-recall question with a stimulus that does nothing; SPM would embed the pinyin rule in a sentence or dialogue context. The distractors are also too easy to eliminate by pattern.",
+    "student_view": "The stimulus '老师让同学们朗读你好' is irrelevant — I can answer without reading it, so it does not test application. Also, options B and D both start with ní, and A/C both start with nǐ, so the answer is guessable from the first syllable alone; this would not teach me how SPM tests 变调 in context.",
+    "fixes": [
+     "Replace the stimulus with a short sentence or dialogue containing several 上声+上声 pairs (e.g. 请你把水果洗一洗) and ask which pinyin string is correct, so the rule is applied in context.",
+     "Make distractors plausible by varying only the tone of the first syllable while keeping the second correct, and include a distractor that reflects the common misconception that both syllables change.",
+     "Align wording with SPM command style: '下列句子中，哪个拼音标注是正确的？' rather than a meta-question about '符合规则'."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "d60c2f94-7a6a-4765-b8c5-c7fbb68f11e7",
+   "subject": "Bahasa Cina",
+   "topic": "Tatabahasa",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Pilihlah bentuk kata kerja pasif yang betul untuk melengkapkan ayat berikut: \"Buku itu ____ oleh Ali.\"",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "BM 1103/1 Bahagian A Sistem Bahasa (Tatabahasa) - objective",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The passive-voice item is within KSSM Tatabahasa scope, but the stem is over-scaffolded ('Pilihlah bentuk kata kerja pasif yang betul untuk melengkapkan ayat berikut') and the stimulus sentence is irrelevant to the blank, which real SPM would not do. Distractors are weak: 'menulis' and 'menulisnya' are trivially wrong by voice, and 'dituliskan' is a near-synonym trap that SPM would not use without a clear context requiring 'ditulis' over 'dituliskan'.",
+    "student_view": "The stimulus about Ali doing homework does nothing for the blank, so it feels like filler; and 'dituliskan' vs 'ditulis' is a coin-flip unless I know the exact rule, which the explanation doesn't teach me to distinguish. Real SPM would either give a context that forces 'ditulis' or avoid the -kan pair.",
+    "fixes": [
+     "Remove the irrelevant stimulus sentence or replace it with a short paragraph where the passive construction is needed for coherence (e.g., a notice about a book).",
+     "Change the stem to a standard SPM-style instruction: 'Pilih kata kerja pasif yang betul untuk melengkapkan ayat di bawah.' and drop 'bentuk kata kerja pasif' redundancy.",
+     "Replace 'dituliskan' with a more plausible distractor such as 'tertulis' or 'penulisan' to test voice/affix confusion rather than a rare -kan variant."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "5ed42d79-90f4-4729-9e10-8567fed96ab8",
+   "subject": "Bahasa Cina",
+   "topic": "Tatabahasa Lanjutan",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which sentence correctly uses the 把字句 to express this meaning?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (SPM Bahasa Cina 6354/1 is comprehension-based; explicit grammar MCQ on 把字句 structure is not a standard SPM section)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The grammar point (把字句 word order) is legitimate Form 4 content, but SPM Bahasa Cina does not test isolated sentence-structure recognition as a standalone MCQ with a 'which is correct' stem. The stimulus is a thin wrapper that adds nothing the question needs, which is a giveaway of a non-SPM item.",
+    "student_view": "This is a spot-the-grammatical-sentence drill, not a reading or language-use task I'd meet in the paper; the 'stimulus' about Lina is decoration I don't even need to read. It also doesn't teach me to score because real items test meaning-in-context, not just rejecting scrambled word order.",
+    "fixes": [
+     "Embed the 把字句 in a short passage or dialogue and ask a comprehension/usage question (e.g. which sentence best fits the blank), matching SPM's context-based style.",
+     "Make distractors reflect real learner errors (misplaced 已经, wrong 把/被 confusion, missing 了) rather than obviously scrambled strings like C and D.",
+     "Drop the 'Menganalisis' KBAT label or raise the demand to genuine analysis (compare two sentences' nuance), since recognising correct word order is application/recall."
+    ],
+    "kbat_claim_ok": false
+   }
+  }
+ ]
+}

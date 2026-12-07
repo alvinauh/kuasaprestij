@@ -17,6 +17,7 @@ import {
   Mic,
 } from "lucide-react";
 import type { Lesson, LessonSlide, LessonSlideLayout } from "@/services/api";
+import { formatMath } from "@/lib/formatMath";
 import { MermaidDiagram } from "@/components/MermaidDiagram";
 
 interface Props {
@@ -182,10 +183,10 @@ export function LessonSlideDeck({ open, onClose, lesson, subject, topic }: Props
                 {isTitle ? (
                   <div className="flex flex-1 flex-col justify-center">
                     <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">
-                      {slide.title}
+                      {formatMath(slide.title)}
                     </h1>
                     {slide.subtitle && (
-                      <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{slide.subtitle}</p>
+                      <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{formatMath(slide.subtitle)}</p>
                     )}
                   </div>
                 ) : (
@@ -193,16 +194,16 @@ export function LessonSlideDeck({ open, onClose, lesson, subject, topic }: Props
                     {/* Text column */}
                     <div className={`flex flex-col overflow-hidden ${showAside ? "flex-1" : "w-full"}`}>
                       <h2 className="font-display text-2xl font-bold leading-snug sm:text-3xl">
-                        {slide.title}
+                        {formatMath(slide.title)}
                       </h2>
                       {slide.subtitle && (
-                        <p className="mt-1 text-base text-muted-foreground">{slide.subtitle}</p>
+                        <p className="mt-1 text-base text-muted-foreground">{formatMath(slide.subtitle)}</p>
                       )}
                       {slide.layout === "formula" ? (
                         <div className="mt-5 flex flex-col gap-3 overflow-y-auto pr-2">
                           {(slide.bullets ?? []).map((b, i) => (
                             <div key={i} className="rounded-xl border border-violet-500/30 bg-violet-500/10 px-5 py-3 text-center font-mono text-xl font-semibold text-foreground">
-                              {b}
+                              {formatMath(b)}
                             </div>
                           ))}
                         </div>
@@ -213,15 +214,15 @@ export function LessonSlideDeck({ open, onClose, lesson, subject, topic }: Props
                             if (parts.length === 2) {
                               return (
                                 <li key={i} className="flex flex-col gap-1 text-base leading-relaxed sm:text-lg">
-                                  <span className="text-amber-400/90 line-through">{parts[0]}</span>
-                                  <span className="text-emerald-400">→ {parts[1]}</span>
+                                  <span className="text-amber-400/90 line-through">{formatMath(parts[0])}</span>
+                                  <span className="text-emerald-400">→ {formatMath(parts[1])}</span>
                                 </li>
                               );
                             }
                             return (
                               <li key={i} className="flex items-start gap-3 text-lg leading-relaxed sm:text-xl">
                                 <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary-glow" />
-                                <span>{b}</span>
+                                <span>{formatMath(b)}</span>
                               </li>
                             );
                           })}
@@ -231,7 +232,7 @@ export function LessonSlideDeck({ open, onClose, lesson, subject, topic }: Props
                           {(slide.bullets ?? []).map((b, i) => (
                             <li key={i} className="flex items-start gap-3 text-lg leading-relaxed sm:text-xl">
                               <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary-glow" />
-                              <span>{b}</span>
+                              <span>{formatMath(b)}</span>
                             </li>
                           ))}
                         </ul>
@@ -271,7 +272,7 @@ export function LessonSlideDeck({ open, onClose, lesson, subject, topic }: Props
             {showNotes && slide.notes && (
               <div className="border-t border-border/60 bg-muted/40 px-6 py-3 text-sm text-muted-foreground">
                 <span className="mr-2 font-semibold text-foreground">Say:</span>
-                {slide.notes}
+                {formatMath(slide.notes)}
               </div>
             )}
 

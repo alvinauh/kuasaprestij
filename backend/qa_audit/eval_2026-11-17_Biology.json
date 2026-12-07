@@ -1,0 +1,326 @@
+{
+ "questions": [
+  {
+   "row_id": "5dc6dbd2-4c5f-478c-815a-9933300d8f3a",
+   "subject": "Biology",
+   "topic": "Transport in Humans and Animals",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "Sistem peredaran darah manusia melibatkan jantung, salur darah, dan darah sebagai medium pengangkutan. Rajah di bawah mewakili struktur salur darah dan proses pertukaran bahan di peringkat tisu.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/2 Paper 2 Bahagian B (structured, stimulus-based)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is structurally close to an SPM Paper 2 structured question, but part (c) is a textbook-recall explanation rather than a stimulus-driven KBAT item, and the mark scheme for (a) and (b) is too generous for 2 marks each. The wording is generally Baku but the stem is slightly chatty.",
+    "student_view": "Part (c) feels like a standard textbook question, not a real SPM KBAT item; I could just regurgitate the athlete's heart adaptation without analysing data. Also, the mark allocation for (a) and (b) seems too high for the number of points required, so I wouldn't learn how to budget marks.",
+    "fixes": [
+     "Replace part (c) with a stimulus (e.g., a graph or table comparing cardiac output, stroke volume, and heart rate for athlete vs. non-athlete) and ask students to analyse and explain the difference, making it truly C4.",
+     "Reduce marks for (a) to 1 mark (any one characteristic) or require three characteristics for 2 marks, and for (b) specify 'explain the role of diffusion gradient and capillary structure' to justify 2 marks.",
+     "Remove the introductory sentence 'Sistem peredaran darah manusia melibatkan...' as it is unnecessary and makes the stem feel like a textbook excerpt; start directly with the diagram description."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "749d4ca5-c2d6-479c-85f8-eeb06032643d",
+   "subject": "Biology",
+   "topic": "Respiratory System in Humans and Animals",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which statement correctly describes a key difference between the mammalian and avian respiratory systems?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is structurally a valid SPM Paper 1 MCQ, but the stem is too broad and the key is a textbook comparison rather than a stimulus-based analysis. Distractor D is a common misconception but is not parallel in specificity to the key, making the answer partly guessable by length and detail.",
+    "student_view": "This feels like a textbook-recall question dressed up as 'analysing' — the key is the longest, most detailed option, so I could pick it without really understanding the airflow difference. It doesn't teach me how SPM would test this with a diagram or data.",
+    "fixes": [
+     "Narrow the stem to a specific functional comparison (e.g., 'Which statement best explains why avian gas exchange is more efficient than mammalian gas exchange?') so the key is not just a definition.",
+     "Make distractors parallel in length and specificity to the key, and ensure each targets a distinct misconception (e.g., air sacs as gas-exchange site, diaphragm absence, pleural cavity).",
+     "Add a simple stimulus (e.g., a diagram of bird vs mammal respiratory tract) to justify the 'Menganalisis' KBAT claim and match SPM's stimulus-based style."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "e3e4d46a-488f-46bf-9743-bf4e5509ea2d",
+   "subject": "Biology",
+   "topic": "Movement of Substances across a Plasma Membrane",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which of the substances can move across the plasma membrane by simple diffusion without the aid of any protein channel or carrier?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 4,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a valid SPM-style MCQ, but the key is scientifically wrong: cholesterol is a lipid and does cross the bilayer by simple diffusion, so the item has two correct answers. SPM would never print an ambiguous key, and the explanation admitting the ambiguity is a red flag.",
+    "student_view": "If cholesterol also diffuses, then A and B are both correct — I'd be guessing which one the examiner wants, and that teaches me nothing about scoring. Real SPM MCQs have one unambiguously correct option; this feels like a textbook recall question with a broken key.",
+    "fixes": [
+     "Remove cholesterol from the stimulus and replace it with a substance that clearly cannot diffuse (e.g. sucrose or a large polar molecule), so only oxygen is correct.",
+     "Rewrite the stem to ask 'Which substance moves across the plasma membrane by simple diffusion?' and keep the four options as oxygen, glucose, potassium ion, and a protein — ensuring only one is correct.",
+     "Delete the explanatory sentence admitting ambiguity; the explanation should reinforce the single correct answer and why each distractor is wrong."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "c05ede97-e5e3-47e0-a777-1ad34361e46c",
+   "subject": "Biology",
+   "topic": "Transport in Plants",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah proses utama yang bertanggungjawab memindahkan air berwarna biru dari akar ke daun atas tumbuhan tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a reasonable stimulus but the question reduces to recall of 'transpiration pull' rather than analysis, and the wording 'proses utama yang bertanggungjawab memindahkan' is slightly loose for SPM Baku. Distractor C (Difusi) is weak because diffusion is not a transport process for long-distance water movement in xylem.",
+    "student_view": "This feels like a textbook recall question dressed up with a coloured-water demo; the answer is obvious from the word 'daun atas' and 'transpirasi' is the only term that fits long-distance pull. It doesn't teach me to discriminate between osmosis and transpiration pull in a novel situation, which is what SPM KBAT items usually do.",
+    "fixes": [
+     "Replace distractor C (Difusi) with a more plausible misconception such as 'Daya akar' (root pressure) or 'Kapilari' (capillarity) to test analysis of the main driving force.",
+     "Rephrase the question to require analysis: e.g. 'Berdasarkan pemerhatian, apakah yang akan berlaku kepada kadar penyerapan air jika daun tumbuhan itu dibalut dengan plastik? Terangkan.' (but keep as MCQ: 'Apakah kesan jika transpirasi dihalang?')",
+     "Tighten the wording to SPM Baku: 'Apakah proses yang menyebabkan air bergerak dari akar ke daun?' and ensure the stem explicitly links the blue colour to water movement."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "61a59660-ffce-49be-bf5e-93abd4b69f41",
+   "subject": "Biology",
+   "topic": "Support and Movement in Humans and Animals",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah proses utama yang menyebabkan jantung berdegup secara berirama?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a pure recall question dressed up with an irrelevant heart-diagram stimulus that the question never uses, which is not how Lembaga Peperiksaan builds stimulus items. The distractors are too obviously wrong (skeletal arm muscle, lung expansion) to discriminate an A+ candidate.",
+    "student_view": "The diagram is decoration — I could answer without looking at it, so it teaches me nothing about reading a stimulus. Options B and D are so silly that this feels like a textbook worksheet, not a paper that would actually test whether I know SA node vs AV node.",
+    "fixes": [
+     "Make the stimulus functional: ask which structure initiates the impulse or trace the impulse pathway using labelled parts of the diagram, so the figure is required.",
+     "Replace weak distractors with plausible misconceptions: AV node (nodus atrioventrikel) as pacemaker, medulla oblongata / nervous control, or 'contraction of atria pushes blood' — real confusions between SA node and AV node.",
+     "Reword stem to SPM register, e.g. 'Namakan struktur yang bertindak sebagai perentak (pacemaker) jantung' or 'Terangkan bagaimana impuls elektrik menghasilkan degupan jantung yang berirama' to match the intended cognitive level."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "7690ed78-a6d9-4a20-9915-a03826ae6178",
+   "subject": "Biology",
+   "topic": "Support and Movement in Humans and Animals",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which type of circulatory system does the human body have?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is a straightforward recall question that could appear in an SPM Paper 1, but the stimulus is unnecessary and the distractors are weak, making it feel more like a textbook exercise than a real SPM item.",
+    "student_view": "This is too easy and the stimulus doesn't add anything; real SPM questions often use diagrams or data. The distractors are obviously wrong, so it doesn't test whether I can distinguish between similar concepts.",
+    "fixes": [
+     "Remove the stimulus or replace it with a diagram of the human circulatory system to make it more SPM-like.",
+     "Improve distractors to include plausible misconceptions, such as 'open circulatory system' with a reason like 'blood leaves vessels in capillaries'.",
+     "Consider raising cognitive demand by asking for a comparison or an application, e.g., 'Which feature distinguishes the human circulatory system from that of an insect?'"
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "6dfafbb6-68ea-4c6a-b50f-3d344cfba16c",
+   "subject": "Biology",
+   "topic": "Nutrition and Human Digestive System",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which of the following best describes the pathway by which vitamin A is absorbed from the intestinal lumen?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem and four-option structure with a diagram stimulus is genuine SPM Paper 1 style, but the item reduces to a single recall fact (fat-soluble vitamin → lacteal) dressed up as 'Application'. Real SPM would either test the absorption mechanism more precisely or embed it in a data/experiment stimulus rather than a plain definitional recall.",
+    "student_view": "This is basically 'remember vitamin A is fat-soluble and goes to the lacteal' — one fact, and the answer is the longest, most detailed option, which is a giveaway. It doesn't teach me to distinguish simple diffusion from facilitated diffusion or to read a stimulus, so it wouldn't sharpen exam technique.",
+    "fixes": [
+     "Make the distractors equally plausible in length and specificity so option D is not the obvious 'most complete' answer.",
+     "Add a stimulus element (e.g. a labelled diagram or a comparison with vitamin C absorption) so the item genuinely requires application rather than recall of one fact.",
+     "Tighten wording: 'cross the intestinal cell membrane by simple diffusion' is loose — fat-soluble vitamins are absorbed with micelles and diffuse across the membrane; state the mechanism accurately to match KSSM."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "28781231-e5c8-4e57-b649-7acd45fd0299",
+   "subject": "Biology",
+   "topic": "Cellular Respiration",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Based on the information above, which pathway is primarily responsible for the ATP generated in the muscle cells?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (KSSM Form 4)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is a reasonable SPM-style data scenario, but the question wording 'primarily responsible' is slightly loose and the distractors are too easily eliminated, especially the chloroplast option which is not a plausible misconception for muscle cells. SPM would typically use a graph or table and tighter command language.",
+    "student_view": "The photosynthesis distractor is a giveaway and makes the item feel like a textbook quiz rather than a real SPM question. I also don't learn how to handle a proper stimulus because the stem gives away the answer by saying oxygen uptake is low.",
+    "fixes": [
+     "Replace the chloroplast distractor with a plausible misconception such as 'aerobic respiration in the cytoplasm' or 'lactic acid fermentation in the mitochondria'.",
+     "Add a simple graph or table of ATP and oxygen uptake over time to make the stimulus more SPM-like and require actual analysis.",
+     "Reword the question to use standard SPM command language, e.g. 'Which pathway is the main source of ATP in the muscle cells during the sprint?' and avoid 'primarily responsible'."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "df8b8a6d-f5e4-4e71-bcc8-f848bb7f58ce",
+   "subject": "Biology",
+   "topic": "Coordination and Response in Humans",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which option correctly lists the components of the coordination pathway in the order they are activated for this internal stimulus?",
+   "flags": [],
+   "critique": {
+    "closest_spm_biology_paper": "Biology 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item tests a rote sequence of pathway components rather than the physiological coordination SPM actually examines; the distractors are permutations of the same list, so guessing by position is too easy. SPM would embed the pathway in a stimulus and ask for the role of a named component or the consequence of a blocked step.",
+    "student_view": "This feels like a textbook-recall order question, not the stimulus-based application SPM uses; the options differ only by swapping two words, so I can eliminate by pattern rather than by understanding. It would not teach me to score the 'explain the role of chemoreceptors' or 'predict the effect' marks that actually appear.",
+    "fixes": [
+     "Replace the four permutation options with distractors that test misconceptions (e.g. effector before integration centre, receptor as integration centre, response as stimulus) rather than simple reordering.",
+     "Add a second stem part or option set that asks for the specific role of the chemoreceptor or the consequence of a blocked pathway, matching SPM's application-style MCQ.",
+     "Reword the stem to use SPM command language ('Which sequence shows the pathway...') and avoid the awkward 'correctly lists the components... in the order they are activated' phrasing."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "3eaf1a11-0513-4790-a8f6-325e0cb6dede",
+   "subject": "Biology",
+   "topic": "Introduction to Biology",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which of the following topics is NOT listed as a learning area under Theme 1: Fundamentals of Biology?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (KSSM)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM Biology Paper 1 does not test syllabus document structure or theme headings; it tests biological concepts through data, diagrams or experimental scenarios. This is a curriculum-audit recall item, not an SPM Biology item.",
+    "student_view": "This feels like a question from a textbook contents page, not a real SPM paper — I have never seen SPM ask me to memorise which theme a topic belongs to. It would not teach me to apply biology or read a stimulus, which is what actually scores marks.",
+    "fixes": [
+     "Replace the stem with a biological scenario or diagram (e.g. a cell/organelle image or a molecule) and ask a concept question from Theme 1, not a syllabus-listing question.",
+     "If testing 'levels of organisation', use a stimulus such as a hierarchy diagram and ask students to identify or explain a level, matching SPM's stimulus-based style.",
+     "Remove 'Genetic Engineering' as the key unless the item is reframed as a classification task with a biological data set; otherwise use distractors that are plausible misconceptions within Theme 1 content."
+    ],
+    "kbat_claim_ok": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "questions": [
+  {
+   "row_id": "d54c11e0-69ba-46f0-a187-f056f0eb6a3c",
+   "subject": "Chemistry",
+   "topic": "Introduction to Chemistry",
+   "language": "English",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "Carbon reacts with oxygen to form carbon dioxide. Answer the following:",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4541/2 Paper 2 Bahagian A (structured, short answers) — but the item is a composite, not a single real question",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "Real SPM Paper 2 items are built around one stimulus (equation, diagram, data) and a single coherent task; this is three unrelated sub-questions stapled together, and (a) is a Form 2 recall item that does not belong in a Form 4 stoichiometry question. The mark scheme is also too generous — 2 marks for 'atomic number of carbon = 6' would never be awarded in SPM.",
+    "student_view": "Part (a) is a Form 2 fact dressed up as Form 4 Chemistry, and 2 marks for '6' tells me nothing about how SPM actually awards marks. Part (b) is fine but the '||' formatting and the mix of topics make it feel like a worksheet, not a paper.",
+    "fixes": [
+     "Replace (a) with a stimulus-based sub-question tied to the equation, e.g. 'State the number of moles of carbon in 12 g of carbon' [1 mark] or 'Write the balanced chemical equation for the reaction' [2 marks].",
+     "Reduce (a) to 1 mark and reallocate: (b) 2 marks, (c) 2 marks, with a clear mark scheme showing M1 for mole ratio, A1 for 32 g.",
+     "Add a short stem stimulus (e.g. '12 g of carbon is burned completely in oxygen') and remove the '||' answer separators so it reads as a single SPM-style structured item."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "135f6213-acae-469b-a462-4ac15c763aa0",
+   "subject": "Chemistry",
+   "topic": "Matter and Atomic Structure",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "Isotop natrium mempunyai nombor jisim 23 dan 24. Jawablah soalan berikut.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4541/1 Paper 1 objective (structure of atom items) — but as a structured item it resembles 4541/2 Bahagian B/C short structured questions",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The content is within KSSM and the command words are acceptable, but the stem 'Isotop natrium mempunyai nombor jisim 23 dan 24' is clumsy and the (c) answer is too textbook-generic for a 2-mark SPM explanation. Real SPM would anchor this to a stimulus (e.g. a table of isotope data) and demand a tighter mark scheme.",
+    "student_view": "Part (a) is pure recall of Na-23's proton number — that's not how SPM asks it; they'd give you the symbol or a table. Part (c) says 'sifat fizikal berbeza' but the answer lists density, melting point and stability without saying which isotope has which, so I can't tell what earns the 2 marks.",
+    "fixes": [
+     "Replace the stem with a stimulus table: 'Jadual 1 menunjukkan dua isotop natrium' with columns for simbol, nombor proton, nombor neutron — then ask (a) and (b) from the table.",
+     "Rewrite (c) as: 'Terangkan mengapa Natrium-23 dan Natrium-24 mempunyai sifat kimia yang sama tetapi sifat fizikal yang berbeza.' and specify the mark scheme: 1 mark for same proton/electron number → same chemical properties; 1 mark for different neutron number → different mass/nuclear properties.",
+     "Remove 'kestabilan isotop' from the answer unless the question explicitly asks about radioactivity/stability, since that is not required at KSSM Form 4 for this topic."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "7c3aaf9b-c209-4c03-aa5e-d72d96d57131",
+   "subject": "Chemistry",
+   "topic": "Redox Equilibrium",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah yang berlaku kepada bahan X semasa tindak balas tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4541/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 4,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a pure definition recall of 'agen penurunan' with no stimulus or data, which is below the KBAT share SPM now demands; the distractors also collapse because A and C are near-identical non-answers. It reads like a textbook exercise, not a Lembaga Peperiksaan item.",
+    "student_view": "I can answer this from one memorised line, so it doesn't test redox reasoning the way real SPM items do; and options A and C are basically the same wrong idea, so guessing is easier than it should be.",
+    "fixes": [
+     "Replace the bare definition stem with a short stimulus (e.g. an ionic equation or a set of observations) and ask students to identify which substance is the reducing agent and what happens to it.",
+     "Rewrite distractors so each reflects a distinct misconception: e.g. 'X is oxidised and reduces the other substance', 'X is reduced and oxidises the other substance', 'X is reduced but does not change the other substance', 'X is oxidised but does not change the other substance'.",
+     "If keeping the recall format, raise the cognitive demand by asking for the change in oxidation number of X with a given equation, matching SPM's preference for applying the redox concept rather than stating a definition."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "8ec48ba2-6c8f-4d64-b254-7b48121a8b07",
+   "subject": "Chemistry",
+   "topic": "Polymer Chemistry",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah jenis tindak balas polimerisasi yang berlaku dalam proses tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4531/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus and 'Apakah jenis tindak balas polimerisasi' stem are plausible Paper 1 style, but naming specific reagents (1,6-hexanediamine, decanedioyl dichloride) sits above the KSSM Form 4 polymer scope, which only needs general condensation vs addition. The distractors are weak because 'polimerisasi rantai' and 'radikal bebas' are not standard KSSM terms students are taught to contrast.",
+    "student_view": "The answer is basically given away by the HCl side-product clue, so it tests recall of one keyword rather than reasoning, and 'polimerisasi rantai' is a term I have never seen in my textbook or past papers. It would not teach me how SPM actually distinguishes condensation from addition using a general stimulus.",
+    "fixes": [
+     "Replace the named monomers with a generic stimulus (e.g. two monomers with -NH2 and -COOH groups, or a diagram) so it stays within KSSM scope.",
+     "Swap 'polimerisasi rantai' and 'polimerisasi radikal bebas' for KSSM-legitimate distractors such as 'polimerisasi penambahan' and 'tindak balas pempolimeran semula jadi' or a 'bukan pempolimeran' option.",
+     "Remove the HCl giveaway from the stimulus or make the question ask students to justify the type from the structure, so it is not answerable by keyword-matching alone."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "c8c8addf-46ac-45eb-82a7-155fcc9a1880",
+   "subject": "Chemistry",
+   "topic": "Introduction to Chemistry",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah jenis perubahan yang berlaku kepada air tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4541/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is structurally a valid Paper 1 MCQ and the key is correct, but the stimulus adds nothing and the demand is pure recall, so the 'Menganalisis' KBAT label is unjustified. Real SPM would either drop the stimulus or use it to force a comparison/decision.",
+    "student_view": "This is a Form 1/2 recall question dressed up with a boiling-water sentence — I answer from memory without reading the stimulus, so it teaches me nothing about analysing. Distractor A is the only tempting one; B and D are too obviously wrong, so it does not train me to discriminate between close options.",
+    "fixes": [
+     "Replace the stimulus with one that requires analysis, e.g. compare two scenarios (water boiling vs. water electrolysed) and ask which is a physical change and why, or give a table of observations to classify.",
+     "Rewrite distractors so all four are plausible misconceptions at Form 4 level (e.g. 'penguraian oleh haba', 'tindak balas dengan oksigen', 'perubahan keadaan jirim yang melibatkan ikatan kimia terputus').",
+     "Either drop the KBAT claim to 'Mengaplikasi/Memahami' or upgrade the item so the analysis is genuinely required by the stem."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "e085c040-b050-424b-9b8d-910acd16ca9e",
+   "subject": "Chemistry",
+   "topic": "The Mole Concept, Chemical Formula and Equation",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "What is the heat of neutralisation per mole of water formed when sulphuric acid reacts with sodium hydroxide?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4541/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a vague stimulus that does not supply any data, so the item collapses into a recall of the standard -57 kJ mol-1 value rather than an application. Real SPM Paper 1 would either give thermochemical data or ask a calculation, and the wording 'heat of neutralisation per mole of water formed' is clumsy.",
+    "student_view": "This is just 'do you remember -57?' dressed up with a fake experiment; the stimulus adds nothing and the answer is guessable from option length and sign. It would not teach me to handle the actual SPM calculation items where I must compute heat released from mcΔT and divide by moles of water.",
+    "fixes": [
+     "Replace the vague stimulus with actual data (e.g. 50.0 cm3 of 1.0 mol dm-3 H2SO4 and 100.0 cm3 of 1.0 mol dm-3 NaOH, temperature rise 13.0 °C, c = 4.2 J g-1 °C-1) and ask students to calculate the heat of neutralisation per mole of water.",
+     "Reword the question to standard SPM phrasing: 'Calculate the heat of neutralisation, in kJ mol-1, per mole of water formed.'",
+     "Make distractors plausible from common errors (e.g. -114 kJ from not dividing by 2, +57 kJ from sign error, -28.5 kJ from dividing by 4) rather than just sign/length variants."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "059e9134-a4f8-4699-bc85-87637cf54a3a",
+   "subject": "Chemistry",
+   "topic": "Chemical Bond",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which statement best explains the reason for the higher boiling point of Substance X?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4541/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 4,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a reasonable stimulus-based MCQ in the SPM style, but the wording 'Substance X' with an explicit 'hydrogen bonded to nitrogen' clue is slightly too generous and the distractors are uneven in quality. Option C is a classic misconception and works well, but A and B are too obviously wrong for an A+ candidate.",
+    "student_view": "The stem basically tells me it's ammonia, so I don't need to apply anything — I just recall hydrogen bonding. Option B is silly (triple bond between molecules?) and A is a vague 'transfer of electrons' distractor that doesn't test a real misconception about intermolecular forces. The answer D is the longest and most detailed, which is a giveaway.",
+    "fixes": [
+     "Remove the explicit 'hydrogen atoms covalently bonded to nitrogen atoms' clue and instead describe the compound more indirectly (e.g. 'a covalent compound with a low molar mass that is a gas at room temperature but has a boiling point much higher than expected') to force students to infer hydrogen bonding.",
+     "Replace distractor B with a more plausible misconception, e.g. 'The N-H covalent bonds are stronger than O-H bonds, so more energy is needed to break them' or 'The molecules are held together by ionic bonds between the H and N atoms of adjacent molecules'.",
+     "Shorten option D so it is not visibly the longest and most detailed; make all options similar in length and grammatical structure to avoid answer-position/length cues."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "135f6213-acae-469b-a462-4ac15c763aa0",
+   "subject": "Chemistry",
+   "topic": "Matter and Atomic Structure",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan perbezaan antara atom dan molekul, manakah pernyataan yang paling tepat mengenai Bahan A dan Bahan B?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4541/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a disguised definition-recall item, not a stimulus-based SPM question, and the wording 'partikel jenis yang sama' is imprecise for a molecule. Real SPM Paper 1 would use a diagram or particle model and test the atom/molecule/ion distinction through application.",
+    "student_view": "This just asks me to match two definitions I memorised; the 'stimulus' about Ali adds nothing and the options are too easy to eliminate by length and position. It would not teach me how SPM actually tests the particle model with diagrams or unfamiliar substances.",
+    "fixes": [
+     "Replace the verbal stimulus with a simple particle diagram (e.g., circles of one type vs. paired circles of one type) and ask students to classify each as element/compound/atom/molecule.",
+     "Rewrite the stem to use standard SPM phrasing: 'Rajah menunjukkan susunan zarah bagi dua bahan. Antara berikut, yang manakah benar tentang bahan A dan bahan B?'",
+     "Make distractors test real misconceptions (e.g., 'Bahan B ialah sebatian kerana mengandungi dua zarah', 'Bahan A ialah molekul kerana zarahnya sama') rather than obviously wrong swaps."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "b1713dc8-692e-4197-8781-2c88545facd2",
+   "subject": "Chemistry",
+   "topic": "Acid, Base and Salt",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "What is the concentration of the sodium hydroxide solution?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4541/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 5,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The titration stimulus and calculation are standard SPM Paper 1 fare, but the distractors are weak and the item is essentially a routine mole calculation, not an analysis-level KBAT item. Real SPM would either make the distractors reflect common errors (e.g., 0.25 from inverted ratio, 0.20 from ignoring volume) or frame it as a data-interpretation item.",
+    "student_view": "The numbers are too clean and the wrong options are obviously wrong if you know the formula, so it doesn't test whether I can avoid the classic mistakes. It also doesn't feel like a real SPM question because the 'KBAT' label is just a calculation, not a stimulus-based analysis.",
+    "fixes": [
+     "Replace distractors with values from common errors: 0.25 (using 25/20 instead of 20/25), 0.20 (ignoring volume), and 0.10 (halving moles incorrectly).",
+     "Add a second part or change the question to require interpreting the titration curve or choosing a suitable indicator, to justify the 'Menganalisis' claim.",
+     "Use less 'clean' numbers (e.g., 0.15 mol dm⁻³ HCl and 22.5 cm³) so the answer is not trivially guessable from the options."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "adf725fe-e9e1-4926-9e73-6108579e3e0d",
+   "subject": "Chemistry",
+   "topic": "Electrochemistry",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which statement best explains the energy change that occurs in this cell?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Chemistry 4541/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is SPM-style but the question is a generic recall of 'electrolytic cell = electrical to chemical' that ignores the gas/brown solid observations, so it does not test analysis. The distractors are too easily eliminated by the word 'electrolytic' alone.",
+    "student_view": "I can answer this without reading the observations at all — just see 'electrolytic cell' and pick B. It would not teach me to link the anode gas and cathode deposit to the energy change, which is what SPM actually rewards.",
+    "fixes": [
+     "Rewrite the question to require using the observations, e.g. 'Based on the observations, explain why the cell converts electrical energy to chemical energy' or ask which observation proves chemical energy is stored.",
+     "Make distractors plausible by including options that confuse electrolytic with voltaic cells or that misattribute the energy change to the electrodes, not just heat.",
+     "Remove the redundant 'best explains' if only one option is scientifically correct; SPM uses 'best' when two options are partially true."
+    ],
+    "kbat_claim_ok": false
+   }
+  }
+ ]
+}

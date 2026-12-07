@@ -984,6 +984,19 @@ Return ONLY a JSON object:
     }
 
 
+def _subject_medium(subject: str, language: str) -> str:
+    """Language the question text must be written in. Language subjects are fixed by the subject (a Bahasa Cina paper is in
+    Chinese, Bahasa Inggeris in English, Bahasa Melayu in BM); every other subject follows the student's chosen language."""
+    s = (subject or "").lower()
+    if "cina" in s:
+        return "Bahasa Cina"
+    if "inggeris" in s:
+        return "English"
+    if "melayu" in s:
+        return "Bahasa Melayu"
+    return language
+
+
 def _lang_config(language: str) -> dict:
     """Map a language label to LLM instruction text and TTS voice config."""
     lang_lower = language.lower()
@@ -1776,6 +1789,18 @@ def retriever_node(state: AgentState):
     }
 
 # --- STUDIO (BANK) NODE ---
+# Q1 of a session is a warm-up: it must be easy enough that an average student answers it without long
+# reasoning. Applied to the anchor (always Q1) and to the generator when answered_count == 0.
+_Q1_WARMUP_RULE = (
+    "\nWARM-UP DIFFICULTY (this is the FIRST question the student sees on this topic): keep it EASY. "
+    "Test ONE basic idea or ONE step only — direct recall, recognising a term, or a single simple calculation "
+    "with small whole numbers. No multi-step working, no calculus/integration, no abstract proofs, no long passages "
+    "(stimulus at most 2 short sentences; for English/Bahasa Melayu keep any text under 60 words and ask about "
+    "literal meaning, vocabulary, grammar form or the main idea — not subtle inference). "
+    "An average Form 4/5 student should get it right about 80% of the time."
+)
+
+
 def studio_node(state: AgentState):
     if state.get('is_adaptive', False):
         return {}
@@ -1879,12 +1904,13 @@ def studio_node(state: AgentState):
 
     print(f"-> Generating new Mnemonic Lyrics & Directing B-Roll ({lang})...")
 
-    lc = _lang_config(lang)
+    gen_lang = _subject_medium(state.get('subject', ''), lang)
+    lc = _lang_config(gen_lang)
     lang_instruction = lc["instruction"]
     topic_hint = _subject_topic_hint(state.get('subject', ''), state.get('topic', ''))
     topic_hint_block = f"\n{topic_hint}" if topic_hint else ""
 
-    lang_lower = lang.lower()
+    lang_lower = _subject_medium(state.get('subject', ''), lang).lower()
     if any(kw in lang_lower for kw in ("malay", "melayu", "bahasa melayu", "bm")):
         lyrics_style = "Write entirely in Bahasa Melayu. You may borrow a few English science/math terms where natural, but the rap must be predominantly in Bahasa Melayu."
     elif any(kw in lang_lower for kw in ("cina", "mandarin", "chinese", "中文")):
@@ -1922,7 +1948,7 @@ def studio_node(state: AgentState):
     SPM PAPER 1 FORMAT: Write a STIMULUS first (required) — a 1-2 sentence scenario, described diagram, or data observation that provides NEW information for the student to interpret. The stimulus must NOT merely restate the question stem. Then write the question stem. Provide exactly 4 options — one correct answer and THREE distractors, each encoding a SPECIFIC, NAMED student misconception (e.g. unit confusion, sign error, direction reversal, formula misapplication, wrong operation order). Do NOT use arbitrary wrong values or extreme answers (like "zero" or "infinity") unless they directly represent a real, named error pattern. For science/maths: correct SI units and realistic values required. Options must be parallel in structure and similar in length. The correct answer must NOT be obviously longer or differently styled.
     The question must be answerable using only the textbook content — do not introduce information from the DSKP standard.
     {"Use the DSKP ASSESSMENT STANDARD above to set the appropriate cognitive level (kbat_level) and Bloom's verb only." if state.get('dskp_criteria') else ""}
-    CRITICAL LANGUAGE INSTRUCTION: {lang_instruction}{topic_hint_block}
+    CRITICAL LANGUAGE INSTRUCTION: {lang_instruction}{topic_hint_block}{_Q1_WARMUP_RULE}
     TASK 3: Act as a Video Director. Provide a 2-3 word English search query to find background B-Roll footage representing this concept.
     {drag_task_block}
     Return ONLY a JSON object with this exact structure:
@@ -2018,7 +2044,7 @@ def studio_node(state: AgentState):
         # 4b. Quality gate: a bad anchor is cached forever and served to every student, so refuse to
         # save it. Returning {} sends this request to generator_node for a fresh, uncached question.
         from agents.question_validator import gate as _quality_gate
-        if not _quality_gate(anchor_question, state.get('subject', ''), topic, form_level, lang, has_visual=bool(diagram_svg)):
+        if not _quality_gate(anchor_question, state.get('subject', ''), topic, form_level, gen_lang, has_visual=bool(diagram_svg)):
             return {}
 
         # 5. Save to bank keyed by (topic, language)
@@ -2081,7 +2107,7 @@ def generator_node(state: AgentState):
     context = state['context']
     dskp_criteria = state.get('dskp_criteria', '')
     history = state.get('student_history', 'No prior history.')
-    lang = state['language']
+    lang = _subject_medium(state.get('subject', ''), state['language'])
     lang_instruction = _lang_config(lang)["instruction"]
     topic_hint = _subject_topic_hint(state.get('subject', ''), state.get('topic', ''))
     topic_hint_block = f"\n{topic_hint}" if topic_hint else ""
@@ -2099,6 +2125,8 @@ def generator_node(state: AgentState):
         print(f"-> KBAT target: {target_kbat}")
     else:
         kbat_instruction = ""
+    if not state.get('answered_count'):
+        kbat_instruction += _Q1_WARMUP_RULE
 
     simplified_language = state.get("simplified_language") or False
     worked_example_first = state.get("worked_example_first") or False
