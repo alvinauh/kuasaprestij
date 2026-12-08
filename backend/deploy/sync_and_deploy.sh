@@ -29,12 +29,14 @@ FRONTEND_SCRATCH="/tmp/cloudrun-frontend-deploy-scratch"
 
 SKIP_FRONTEND=false
 SKIP_GCP=false
+OFFLINE=false
 MSG=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --skip-frontend) SKIP_FRONTEND=true ;;
     --skip-gcp)      SKIP_GCP=true ;;
+    --offline)       OFFLINE=true ;;   # also refresh cloudrun-offline-deploy (mind the Cloud Run CPU quota)
     --message)       MSG="$2"; shift ;;
     *) echo "Unknown flag: $1"; exit 1 ;;
   esac
@@ -171,6 +173,22 @@ else
   cd /
   rm -rf "$FRONTEND_SCRATCH"
   echo "    Frontend push done → Cloud Build will deploy kuasaprestij-frontend."
+fi
+
+if [[ "$OFFLINE" == true && "$SKIP_FRONTEND" == false ]]; then
+  echo "==> [6/6] Refreshing cloudrun-offline-deploy branch (offline app CI/CD)..."
+  OFFLINE_SCRATCH="/tmp/cloudrun-offline-deploy-scratch"
+  rm -rf "$OFFLINE_SCRATCH"; mkdir -p "$OFFLINE_SCRATCH"
+  rsync -a "${FRONTEND_EXCLUDES[@]}" "$MONOREPO/frontend/" "$OFFLINE_SCRATCH/"
+  cp "$MONOREPO/cloudbuild-offline.yaml" "$OFFLINE_SCRATCH/cloudbuild-offline.yaml"
+  cd "$OFFLINE_SCRATCH"
+  git init -q
+  git remote add origin "$(cd "$MONOREPO" && git remote get-url origin)"
+  git add -A
+  git commit -q -m "$MSG"
+  git push --force origin HEAD:cloudrun-offline-deploy
+  cd /
+  rm -rf "$OFFLINE_SCRATCH"
 fi
 
 echo ""
