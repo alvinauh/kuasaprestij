@@ -22,8 +22,12 @@ import { IS_OFFLINE_APP } from "@/lib/offlinePacks";
 import { isViewingAsStudent } from "@/lib/viewAs";
 import { supabase } from "@/integrations/supabase/client";
 import { installGlobalErrorLogger } from "@/lib/log-app-error";
+import { installApiAuth } from "@/lib/apiAuth";
 import { Toaster } from "@/components/ui/sonner";
 import { CommandCentreFloat } from "@/components/CommandCentreFloat";
+
+// Before any component mounts, so the first API calls already carry the token.
+installApiAuth();
 
 
 function NotFoundComponent() {

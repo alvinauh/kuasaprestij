@@ -50,13 +50,26 @@ export function EssayMarkingCountdown({
           key={gate.round}
           lang={lang}
           onRoundEnd={gate.onGameEnd}
-          caption={isMs ? "Menanda esei anda…" : "Marking your essay…"}
+          caption={
+            gate.ready
+              ? (isMs ? "Esei anda sudah ditanda!" : "Your essay is marked!")
+              : (isMs ? "Menanda esei anda…" : "Marking your essay…")
+          }
           footer={
             isMs
               ? "Permainan tamat apabila anda kalah — kemudian keputusan muncul"
               : "The game ends when you lose — then your result appears"
           }
         />
+        {gate.ready && (
+          <button
+            type="button"
+            onClick={gate.release}
+            className="mt-4 rounded-xl bg-gradient-primary px-6 py-3 font-bold text-primary-foreground shadow-glow"
+          >
+            {isMs ? "Lihat keputusan saya" : "See my result"}
+          </button>
+        )}
       </div>
     );
   }

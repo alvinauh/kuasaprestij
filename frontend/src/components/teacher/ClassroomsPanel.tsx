@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, Plus, Copy, Check, Users, ArrowLeft, X, AlertTriangle, Sparkles, Trash2, Pencil, Search, UserPlus, Radio } from "lucide-react";
 import { LiveQuizPanel } from "@/components/teacher/LiveQuizPanel";
+import { RankBadge, ScoreCell } from "@/components/teacher/ScoreCell";
 import {
   Radar,
   RadarChart,
@@ -38,6 +39,8 @@ import {
   importGoogleRoster,
   linkGoogleCourse,
   pushGradesToGoogle,
+  fetchClassroomScoreboard,
+  type StudentScore,
   disconnectGoogle,
   BASE_URL,
   type GenerateTaskResult,
@@ -86,6 +89,9 @@ export function ClassroomsPanel() {
   const isAdmin = profile?.role === "admin";
   const [classrooms, setClassrooms] = useState<Classroom[]>([]);
   const [students, setStudents] = useState<StudentRow[]>([]);
+  // Reward scores keyed "classroomId:studentId"; scoresLoading covers the first fetch only.
+  const [scores, setScores] = useState<Record<string, StudentScore>>({});
+  const [scoresLoading, setScoresLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [googleConnected, setGoogleConnected] = useState(false);
@@ -146,6 +152,18 @@ export function ClassroomsPanel() {
     }
   };
 
+  // Scores are best-effort: if they fail to load, the roster still works and the column shows "–".
+  const loadScores = async (classroomIds: string[]) => {
+    setScoresLoading(true);
+    const results = await Promise.allSettled(classroomIds.map((id) => fetchClassroomScoreboard(id)));
+    const next: Record<string, StudentScore> = {};
+    results.forEach((r, i) => {
+      if (r.status === "fulfilled") r.value.forEach((v) => { next[`${classroomIds[i]}:${v.student_id}`] = v; });
+    });
+    setScores(next);
+    setScoresLoading(false);
+  };
+
   const load = async () => {
     if (!user) return;
     setLoading(true);
@@ -201,6 +219,7 @@ export function ClassroomsPanel() {
         grade: profilesById[m.student_id]?.grade ?? null,
       }));
       setStudents(rows);
+      void loadScores(classroomsList.map((c) => c.id));
     } catch (err) {
       const msg = err instanceof Error
         ? err.message
@@ -359,7 +378,11 @@ export function ClassroomsPanel() {
       ) : (
         <div className="space-y-6">
           {classrooms.map((cls) => {
-            const roster = students.filter((s) => s.classroom_id === cls.id);
+            const roster = students
+              .filter((s) => s.classroom_id === cls.id)
+              .sort((a, b) =>
+                (scores[`${b.classroom_id}:${b.id}`]?.score ?? -1) - (scores[`${a.classroom_id}:${a.id}`]?.score ?? -1)
+                || a.full_name.localeCompare(b.full_name));
             return (
               <div
                 key={cls.id}
@@ -422,22 +445,26 @@ export function ClassroomsPanel() {
                   <table className="w-full text-sm">
                     <thead className="bg-muted/30 text-xs uppercase tracking-wider text-muted-foreground">
                       <tr>
+                        <th className="w-12 px-3 py-2 text-left font-medium">#</th>
                         <th className="px-5 py-2 text-left font-medium">Name</th>
                         <th className="px-5 py-2 text-left font-medium">School</th>
                         <th className="px-5 py-2 text-left font-medium">Grade</th>
                         <th className="px-5 py-2 text-left font-medium">Joined</th>
-                        <th className="px-5 py-2"></th>
+                        <th className="px-5 py-2 text-left font-medium">Reward score</th>
                         <th className="px-5 py-2"></th>
                         <th className="px-5 py-2"></th>
                       </tr>
                     </thead>
                     <tbody>
-                      {roster.map((s) => (
+                      {roster.map((s, idx) => (
                         <tr
                           key={`${s.classroom_id}:${s.id}`}
                           className="cursor-pointer border-t border-border/60 transition hover:bg-accent/30"
                           onClick={() => setSelectedStudent(s)}
                         >
+                          <td className="px-3 py-3">
+                            <RankBadge rank={idx + 1} hasScore={(scores[`${s.classroom_id}:${s.id}`]?.score ?? 0) > 0} />
+                          </td>
                           <td className="px-5 py-3 font-medium">{s.full_name}</td>
                           <td className="px-5 py-3 text-muted-foreground">
                             {s.school ?? "—"}
@@ -480,8 +507,16 @@ export function ClassroomsPanel() {
                               </button>
                             </div>
                           </td>
-                          <td className="px-5 py-3 text-right text-xs font-medium text-primary-glow">
-                            View insights →
+                          <td className="px-5 py-3">
+                            <ScoreCell
+                              classroomId={s.classroom_id}
+                              studentId={s.id}
+                              studentName={s.full_name}
+                              value={scores[`${s.classroom_id}:${s.id}`]}
+                              loading={scoresLoading}
+                              onChange={(next) =>
+                                setScores((prev) => ({ ...prev, [`${s.classroom_id}:${s.id}`]: next }))}
+                            />
                           </td>
                         </tr>
                       ))}

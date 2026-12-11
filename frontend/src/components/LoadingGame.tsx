@@ -208,5 +208,11 @@ export function useWaitGame(pending: boolean, thresholdMs = 2000) {
     }
   }, []);
 
-  return { active: pending || holding, showGame, round, onGameEnd };
+  // Let the player leave the game as soon as the content is ready (e.g. "See my result").
+  const release = useCallback(() => {
+    setShowGame(false);
+    setHolding(false);
+  }, []);
+
+  return { active: pending || holding, ready: holding, showGame, round, onGameEnd, release };
 }

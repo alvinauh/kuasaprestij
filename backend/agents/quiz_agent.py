@@ -105,7 +105,7 @@ Return ONLY a JSON array:
     "options": ["option A text", "option B text", "option C text", "option D text"],
     "correct_answer": "exact string of correct option (must match one of the options exactly)",
     "distractor_rationale": {{
-      "option text": "The specific misconception that leads a student to choose this wrong answer (2 sentences)"
+      "option text": "The specific misconception that leads a student to choose this wrong answer (2 sentences) Address the student as 'you' (e.g. 'You may have mixed up X and Y.'), in the question's language."
     }},
     "source_excerpt": "exact 1-2 sentence quote from the notes above"
   }}
@@ -184,6 +184,11 @@ def generate_quiz(
         questions = json.loads(res.text)
         if isinstance(questions, dict):
             questions = next(iter(questions.values()), [])
+        # The model nearly always puts the right answer first (audit 2026-12-10: 5/5 quizzes were all "A").
+        if question_type == "mcq" and isinstance(questions, list):
+            from agents.question_validator import shuffle_options
+            for q in questions:
+                shuffle_options(q)
     except Exception as e:
         print(f"-> LLM error: {e}")
         return {"error": str(e), "questions": []}

@@ -282,7 +282,7 @@ const [activeStudents, setActiveStudents] = useState<string>("-");
           <div className="flex min-w-0 items-center gap-3">
             <div className="min-w-0">
               <h1 className="font-display text-lg font-bold tracking-tight sm:text-xl">{t.teacherDashboard}</h1>
-              <p className="truncate text-xs text-muted-foreground">{t.schoolMeta}</p>
+              <p className="truncate text-xs text-muted-foreground">{profile?.school ? `${profile.school} · ${t.schoolMeta}` : t.schoolMeta}</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2">

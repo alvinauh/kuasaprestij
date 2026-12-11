@@ -13,6 +13,7 @@ import edge_tts
 import hashlib
 import re
 import json
+import hmac
 import os
 import random
 import secrets
@@ -157,21 +158,141 @@ def _cross_populate_content(
             _prewarm_topic_anchor, topic, subject, lang, form_level
         )
 
+# Student-data routes take the student's id from the URL or JSON body. This guard checks that
+# the caller is that student, one of their teachers, or an admin. A token that is sent is always
+# checked; a missing token is refused only when STUDENT_API_AUTH=enforce (default: same as
+# SUBMIT_ANSWER_AUTH), so app builds that don't send tokens yet (offline PWA) keep working.
+_STUDENT_PATH_ROUTES = [
+    re.compile(p) for p in (
+        r"^/chat/history/session/[^/]+/(?P<sid>[^/]+)$",
+        r"^/chat/history/[^/]+/(?P<sid>[^/]+)$",
+        r"^/suggest_topic/(?P<sid>[^/]+)$",
+        r"^/remediation_plan/(?P<sid>[^/]+)$",
+        r"^/student/tasks/(?P<sid>[^/]+)$",
+        r"^/diagnostic_status/(?P<sid>[^/]+)$",
+        r"^/diagnostic_progress/(?P<sid>[^/]+)$",
+        r"^/student_coach/(?P<sid>[^/]+)$",
+        r"^/student/coins/(?P<sid>[^/]+)$",
+        r"^/student/perks/(?P<sid>[^/]+)$",
+        r"^/question_history/(?P<sid>[^/]+)$",
+    )
+]
+# Paid-LLM routes with no student id: any signed-in user.
+_LOGIN_ROUTES = {"/generate_lesson", "/writing_game_challenge"}
+_STUDENT_BODY_ROUTES = {
+    "/start_session", "/start_diagnostic_session", "/penalty_game_result", "/chat",
+    "/resume_session", "/submit_feedback", "/perks/purchase", "/perks/use",
+}
+
+
+class StudentAccessGuard:
+    """Pure ASGI middleware (so the request body can be read and replayed to the route)."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] not in ("GET", "POST"):
+            return await self.app(scope, receive, send)
+        path = scope["path"]
+        sid = None
+        for rx in _STUDENT_PATH_ROUTES:
+            m = rx.match(path)
+            if m:
+                sid = m.group("sid")
+                break
+        replay = None
+        if sid is None and scope["method"] == "POST" and path in _STUDENT_BODY_ROUTES:
+            chunks, more = [], True
+            while more:
+                msg = await receive()
+                chunks.append(msg.get("body", b""))
+                more = msg.get("more_body", False)
+            body = b"".join(chunks)
+            try:
+                data = json.loads(body or b"{}")
+                if isinstance(data, list):
+                    data = data[0] if data else {}
+                sid = data.get("student_id") if isinstance(data, dict) else None
+            except Exception:
+                sid = None
+            sent = False
+
+            async def replay():
+                nonlocal sent
+                if sent:
+                    return {"type": "http.request", "body": b"", "more_body": False}
+                sent = True
+                return {"type": "http.request", "body": body, "more_body": False}
+
+        if sid and sid != "undefined":
+            headers = {k.decode().lower(): v.decode() for k, v in scope.get("headers", [])}
+            denied = await _student_access_denial(headers.get("authorization", ""), sid, path)
+            if denied:
+                status, detail = denied
+                payload = json.dumps({"detail": detail}).encode()
+                await send({"type": "http.response.start", "status": status,
+                            "headers": [(b"content-type", b"application/json")]})
+                await send({"type": "http.response.body", "body": payload})
+                return
+        elif path in _LOGIN_ROUTES:
+            headers = {k.decode().lower(): v.decode() for k, v in scope.get("headers", [])}
+            denied = await _login_denial(headers.get("authorization", ""), path)
+            if denied:
+                status, detail = denied
+                await send({"type": "http.response.start", "status": status,
+                            "headers": [(b"content-type", b"application/json")]})
+                await send({"type": "http.response.body", "body": json.dumps({"detail": detail}).encode()})
+                return
+        return await self.app(scope, replay or receive, send)
+
+
+async def _login_denial(auth: str, path: str) -> Optional[tuple]:
+    """(status, message) unless the caller is signed in (paid-LLM routes without a student id)."""
+    if not auth.lower().startswith("bearer "):
+        if STUDENT_API_AUTH == "enforce":
+            return 401, "Please sign in again."
+        print(f"[auth] {path} without a token; allowed while STUDENT_API_AUTH=warn")
+        return None
+    if not await _token_uid(auth.split(" ", 1)[1].strip()):
+        return 401, "Invalid or expired session"
+    return None
+
+
+async def _student_access_denial(auth: str, student_id: str, path: str) -> Optional[tuple]:
+    """(status, message) if the caller may not act for student_id, else None."""
+    if not auth.lower().startswith("bearer "):
+        if STUDENT_API_AUTH == "enforce":
+            return 401, "Please sign in again."
+        print(f"[auth] {path} without a token (student {student_id}); allowed while STUDENT_API_AUTH=warn")
+        return None
+    uid = await _token_uid(auth.split(" ", 1)[1].strip())
+    if not uid:
+        return 401, "Invalid or expired session"
+    if uid == student_id:
+        return None
+    if await _is_admin(uid) or await _teacher_owns_student(uid, student_id):
+        return None
+    return 403, "You can only access your own account."
+
+
+app.add_middleware(StudentAccessGuard)
+
 app.add_middleware(
     CORSMiddleware,
+    # Exact origins only. kuasa.tech / kuasaprestij.tech expired and *.lovable.app / *.run.app are
+    # registrable by anyone, so wildcards there let other sites make credentialed calls.
     allow_origins=[
+        "https://skor.space",
+        "https://www.skor.space",
+        "https://api.skor.space",
+        "https://kuasaprestij-frontend-746801891568.asia-southeast1.run.app",
+        "https://kuasaprestij-offline-746801891568.asia-southeast1.run.app",
+        "https://kuasaprestij-offline-u2vjywr5zq-as.a.run.app",
         "http://localhost:5173",
-        "http://localhost:3000",
-        "https://api.kuasa.tech:8443",
-        "http://api.kuasa.tech:8443",
-        "http://178.105.130.105:3000",
-        "http://178.105.130.105:8443",
-        "https://kuasaprestij.tech",
-        "https://www.kuasaprestij.tech",
-        "http://kuasaprestij.tech",
         "http://localhost:5174",
+        "http://localhost:3000",
     ],
-    allow_origin_regex=r"https?://(.*\.kuasa\.tech.*|.*\.lovable\.app|.*\.lovableproject\.com|.*\.run\.app|178\.105\.130\.105.*|(www\.|api\.)?skor\.space)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -1207,6 +1328,7 @@ async def get_session_challenge(session_id: str):
 # but logs them, so older app builds keep working; set SUBMIT_ANSWER_AUTH=enforce once the logs
 # show every client sends one. A token that IS sent is always checked.
 SUBMIT_ANSWER_AUTH = os.getenv("SUBMIT_ANSWER_AUTH", "warn").strip().lower()
+STUDENT_API_AUTH = os.getenv("STUDENT_API_AUTH", SUBMIT_ANSWER_AUTH).strip().lower()
 _FAILSAFE_STUDENT_ID = "00000000-0000-0000-0000-000000000001"
 
 
@@ -1800,7 +1922,8 @@ async def api_generate_lesson(req: LessonRequest):
     return _flatten_lesson(lesson)
 
 @app.post("/generate_quiz")
-async def api_generate_quiz(req: QuizRequest):
+async def api_generate_quiz(req: QuizRequest, authorization: Optional[str] = Header(default=None)):
+    await require_teacher(authorization)
     if not req.lesson_id and not req.notes_content:
         raise HTTPException(status_code=400, detail="Provide either lesson_id or notes_content.")
 
@@ -2155,8 +2278,9 @@ async def submit_feedback(req: FeedbackRequest):
         raise HTTPException(status_code=503, detail=str(e))
 
 @app.post("/process_feedback")
-async def trigger_process_feedback(batch_size: int = 10):
+async def trigger_process_feedback(batch_size: int = 10, authorization: Optional[str] = Header(default=None)):
     """Manually trigger one processing cycle (for testing or on-demand runs)."""
+    await require_admin(authorization)
     count = process_pending_batch(batch_size=batch_size)
     return {"processed": count}
 
@@ -4051,26 +4175,26 @@ DIAGNOSTIC_QUESTION_TYPE: dict[str, str] = {
 # without changing the 10-question (one-per-subject) diagnostic structure.
 DIAGNOSTIC_TOPIC_POOLS: dict[int, dict[str, list[str]]] = {
     4: {
-        "Physics":                ["Force and Motion I", "Force and Pressure", "Electricity"],
-        "Biology":                ["Cell Biology and Organisation", "Nutrition", "Respiration"],
-        "Chemistry":              ["Matter and Atomic Structure", "Chemical Bonds", "Periodic Table"],
-        "Mathematics":            ["Patterns and Sequences", "Coordinate Geometry", "Linear Law"],
+        "Physics":                ["Force and Motion I", "Gravitation", "Heat"],
+        "Biology":                ["Cell Biology and Organisation", "Nutrition and Human Digestive System", "Cellular Respiration"],
+        "Chemistry":              ["Matter and Atomic Structure", "Chemical Bond", "The Periodic Table of Elements"],
+        "Mathematics":            ["Number Bases", "Logical Reasoning", "Operations on Sets"],
         "Additional Mathematics": ["Functions", "Quadratic Functions", "Indices and Logarithms"],
         "Bahasa Melayu":          ["Warisan Bangsa dan Negara", "Kepimpinan dan Patriotisme", "Nilai Murni"],
         "Bahasa Inggeris":        ["Friendships and Relationships", "Vocabulary Building", "Grammar in Context"],
-        "Sejarah":                ["Warisan Negara Bangsa", "Kemerdekaan Malaysia", "Pembinaan Negara"],
+        "Sejarah":                ["Warisan Negara Bangsa", "Kebangkitan Nasionalisme", "Usaha ke Arah Kemerdekaan"],
         "Geografi":               ["Bentuk Muka Bumi", "Hidrosfera", "Atmosfera"],
         "Science":                ["Cell as a Unit of Life", "Body Coordination", "Reproduction"],
     },
     5: {
         "Physics":                ["Electricity", "Electromagnetism", "Nuclear Physics"],
-        "Biology":                ["Biodiversity", "Dynamic Ecosystem", "Inheritance"],
-        "Chemistry":              ["Rate of Reaction", "Carbon Compounds", "Chemicals for Consumers"],
-        "Mathematics":            ["Probability", "Bearing", "Earth as a Sphere"],
+        "Biology":                ["Biodiversity", "Ecosystem", "Inheritance"],
+        "Chemistry":              ["Redox Equilibrium", "Carbon Compound", "Thermochemistry"],
+        "Mathematics":            ["Variation", "Matrices", "Consumer Mathematics: Insurance"],
         "Additional Mathematics": ["Differentiation", "Integration", "Probability Distributions"],
         "Bahasa Melayu":          ["Kepimpinan dan Patriotisme", "Ekonomi dan Keusahawanan", "Alam Sekitar dan Pembangunan Lestari"],
         "Bahasa Inggeris":        ["Global Issues and Current Affairs", "Literature in English", "Vocabulary Building"],
-        "Sejarah":                ["Tamadun Islam", "Nasionalisme", "Malaysia dalam Dunia"],
+        "Sejarah":                ["Perlembagaan Persekutuan", "Pembentukan Malaysia", "Sistem Persekutuan"],
         "Geografi":               ["Sumber dan Aktiviti Ekonomi", "Pembangunan Sejagat", "Isu Alam Sekitar"],
         "Science":                ["Nutrition", "Biodiversity", "Reproduction"],
     },
@@ -5316,8 +5440,15 @@ async def telegram_webhook(
 ):
     """
     Receives inbound Telegram messages (JSON POST from Telegram servers).
-    Register with: GET https://api.telegram.org/bot<TOKEN>/setWebhook?url=<HOST>/webhook/telegram
+    Register with: GET https://api.telegram.org/bot<TOKEN>/setWebhook?url=<HOST>/webhook/telegram&secret_token=<TELEGRAM_WEBHOOK_SECRET>
+    Only the admin chat is answered: replies contain class data.
     """
+    secret = os.getenv("TELEGRAM_WEBHOOK_SECRET", "")
+    admin_chat = os.getenv("TELEGRAM_ADMIN_CHAT_ID", "")
+    if not secret or not admin_chat:
+        return {"ok": True}
+    if not hmac.compare_digest(request.headers.get("x-telegram-bot-api-secret-token", ""), secret):
+        raise HTTPException(status_code=403, detail="Forbidden")
     try:
         body = await request.json()
     except Exception:
@@ -5328,6 +5459,8 @@ async def telegram_webhook(
         return {"ok": True}
 
     chat_id = message["chat"]["id"]
+    if str(chat_id) != admin_chat:
+        return {"ok": True}
     cmd = (message.get("text") or "").strip()
     cmd_lower = cmd.lower()
 
@@ -7843,6 +7976,80 @@ async def _active_pins(classroom_id: str) -> list:
             .order("created_at").execute()
     )
     return [r["pin"] for r in res.data or []]
+
+# ── Classroom scoreboard: teacher-visible reward scores, teacher-editable ─────
+# The score is the student's lifetime reward total from the coin ledger. Spending coins on perks
+# does not lower it; teacher awards and corrections (reason 'teacher_award') count.
+_SCORE_EXCLUDED_REASONS = {"perk_purchase", "purchase_refund"}
+
+
+class ScoreAwardRequest(BaseModel):
+    amount: int = Field(ge=-100, le=100)
+    note: Optional[str] = Field(default=None, max_length=120)
+
+
+async def _score_totals(student_ids: list) -> dict:
+    """{student_id: {"score": lifetime reward total, "balance": spendable coins}} for the given students."""
+    totals = {sid: {"score": 0, "balance": 0} for sid in student_ids}
+    if not student_ids:
+        return totals
+    rows = await asyncio.to_thread(
+        lambda: _fetch_pages(lambda lo, hi: supabase.table("coin_transactions")
+            .select("student_id,amount,reason").in_("student_id", student_ids).range(lo, hi).execute())
+    )
+    for r in rows:
+        t = totals.get(r["student_id"])
+        if t is None:
+            continue
+        amt = int(r.get("amount") or 0)
+        t["balance"] += amt
+        if r.get("reason") not in _SCORE_EXCLUDED_REASONS:
+            t["score"] += amt
+    return totals
+
+
+async def _classroom_student_ids(classroom_id: str) -> list:
+    res = await asyncio.to_thread(
+        lambda: _fetch_pages(lambda lo, hi: supabase.table("classroom_members")
+            .select("student_id").eq("classroom_id", classroom_id).range(lo, hi).execute())
+    )
+    return [r["student_id"] for r in res]
+
+
+@app.get("/classroom/{classroom_id}/scoreboard")
+async def classroom_scoreboard(classroom_id: str, authorization: Optional[str] = Header(default=None)):
+    """Reward score and spendable balance for every student in the class (class teacher or admin only)."""
+    uid = await _bearer_uid(authorization)
+    if not await _is_live_host(classroom_id, uid):
+        raise HTTPException(403, "Only the class teacher can view this scoreboard")
+    totals = await _score_totals(await _classroom_student_ids(classroom_id))
+    return {"classroom_id": classroom_id,
+            "students": [{"student_id": sid, **t} for sid, t in totals.items()]}
+
+
+@app.post("/classroom/{classroom_id}/students/{student_id}/award")
+async def classroom_award_score(classroom_id: str, student_id: str, req: ScoreAwardRequest,
+                                authorization: Optional[str] = Header(default=None)):
+    """Teacher adds (or, with a negative amount, corrects) a student's reward score. Logged in the coin ledger."""
+    uid = await _bearer_uid(authorization)
+    if not await _is_live_host(classroom_id, uid):
+        raise HTTPException(403, "Only the class teacher can change scores")
+    if req.amount == 0:
+        raise HTTPException(400, "Amount can't be zero")
+    if student_id not in await _classroom_student_ids(classroom_id):
+        raise HTTPException(404, "That student isn't in this classroom")
+    before = (await _score_totals([student_id]))[student_id]
+    if before["balance"] + req.amount < 0:
+        raise HTTPException(400, f"That would take the student below zero (they have {before['balance']} coins to spend)")
+    note = (req.note or "").strip()
+    await asyncio.to_thread(
+        lambda: supabase.table("coin_transactions").insert({
+            "student_id": student_id, "amount": req.amount, "reason": "teacher_award",
+            "meta": {"teacher_id": uid, "classroom_id": classroom_id, "note": note},
+        }).execute()
+    )
+    return {"student_id": student_id, "score": before["score"] + req.amount, "balance": before["balance"] + req.amount}
+
 
 class ArenaPinLimitRequest(BaseModel):
     classroom_id: str

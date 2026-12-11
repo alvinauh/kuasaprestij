@@ -2531,3 +2531,35 @@ export async function fetchScaffold(p: {
     return null;
   }
 }
+
+// ── Classroom scoreboard (teacher-only; reward score = lifetime coin ledger total) ──
+export interface StudentScore { student_id: string; score: number; balance: number }
+
+export async function fetchClassroomScoreboard(classroomId: string): Promise<StudentScore[]> {
+  const res = await fetch(`${BASE_URL}/classroom/${encodeURIComponent(classroomId)}/scoreboard`, {
+    headers: await authHeader(),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Couldn't load scores (${res.status})`);
+  const data = await res.json();
+  return Array.isArray(data?.students) ? data.students : [];
+}
+
+export async function awardClassroomScore(
+  classroomId: string,
+  studentId: string,
+  amount: number,
+  note?: string,
+): Promise<StudentScore> {
+  const res = await fetch(
+    `${BASE_URL}/classroom/${encodeURIComponent(classroomId)}/students/${encodeURIComponent(studentId)}/award`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(await authHeader()) },
+      body: JSON.stringify({ amount, note: note?.trim() || null }),
+    },
+  );
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof data?.detail === "string" ? data.detail : `Couldn't save the score (${res.status})`);
+  return data as StudentScore;
+}

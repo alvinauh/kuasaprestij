@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 // Single place to set the contact address shown on the legal pages.
 export const LEGAL_CONTACT = "privacy@skor.space";
-export const LEGAL_UPDATED = "24 October 2026";
+export const LEGAL_UPDATED = "10 December 2026";
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (

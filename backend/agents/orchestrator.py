@@ -1,5 +1,11 @@
 import os
 import re
+
+_TEACHER_VOICE_RE = re.compile(
+    r"^\s*((students?|learners?|pelajar|murid|this (distractor|option|choice)|the student|a student|"
+    r"distractor|pilihan ini)\b|学生|此选项)",
+    re.IGNORECASE,
+)
 import json
 import time
 import asyncio
@@ -1251,11 +1257,26 @@ CURRICULUM_MAP = {
     "Chemical Bonds": "Electrochemistry",
     "Electrochemistry": "Rates of Reaction",
     # History (Sejarah)
+    # KSSM Form 4 -> Form 5 chapter order
     "Warisan Negara Bangsa": "Kebangkitan Nasionalisme",
-    "Kebangkitan Nasionalisme": "Gerakan Nasionalisme di Asia Tenggara",
-    "Gerakan Nasionalisme di Asia Tenggara": "Nasionalisme di Malaysia",
-    "Nasionalisme di Malaysia": "Malaysia Merdeka",
-    "Malaysia Merdeka": "Pembangunan Negara Bangsa",
+    "Kebangkitan Nasionalisme": "Konflik Dunia dan Pendudukan Jepun di Negara Kita",
+    "Konflik Dunia dan Pendudukan Jepun di Negara Kita": "Era Peralihan Kuasa British di Negara Kita",
+    "Era Peralihan Kuasa British di Negara Kita": "Persekutuan Tanah Melayu 1948",
+    "Persekutuan Tanah Melayu 1948": "Ancaman Komunis dan Perisytiharan Darurat",
+    "Ancaman Komunis dan Perisytiharan Darurat": "Usaha ke Arah Kemerdekaan",
+    "Usaha ke Arah Kemerdekaan": "Pilihan Raya",
+    "Pilihan Raya": "Perlembagaan Persekutuan Tanah Melayu 1957",
+    "Perlembagaan Persekutuan Tanah Melayu 1957": "Pemasyhuran Kemerdekaan",
+    "Pemasyhuran Kemerdekaan": "Kedaulatan Negara",
+    "Kedaulatan Negara": "Perlembagaan Persekutuan",
+    "Perlembagaan Persekutuan": "Raja Berperlembagaan dan Demokrasi Berparlimen",
+    "Raja Berperlembagaan dan Demokrasi Berparlimen": "Sistem Persekutuan",
+    "Sistem Persekutuan": "Pembentukan Malaysia",
+    "Pembentukan Malaysia": "Cabaran Selepas Pembentukan Malaysia",
+    "Cabaran Selepas Pembentukan Malaysia": "Membina Kesejahteraan Negara",
+    "Membina Kesejahteraan Negara": "Membina Kemakmuran Negara",
+    "Membina Kemakmuran Negara": "Dasar Luar Malaysia",
+    "Dasar Luar Malaysia": "Kecemerlangan Malaysia di Persada Dunia",
     # Geography (Geografi)
     "Bentuk Muka Bumi": "Cuaca & Iklim",
     "Cuaca & Iklim": "Penduduk",
@@ -1288,11 +1309,6 @@ CURRICULUM_MAP = {
     "Tanggungjawab Sosial": "Patriotisme",
     "Patriotisme": "Integriti",
     "Integriti": "Kesejahteraan Keluarga",
-    # History (Sejarah) — fill remaining chain
-    "Pembangunan Negara Bangsa": "Tamadun Awal Dunia",
-    "Tamadun Awal Dunia": "Tamadun Islam",
-    "Tamadun Islam": "Kesultanan Melayu Melaka",
-    "Kesultanan Melayu Melaka": "Perkembangan di Eropah",
     # Biology — fill remaining chain
     "Inheritance & Variation": "Ecosystem",
     "Ecosystem": "Biotechnology",
@@ -1312,8 +1328,12 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
     4: {
         # --- Sciences ---
         "Physics": [
-            "Measurement", "Force and Motion I", "Gravitation",
-            "Heat", "Waves", "Light and Optics", "Force and Motion II",
+            "Measurement",
+            "Force and Motion I",
+            "Gravitation",
+            "Heat",
+            "Waves",
+            "Light and Optics",
         ],
         "Biology": [
             "Introduction to Biology", "Cell Biology and Organisation",
@@ -1329,10 +1349,14 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
             "Sexual Reproduction in Humans and Animals",
         ],
         "Chemistry": [
-            "Introduction to Chemistry", "Matter and Atomic Structure",
+            "Introduction to Chemistry",
+            "Matter and Atomic Structure",
             "The Mole Concept, Chemical Formula and Equation",
-            "The Periodic Table of Elements", "Chemical Bond",
+            "The Periodic Table of Elements",
+            "Chemical Bond",
             "Acid, Base and Salt",
+            "Rate of Reaction",
+            "Manufactured Substances in Industry",
         ],
         "Science": [
             "Introduction to Science", "Cell as a Unit of Life",
@@ -1340,9 +1364,16 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
             "Microorganisms and Their Effects",
         ],
         "Additional Mathematics": [
-            "Functions", "Quadratic Functions", "Systems of Equations",
-            "Indices and Logarithms", "Progressions", "Linear Law",
-            "Coordinate Geometry", "Vectors",
+            "Functions",
+            "Quadratic Functions",
+            "Systems of Equations",
+            "Indices and Logarithms",
+            "Progressions",
+            "Linear Law",
+            "Coordinate Geometry",
+            "Vectors",
+            "Solution of Triangles",
+            "Index Numbers",
         ],
         # --- Languages ---
         "Bahasa Melayu": [
@@ -1369,9 +1400,16 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
         ],
         # --- Humanities ---
         "Sejarah": [
-            "Warisan Negara Bangsa", "Kebangkitan Nasionalisme",
-            "Gerakan Nasionalisme di Asia Tenggara",
-            "Nasionalisme di Malaysia", "Malaysia Merdeka",
+            "Warisan Negara Bangsa",
+            "Kebangkitan Nasionalisme",
+            "Konflik Dunia dan Pendudukan Jepun di Negara Kita",
+            "Era Peralihan Kuasa British di Negara Kita",
+            "Persekutuan Tanah Melayu 1948",
+            "Ancaman Komunis dan Perisytiharan Darurat",
+            "Usaha ke Arah Kemerdekaan",
+            "Pilihan Raya",
+            "Perlembagaan Persekutuan Tanah Melayu 1957",
+            "Pemasyhuran Kemerdekaan",
         ],
         "Geografi": [
             "Bentuk Muka Bumi", "Cuaca dan Iklim", "Penduduk", "Petempatan",
@@ -1382,9 +1420,16 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
         ],
         # --- Mathematics ---
         "Mathematics": [
-            "Patterns and Sequences", "Number Bases",
-            "Logical Reasoning", "Operations on Sets",
-            "Linear Inequalities", "Graphs of Motion",
+            "Quadratic Functions and Equations in One Variable",
+            "Number Bases",
+            "Logical Reasoning",
+            "Operations on Sets",
+            "Network in Graph Theory",
+            "Linear Inequalities",
+            "Graphs of Motion",
+            "Measures of Dispersion for Ungrouped Data",
+            "Probability of Combined Events",
+            "Consumer Mathematics: Financial Management",
         ],
         # --- Commerce ---
         "Prinsip Perakaunan": [
@@ -1397,8 +1442,13 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
     5: {
         # --- Sciences ---
         "Physics": [
-            "Pressure", "Electricity", "Electromagnetism",
-            "Electronics", "Nuclear Physics", "Quantum Physics",
+            "Force and Motion II",
+            "Pressure",
+            "Electricity",
+            "Electromagnetism",
+            "Electronics",
+            "Nuclear Physics",
+            "Quantum Physics",
         ],
         "Biology": [
             "Organisation of Plant Tissues and Growth",
@@ -1408,9 +1458,10 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
             "Inheritance", "Variation", "Genetic Engineering and Biotechnology",
         ],
         "Chemistry": [
-            "Rate of Reaction", "Redox Equilibrium", "Carbon Compound",
-            "Thermochemistry", "Polymer Chemistry",
-            "Manufactured Substances in Industry",
+            "Redox Equilibrium",
+            "Carbon Compound",
+            "Thermochemistry",
+            "Polymer Chemistry",
             "Consumer and Industrial Chemistry",
         ],
         "Science": [
@@ -1418,9 +1469,14 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
             "Technology in Society", "Stars and Galaxies",
         ],
         "Additional Mathematics": [
-            "Differentiation", "Integration",
+            "Circular Measure",
+            "Differentiation",
+            "Integration",
             "Permutations and Combinations",
-            "Probability Distributions", "Trigonometric Functions",
+            "Probability Distributions",
+            "Trigonometric Functions",
+            "Linear Programming",
+            "Kinematics of Linear Motion",
         ],
         # --- Languages ---
         "Bahasa Melayu": [
@@ -1444,8 +1500,16 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
         ],
         # --- Humanities ---
         "Sejarah": [
-            "Pembangunan Negara Bangsa", "Tamadun Awal Dunia",
-            "Tamadun Islam", "Kesultanan Melayu Melaka", "Perkembangan di Eropah",
+            "Kedaulatan Negara",
+            "Perlembagaan Persekutuan",
+            "Raja Berperlembagaan dan Demokrasi Berparlimen",
+            "Sistem Persekutuan",
+            "Pembentukan Malaysia",
+            "Cabaran Selepas Pembentukan Malaysia",
+            "Membina Kesejahteraan Negara",
+            "Membina Kemakmuran Negara",
+            "Dasar Luar Malaysia",
+            "Kecemerlangan Malaysia di Persada Dunia",
         ],
         "Geografi": [
             "Sumber dan Aktiviti Ekonomi", "Pembangunan Wilayah",
@@ -1456,10 +1520,14 @@ KSSM_TOPICS_BY_FORM: dict[int, dict[str, list[str]]] = {
         ],
         # --- Mathematics ---
         "Mathematics": [
-            "Gradient and Area under a Graph",
-            "Probability", "Trigonometry",
-            "Angles of Elevation and Depression",
-            "Lines and Planes in 3D", "Plans and Elevations",
+            "Variation",
+            "Matrices",
+            "Consumer Mathematics: Insurance",
+            "Consumer Mathematics: Taxation",
+            "Congruency, Enlargement and Combined Transformations",
+            "Ratios and Graphs of Trigonometric Functions",
+            "Measures of Dispersion for Grouped Data",
+            "Mathematical Modeling",
         ],
         # --- Commerce ---
         "Prinsip Perakaunan": [
@@ -1966,7 +2034,7 @@ def studio_node(state: AgentState):
             "options": ["option A text", "option B text", "option C text", "option D text"],
             "correct_answer": "the exact string of the correct option",
             "distractor_rationale": {{
-                "option text": "A 2-sentence explanation (in the same language as the question) of the specific error."
+                "option text": "A 2-sentence explanation (in the same language as the question) of the specific error. Address the student as 'you' (e.g. 'You may have mixed up X and Y.'), in the question's language."
             }}
         }}
     }}
@@ -2173,7 +2241,7 @@ Return ONLY a JSON object:
     "options": ["option A text", "option B text", "option C text", "option D text"],
     "correct_answer": "the exact string of the correct option",
     "distractor_rationale": {{
-        "option text": "Why a student might wrongly pick this."
+        "option text": "Why a student might wrongly pick this. Address the student as 'you' (e.g. 'You may have mixed up X and Y.'), in the question's language."
     }}
 }}
 """
@@ -2355,7 +2423,7 @@ Return ONLY a JSON object:
     "options": ["option A text", "option B text", "option C text", "option D text"],
     "correct_answer": "the exact string of the correct option (must match one of the options exactly)",
     "distractor_rationale": {{
-        "option text": "A 2-sentence explanation of the specific misconception that leads a student to this wrong answer."
+        "option text": "A 2-sentence explanation of the specific misconception that leads a student to this wrong answer. Address the student as 'you' (e.g. 'You may have mixed up X and Y.'), in the question's language."
     }}
 }}
 """
@@ -2583,7 +2651,9 @@ def evaluator_node(state: AgentState):
             generic = ("Belum tepat — baca penjelasan di bawah, kemudian cuba soalan seterusnya." if any(k in ll for k in ("melayu", "malay", "bm"))
                        else "还不太对——看看下面的解释，然后试下一题。" if any(k in ll for k in ("cina", "chinese", "mandarin", "中文"))
                        else "Not quite — read the explanation below, then try the next one.")
-            student_msg = (rationale or generic).strip()
+            # Rationales are often written for the teacher ("Students may...", "This distractor tests...");
+            # those stay teacher-side (root_cause) and the student sees the plain message + explanation.
+            student_msg = (generic if _TEACHER_VOICE_RE.match(rationale or "") else (rationale or generic)).strip()
             explanation = draft['why_correct'].strip()
             error_type = "Conceptual Gap"
             root_cause = (rationale or "Chose a distractor.")[:400]
@@ -2990,7 +3060,7 @@ def mastery_updater_node(state: AgentState):
         "question_text": (draft.get('question') or '')[:500],
         "question_type": state.get('question_type', 'mcq'),
         "options_json": draft.get('options') or None,
-        "correct_answer": (draft.get('correct_answer') or draft.get('answer') or '')[:20],
+        "correct_answer": (draft.get('correct_answer') or draft.get('answer') or '')[:500],
         "student_answer": (str(state.get('student_answer') or ''))[:2000],
         "feedback_text": (state.get('feedback') or '')[:1000],
     }

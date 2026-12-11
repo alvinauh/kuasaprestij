@@ -426,6 +426,8 @@ function StudentFeed() {
   const [checking, setChecking] = useState<Letter | null>(null);
   const [feedback, setFeedback] = useState<AnswerResponse | null>(null);
   const [streak, setStreak] = useState(0);
+  // Was the last submitted answer correct? A KBAT "Level Up" is only celebrated after a correct one.
+  const lastAnswerCorrectRef = useRef(false);
   const [score, setScore] = useState(0);
   const [wrongStreak, setWrongStreak] = useState(0);
   const [questionNumber, setQuestionNumber] = useState(1);
@@ -689,7 +691,7 @@ function StudentFeed() {
         setDiagramSvg(null);
       }
       // Detect KBAT level-up and show a brief celebration chip
-      if (data.kbat_level && kbatLevelSeen && data.kbat_level !== kbatLevelSeen) {
+      if (data.kbat_level && kbatLevelSeen && data.kbat_level !== kbatLevelSeen && lastAnswerCorrectRef.current) {
         setLevelUpLabel(data.kbat_level);
         setTimeout(() => setLevelUpLabel(null), 2500);
       }
@@ -956,6 +958,7 @@ function StudentFeed() {
           : isCorrect
             ? 100 + streak * 20
             : 0;
+      lastAnswerCorrectRef.current = !!isCorrect;
       const nextStreak =
         res.streak != null ? res.streak : isCorrect ? streak + 1 : 0;
       const nextWrongStreak =
@@ -1005,7 +1008,14 @@ function StudentFeed() {
         !wasBoss;
       const masteredNow = !!isCorrect && wasBoss;
 
-      if (isCorrect) {
+      // Written answers (short answer, essay) keep their marked sheet on screen even when correct:
+      // the band, score and model answer are the point. Only option questions auto-advance.
+      const isOptionQuestion = ["mcq", "listening"].includes(session.question_type ?? "mcq");
+      if (isCorrect && !isOptionQuestion) {
+        setPraiseOn(true);
+        setSparkEvent({ id: Date.now(), kind: "correct", streak: nextStreak });
+        setTimeout(() => setPraiseOn(false), 1500);
+      } else if (isCorrect) {
         if (letter) setCorrectFlash(letter);
         setPraiseMastered(masteredNow);
         setPraiseOn(true);
@@ -1505,7 +1515,7 @@ function StudentFeed() {
         )}
 
         {/* Challenge-class button — any student in a classroom can initiate a live quiz */}
-        {primaryClassroomId && !liveSession && !liveQuizOpen && (
+        {primaryClassroomId && !liveSession && !liveQuizOpen && !prefs.examMode && (
           <button
             type="button"
             onClick={() => setChallengeOpen(true)}
@@ -1703,7 +1713,7 @@ function StudentFeed() {
         <div className="flex flex-col gap-4">
 
         {/* Mnemonic card — suppressed when object_lesson exists (B-roll already played as full-screen hook). */}
-        {session && !useLegacyPlayer && !session.object_lesson && (
+        {session && !useLegacyPlayer && !prefs.examMode && !session.object_lesson && (
           (Array.isArray(mnemonicLyrics) && mnemonicLyrics.some((l) => typeof l === "string" && l.trim().length > 0)) ||
           isValidUrl(videoBroll) ||
           isValidUrl(mediaUrl)
@@ -1714,7 +1724,7 @@ function StudentFeed() {
             voiceoverUrl={mediaUrl}
             voiceoverEnabled={false}
           />
-        ) : session && !useLegacyPlayer && diagramSvg ? (
+        ) : session && !useLegacyPlayer && !prefs.examMode && diagramSvg ? (
           /* Collapsible diagram — collapsed by default to reduce visual noise */
           <div className="dark rounded-2xl border border-neutral-800 bg-neutral-950 text-white overflow-hidden">
             <button
@@ -1737,7 +1747,8 @@ function StudentFeed() {
         ) : null}
 
 
-        {/* Side actions row (TikTok-style) */}
+        {/* Side actions row (TikTok-style). Hidden in SPM exam mode: the exam promises no tutor. */}
+        {!prefs.examMode && (
         <div className="flex items-center gap-3 px-1 text-sm text-muted-foreground">
           {/* A per-question "like" the student can toggle; there is no like counter because nothing counts them. */}
           <button
@@ -1767,6 +1778,7 @@ function StudentFeed() {
                 : "@you"}
           </span>
         </div>
+        )}
 
 
         {error && session && (
@@ -1946,7 +1958,9 @@ function StudentFeed() {
             {/* Exam Paper mode */}
             {prefs.examMode ? (
               <ProctoredExam
-                sessionKey={session?.session_id}
+                // Per question: the session id alone repeats for every question, so Q2+ found Q1's
+                // expired deadline (0:00, never auto-submitted). Same question after a refresh = same key.
+                sessionKey={session ? `${session.session_id}:${(session.question ?? "").slice(0, 80)}` : undefined}
                 qType={session?.question_type ?? "mcq"}
                 marks={(session?.sub_parts ?? []).reduce((n, p) => n + (p.marks ?? 0), 0) || null}
                 subject={session?.subject ?? activeSubject}
@@ -2315,7 +2329,7 @@ function StudentFeed() {
       </main>
 
       {/* Feedback bottom sheet — only dismissable via Next Question button */}
-      <Sheet open={!!feedback && !feedback.correct && !penaltyOpen}>
+      <Sheet open={!!feedback && (!feedback.correct || !["mcq", "listening"].includes(session?.question_type ?? "mcq")) && !penaltyOpen}>
         <SheetContent
           side="bottom"
           onPointerDownOutside={(e) => e.preventDefault()}

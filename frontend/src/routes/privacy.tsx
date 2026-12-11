@@ -52,10 +52,20 @@ function PrivacyPage() {
       <p>We use trusted providers to run Skor. They process data on our behalf:</p>
       <ul>
         <li>Supabase: database and sign-in.</li>
-        <li>AI language-model providers (for example DeepSeek, Mistral, Groq, Google Gemini and OpenRouter): to write and mark questions and explanations. Question text and your answer are sent to them; we do not send your name or email.</li>
+        <li>
+          AI language-model providers (DeepSeek, Mistral, Groq, Google Gemini and OpenRouter): to write and mark
+          questions and explanations. Question text and your answers, essays and chat messages are sent to them. We
+          do not send your email. We do not add your name on purpose, but it can be included if you or a teacher
+          type it into an answer, chat or note. If a teacher records learning-support needs for you, a short summary
+          of them is sent so questions can be adapted.
+        </li>
         <li>Pexels (stock video), Google Cloud (hosting) and our web hosting provider.</li>
       </ul>
-      <p>Some of these providers are outside Malaysia, so data may be processed abroad.</p>
+      <p>
+        These providers are outside Malaysia: the database is in Singapore, our servers are in Germany and
+        Singapore, and the AI providers are in the United States, France and China. By using Skor you agree that
+        data may be processed in these countries.
+      </p>
 
       <h2>How long we keep it</h2>
       <p>
