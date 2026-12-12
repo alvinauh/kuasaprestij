@@ -1,0 +1,654 @@
+{
+ "questions": [
+  {
+   "row_id": "d6f67953-7bf2-4a84-a8a9-4830af9c6253",
+   "subject": "Bahasa Melayu",
+   "topic": "Keluarga Tunjang Negara",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "Keluarga memainkan peranan penting dalam menyokong pembangunan negara. Jawab soalan berikut berdasarkan maklumat tersebut.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 Pemahaman/KOMSAS-style structured short answer (nearest); topic itself resembles BM 1103/1 Bahagian B essay prompts, not a structured Q",
+    "confidence": "low",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "There is no stimulus passage ('berdasarkan maklumat tersebut' points to nothing), and the item is a generic civics/Sejarah-style structured question that BM 1103 does not set; BM tests comprehension of a text, tatabahasa or KOMSAS, and writing via essays. Part (c) asks for 'analisis' plus an example for only 2 marks, and the mark scheme gives a flowing sentence instead of discrete marking points.",
+    "student_view": "It says 'based on the information' but there is no information, so it feels like a made-up worksheet and not a BM paper. I can't tell how to earn 2 marks in (c) when it wants analysis and an example, and the answers read as model essays rather than point-by-point marking.",
+    "fixes": [
+     "Add a real stimulus (a short passage, or a visual with captions for Bahagian A-style tasks), and make the questions require finding or using information from it, e.g. 'Berdasarkan petikan, nyatakan dua...'.",
+     "Rewrite the mark scheme as discrete points ('mana-mana dua'), and for (b) and (c) make the number of required points match the marks: 1 mark for the point, 1 for the elaboration or example, with 'Terima jawapan lain yang relevan'.",
+     "Convert to an SPM-valid BM task: a comprehension question on a passage about family, or a Bahagian B-style prompt ('Bincangkan peranan keluarga sebagai tunjang negara.'), and use baku wording ('Huraikan', 'Jelaskan') in place of 'Analisis ... serta beri contoh'."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "fa6424f5-5d2d-48bd-a366-195a77d1e343",
+   "subject": "Bahasa Melayu",
+   "topic": "Tatabahasa dan Peribahasa",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Manakah peribahasa yang paling menggambarkan sikap Ahmad?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 Kertas 2 Tatabahasa (peribahasa items are short-answer/fill-in, not MCQ); MCQ peribahasa only resembles PT3 or school-level exercises",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "SPM 1103 has no objective paper, and peribahasa is tested in Kertas 2 Tatabahasa as a constructed-response item with a [2]-[4] mark allocation, so an MCQ is off-format. The item is also plain recall and matching of meaning, with one obviously correct answer and three weak distractors, so it does not reach Menganalisis.",
+    "student_view": "The stimulus is a single obvious sentence and only C fits, so I would score it without thinking; the distractors are not tempting at all. It does not teach me how to write a peribahasa answer or its meaning to earn marks in Kertas 2.",
+    "fixes": [
+     "Convert to Kertas 2 Tatabahasa style: a short passage or situation, then 'Pilih peribahasa yang sesuai dan terangkan maksudnya' or a fill-in-the-blank with a [2] markah allocation and a mark scheme (1 mark for the peribahasa, 1 mark for the meaning/link).",
+     "If it stays MCQ for practice, use a longer, ambiguous stimulus with plausible distractors of similar theme, such as peribahasa about perseverance or hard work (e.g. 'Sedikit demi sedikit, lama-lama menjadi bukit', 'Alah bisa tegal biasa'), so the student must discriminate between nuances of meaning.",
+     "Fix the wording: use 'Peribahasa yang paling sesuai untuk menggambarkan sikap Ahmad ialah ...' and drop the vague explanation in favour of one that states why each distractor's meaning does not fit."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "eb45136d-e724-4640-994b-f6111baee402",
+   "subject": "Bahasa Melayu",
+   "topic": "Kesihatan dan Kebersihan",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Apakah tujuan tersirat penulis menyenaraikan aktiviti dalam program tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 Pemahaman (Kertas 2 Bahagian A comprehension) – no MCQ exists in BM SPM; nearest is short-answer inference questions on a passage",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "Real SPM BM 1103 has no MCQ papers: Kertas 1 is essay writing and Kertas 2 is open-response comprehension, summary, grammar and KOMSAS, so the item type itself is not SPM. The stimulus is a three-sentence blurb, not a proper passage, and the 'tujuan tersirat' is obvious from the text, making it a weak inference item.",
+    "student_view": "I have never seen an MCQ in BM SPM, and the correct answer is the longest, most positive and most 'moral' option, so I could pick it without reading the text. The wrong options (B, C, D) are clearly absurd, so it does not teach me to write an inference answer that earns the mark.",
+    "fixes": [
+     "Convert it to a Kertas 2 Pemahaman-style short-answer item on a longer passage (e.g. 'Nyatakan tujuan penulis... [2 markah]') with a mark scheme of accepted points, rather than an MCQ.",
+     "If MCQ must be kept, make all options equal in length and plausible by using real misconceptions (e.g. the program only targets children, or focuses on cleaning the environment only), and remove 'tidak tahu', 'membuktikan lebih penting' type extremes.",
+     "Use a fuller stimulus with an authentic text type (notis, artikel, laporan) and ask for an inference that requires linking two or more details rather than restating the summary of the program."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "5b1b8a49-6def-4326-a26c-088e981a5ae0",
+   "subject": "Bahasa Melayu",
+   "topic": "Kesihatan dan Gaya Hidup Sihat",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan petikan, apakah maksud gaya hidup sihat yang paling tepat?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 Bahagian A Pemahaman (comprehension) – closest, though real SPM BM Kertas 2 comprehension uses short-answer questions, not MCQ; MCQ is not an SPM BM item type",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "BM 1103 has no objective paper, so an MCQ item is not an SPM item type, and this one is a direct lift-from-text recall question where the answer is simply the option that restates the passage's list. The distractors are strawmen that use 'semata-mata', 'hanya' and 'tanpa aspek lain', so the key is obvious without reading carefully.",
+    "student_view": "I can pick D just because it is the longest and lists everything, without understanding the passage. It would not teach me how to write a full-sentence answer in my own words or how to score marks in Pemahaman.",
+    "fixes": [
+     "Convert to a short-answer Pemahaman item such as 'Nyatakan dua aspek gaya hidup sihat selain pemakanan berkhasiat berdasarkan petikan. [2 markah]' with a mark scheme listing accepted points.",
+     "If kept as MCQ, make the distractors plausible partial readings of the text, with similar length and no absolute words like 'hanya', 'semata-mata', 'tanpa'.",
+     "Raise the demand to real KBAT: ask for inference (e.g. why many teenagers neglect sleep, or the writer's purpose with 'Namun begitu') and relabel the level as Memahami/Mengaplikasi accurately."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "eccaf7d8-50da-4a46-9735-e30bc65988fc",
+   "subject": "Bahasa Melayu",
+   "topic": "Rumusan",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Berdasarkan petikan, apakah rumusan yang paling tepat tentang asas KSSM?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (BM 1103/2 Rumusan is a written summary task, not MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM BM Rumusan (Kertas 2) is a written summary of about 80-120 words marked by isi and language, never MCQ, so the item type itself is not SPM. The key is also a near-verbatim copy of the passage, so it tests matching rather than summarising.",
+    "student_view": "The answer is just the passage sentence reworded, and I can find it by matching words without understanding anything. It doesn't teach me to select isi penting, drop examples, or write in my own words within the word limit, which is how I actually score Rumusan.",
+    "fixes": [
+     "Replace with a real Rumusan task: a longer passage (200+ words) with an instruction like 'Rumuskan ... dalam lebih kurang 80 patah perkataan', with a mark scheme listing isi (e.g. 6-8 points) plus language marks.",
+     "If kept as MCQ practice, use a longer passage and ask which option correctly identifies the isi penting or omits the elaboration, with distractors reflecting real errors (copying whole sentences, including examples, distorting meaning).",
+     "Rewrite the explanation to teach the technique: identify isi utama, cut the list of tunjang names where appropriate, and paraphrase with own words, rather than just saying options are contradictory or incomplete."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "9598493f-29c4-4d8d-bc95-90db535010a2",
+   "subject": "Bahasa Melayu",
+   "topic": "KOMSAS: Novel",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah sikap Hasan terhadap pekerjaan di syarikat multinasional berdasarkan petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (KOMSAS novel in SPM BM 1103/2 is structured short-answer at [6]/[7]/[8] markah, not MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 1,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 1,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "BM 1103 has no MCQ section, and KOMSAS novel questions are open-ended structured items asking for sikap/nilai/pengajaran with evidence from the novel. This item is also built on a stimulus that gives away the answer, and it misrepresents the novel: Ranjau Sepanjang Jalan is about Lahuma and Jeha, a poor Kelantan padi farming family, and Hasan is not a character who rejects a multinational job offer, so the premise looks fabricated.",
+    "student_view": "This does not feel like KOMSAS at all: the stimulus is one invented sentence that already says Hasan was kecewa after refusing, so I only match words and there is no analysis. The real paper asks me to state a trait with a reason or example from the novel for 2-4 marks, and this teaches me nothing about that.",
+    "fixes": [
+     "Replace with a structured KOMSAS question: 'Nyatakan satu sikap Lahuma dalam novel Ranjau Sepanjang Jalan. Berikan satu bukti.' with marks [4] and a scheme showing sikap + bukti.",
+     "Remove the fabricated plot (Hasan, multinational company); use real events and characters from the prescribed novel, such as Lahuma's struggle on the sawah or Jeha's hardship.",
+     "If kept as MCQ practice, use a short actual extract as the stimulus, ask for inference (e.g. nilai or pengajaran), and write distractors based on real misreadings, not 'marah' or 'gembira' contradicting the text."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "e31dc643-d27c-4637-8663-9eb478a5e78d",
+   "subject": "Bahasa Melayu",
+   "topic": "Pendidikan dan Ilmu",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan maklumat di atas, apakah matlamat utama program 'Kembara Ilmu'?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (BM 1103 has no objective MCQ paper; closest is a Kertas 2 Pemahaman short-answer question)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 1,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "BM 1103 has no MCQ paper, and this item is a one-line recall of a stated aim from a short invented blurb, with no real passage, so it is nowhere near the Pemahaman standard. The 'menganalisis' label is unjustified because the answer is the only option containing 'ilmu pengetahuan', which is copied almost verbatim from the stimulus.",
+    "student_view": "I can spot B without reading anything, because it repeats the stimulus wording and the other three options are obviously off-topic (SPM exam, sejarah, Bahasa Inggeris). It would not teach me how to extract and rephrase isi penting in my own words to score marks in Pemahaman or Rumusan.",
+    "fixes": [
+     "Replace it with a Kertas 2 Pemahaman-style item: a 150-250 word passage on education and a short-answer question like 'Nyatakan dua tujuan program itu dijalankan.' with a [2] mark scheme that accepts any two valid points.",
+     "If it is kept as an MCQ for practice, make the distractors plausible partial truths drawn from the text, such as emphasising only the lawatan or only the projek, and remove the keyword overlap and the answer-length cue.",
+     "For KBAT, ask for inference or evaluation, such as why combining three activities suits the aim or which activity best develops critical thinking, and ask the student to justify with evidence from the text."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "e15dd56b-c952-4bb3-b1fd-d94c8eab7052",
+   "subject": "Bahasa Melayu",
+   "topic": "Keluarga Tunjang Negara",
+   "language": "English",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "The family is regarded as the foundation of a strong and progressive nation. A stable family unit produces individuals who are responsible, disciplined, and loyal to their country.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 comprehension-style structured questions (loosely) - but English-language, topic-essay prompt; closest is none - not an SPM BM item type",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 1,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "This is not an SPM BM item: real BM Kertas 2 comprehension works from a passage or stimulus in Bahasa Melayu Baku, and Kertas 1 essays give a short stimulus plus one instruction word, not a stack of recall questions on a topic blurb. Part (c) asks for analysis of two challenges plus a measure for only [2] marks, and the answer awards at least three separate points, so the marks and scheme do not match.",
+    "student_view": "There is no passage or visual stimulus, so I would just be reciting generic points about family, which is not how SPM tests me. Part (c) says [2] but expects two analysed challenges and a measure, so I would not know how many marks each point earns or how to score them.",
+    "fixes": [
+     "Rewrite in Bahasa Melayu Baku with a real stimulus (short passage or captioned pictures) and SPM command words (Nyatakan, Jelaskan, Huraikan), or turn it into a Kertas 1 prompt like 'Huraikan pendapat anda tentang...' with no bullet hints.",
+     "Fix marks for (c): split into separate sub-parts, e.g. (c)(i) Huraikan dua cabaran [4], (c)(ii) Cadangkan satu langkah [2], with 1 mark per point (isi + huraian) in the scheme and 'any TWO' wording.",
+     "Make (b) a genuine C3 task, e.g. apply a given scenario or data to explain consequences; the model answer should state the point-by-point marks, and the 'Program Keluarga Malaysia' example should be marked as acceptable but not required."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "d6f67953-7bf2-4a84-a8a9-4830af9c6253",
+   "subject": "Bahasa Melayu",
+   "topic": "Keluarga Tunjang Negara",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah peribahasa yang paling sesuai menggambarkan situasi keluarga Encik Rahim dalam petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 Pemahaman or Tatabahasa (peribahasa item); SPM BM has no MCQ paper, so the closest is a short-answer peribahasa/simpulan bahasa item",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "SPM Bahasa Melayu has no objective MCQ paper (Kertas 1 is writing, Kertas 2 is Pemahaman/Rumusan/Tatabahasa/KOMSAS), so this format is not a real SPM item type, and the content is a plain peribahasa-matching item that would only appear as a short Tatabahasa question. The answer is also too obvious because the passage nearly restates the proverb ('berkongsi bebanan'), and the distractors are weak.",
+    "student_view": "The passage gives away the answer with 'berkongsi bebanan', so it is just keyword matching and nothing like the real peribahasa questions, which ask you to fill in or explain in your own words for 2-4 marks. The distractors are obviously wrong ('Sambil menyelam' is about doing two things at once, 'enau dalam belukar' is about selfishness), so I learn nothing about avoiding the traps examiners set.",
+    "fixes": [
+     "Convert to a Kertas 2 Tatabahasa-style short-answer item: 'Nyatakan peribahasa yang sesuai dengan situasi ini dan jelaskan maksudnya' [2-3 markah], with a mark scheme giving 1 mark for the peribahasa and 1 for the explanation tied to the stimulus.",
+     "Make the stimulus less literal, without keywords like 'berkongsi bebanan', so the candidate must infer the value of cooperation, and use closer distractors such as 'Bagai aur dengan tebing' or 'Ke bukit sama didaki, ke lurah sama dituruni' if staying with MCQ for practice.",
+     "Relabel the KBAT level as Aplikasi/Mengaplikasi only if inference is genuinely needed; otherwise mark it as a low-level recall/understanding item."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "8f0ad8e9-dae2-45a8-99fa-db9761ea7b98",
+   "subject": "Bahasa Melayu",
+   "topic": "Nilai Murni Amalan Hidup",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah nilai murni yang paling tepat digambarkan oleh tindakan Ali?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (BM 1103 has no MCQ paper; nearest is Kertas 2 Pemahaman/KOMSAS nilai murni questions, which are written-answer)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 1,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "BM 1103 has no objective paper, so a four-option MCQ on identifying a nilai murni is not an SPM item type. The stimulus makes the answer obvious (returning a wallet is a textbook example of kejujuran), so it tests only trivial recall.",
+    "student_view": "Nobody would pick Kebijaksanaan, Keberanian or Kesetiaan, so the distractors are free marks and I learn nothing about scoring. In the real paper I would have to write a sentence or two linking the nilai to evidence from a passage, poem or story, and this teaches none of that.",
+    "fixes": [
+     "Convert to a Kertas 2 style written item: a short passage or KOMSAS extract, then 'Nyatakan dua nilai murni yang terdapat dalam petikan itu dan jelaskan satu daripadanya dengan bukti' with [4] markah and a points-based scheme (nilai + bukti)",
+     "Use a stimulus where more than one nilai could plausibly apply (e.g. kejujuran vs amanah vs bertanggungjawab), so the candidate must justify the choice with textual evidence",
+     "Rewrite the explanation as a model answer in Bahasa Baku following the scheme pattern 'Nilai: ... Bukti: ...' so the student learns how marks are awarded"
+    ],
+    "kbat_claim_ok": true
+   }
+  },
+  {
+   "row_id": "61574bc5-8c08-42ed-91e0-262d37c2cd9a",
+   "subject": "Bahasa Melayu",
+   "topic": "Budaya dan Kesenian",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan stimulus di atas, apakah yang membuktikan kewujudan budaya serumpun dalam kalangan penduduk Alam Melayu?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (BM 1103 has no MCQ paper; nearest is Kertas 2 Pemahaman / KOMSAS short-answer, or Paper 1 Bahagian A stimulus-based response)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 1,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM Bahasa Melayu 1103 has no objective MCQ paper, so the item type itself is not SPM; it is also a pure stimulus-lookup where option D restates the stimulus almost word for word. Distractors A, B and C are obviously wrong, and A ('kepelbagaian adat') is the only remotely plausible one.",
+    "student_view": "I can find D by matching words from the stimulus without knowing anything about budaya serumpun, so it tests reading, not understanding. The explanation only says 'other options mention differences', which does not teach me how to write a point that would score in a Pemahaman or KOMSAS answer.",
+    "fixes": [
+     "Convert to a short-answer item in the Kertas 2 Pemahaman style: a passage with 'Nyatakan dua bukti budaya serumpun berdasarkan petikan' [2 markah] with a mark scheme listing accepted points.",
+     "If kept as a practice MCQ, make distractors plausible misconceptions, e.g. similar-sounding shared features such as perayaan agama, pakaian tradisional or makanan ruji, and avoid reusing the stimulus wording in the key.",
+     "Raise the demand to genuine KBAT by asking the student to evaluate or justify, e.g. 'Huraikan satu langkah memelihara warisan seni serumpun', and relabel the level as Memahami rather than Aplikasi."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "5b1b8a49-6def-4326-a26c-088e981a5ae0",
+   "subject": "Bahasa Melayu",
+   "topic": "Kesihatan dan Gaya Hidup Sihat",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "Ali ingin memperbaiki gaya hidupnya dengan mengamalkan pemakanan seimbang dan senaman yang cukup.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (a Science/Sains-style structured question on a health context; BM 1103 has no such calculation item, closest is a BM 1103/2 Pemahaman short-answer set)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "Bahasa Melayu 1103 has no free-standing structured health question with a calorie calculation; this is a Science/Sains item dressed in BM, and BM Kertas 2 tests comprehension of a passage, grammar, summary or KOMSAS. Part (b) is simple arithmetic with no stimulus, and part (c) 'Huraikan' with 2 marks for two effects does not match a real mark scheme.",
+    "student_view": "There is no passage, table or visual, just a one-line stem, so it feels like a school worksheet rather than SPM. The calculation is trivial and (c) would not teach me how to write a point plus elaboration to earn marks, and the mark scheme is not in the style of the Peraturan Pemarkahan.",
+    "fixes": [
+     "Make it a BM-appropriate item: add a short passage on gaya hidup sihat and ask Pemahaman questions (e.g. 'Nyatakan...', 'Jelaskan...') answered from the text, or turn it into a Bahagian B karangan or Bahagian A visual-stimulus prompt ('Huraikan pendapat anda tentang...').",
+     "If kept as a structured item, give a table or stimulus. Change (a) to a 1-mark recall or fold it into the stimulus, make (c) 'Huraikan' worth 4 marks (2 points x point + elaboration) and give a scheme with 'mana-mana dua' wording and acceptable alternatives. Also note that the three components are debatable: SPM-style schemes usually include vitamin, mineral, serat and air.",
+     "Remove the calorie calculation, which belongs in Sains/Biologi, or rewrite it as interpreting data in a table. The wording 'min' should be 'minit', and 'kalori' should be given with correct units (kcal/kJ)."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "fd7429fc-2d51-46d0-81ec-7fa1c3ac344b",
+   "subject": "Bahasa Melayu",
+   "topic": "KOMSAS: Puisi Tradisional",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah perbezaan kesan gaya bahasa antara penggunaan kata ganda berirama dalam rangkap pertama dengan penggunaan kata nafi dalam rangkap kedua?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (BM 1103/2 KOMSAS Puisi is structured/open-ended with a quoted poem stanza; Paper 1 BM is essay only)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM BM has no MCQ for KOMSAS; Kertas 2 poetry questions quote the actual poem stanza and ask for a structured answer at [6]/[7]/[8] marks, whereas here the poem is only described, so the task is not answerable from evidence. Also 'kata ganda berirama' and 'kata nafi' are tatabahasa/morphology labels rather than the gaya bahasa devices examined in puisi (e.g. perulangan, personifikasi, asonansi), so the syllabus framing is off.",
+    "student_view": "There is no actual poem to read, just a description of it, so I'm just picking the answer that sounds nicest, and B is the longest and the only one that matches the stimulus word for word. It doesn't teach me the 'point + huraian + evidence from the rangkap' pattern that scores marks in real KOMSAS answers.",
+    "fixes": [
+     "Convert to a Kertas 2 KOMSAS structured question: quote a real rangkap from a prescribed pantun/syair/gurindam/seloka and ask 'Nyatakan satu gaya bahasa dalam rangkap ini dan jelaskan kesannya' [3] or similar with point-plus-elaboration mark scheme.",
+     "Replace the descriptive stimulus with the actual verse text and use recognised puisi devices (perulangan, asonansi, aliterasi, inversi, simile) instead of tatabahasa labels.",
+     "If kept as MCQ for practice, remove the giveaway: the key repeats the stimulus wording and is the longest, while distractors A, C, D are implausible; use distractors from genuine confusions (e.g. aliterasi vs asonansi, tersurat vs tersirat applied to the real lines)."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "eccaf7d8-50da-4a46-9735-e30bc65988fc",
+   "subject": "Bahasa Melayu",
+   "topic": "Rumusan",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Antara berikut, yang manakah rumusan paling tepat bagi petikan Sumpah Pemuda di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (nearest: BM 1103/2 Rumusan, which is a written summary of 120 words, not MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 1,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM Rumusan is a constructed-response task (identify isi penting, write a continuous summary in own words within a word limit, marked on content points plus language), and BM has no MCQ paper, so this item type does not exist. The stem also says 'dua ayat lengkap' yet the options are single sentences, and the stimulus passage ('di atas') is not shown, making it unanswerable in isolation.",
+    "student_view": "There is no multiple choice in BM Kertas 2, so this teaches me nothing about picking out isi penting, using my own words, or keeping to the word limit. Option D just copies the passage's three ikrar, so I can get it right by picking the answer that lists the most details, not by summarising.",
+    "fixes": [
+     "Convert to a Kertas 2 Rumusan task: a 250-350 word passage, instruction to summarise specific aspects (e.g. 'Berdasarkan petikan, rumuskan ... dalam lebih kurang 80 patah perkataan'), with a mark scheme listing numbered isi penting (1 mark each) plus language marks.",
+     "If kept as a practice drill, retitle it as 'kenal pasti isi penting' and include the full passage, and make the distractors plausible partial summaries (e.g. only two ikrar, or one with an inference) rather than clearly outside the text; also remove the 'dua ayat' contradiction.",
+     "Remove the Aplikasi KBAT label; identifying the main idea is recall/comprehension, and KBAT in Rumusan would come from selecting and condensing points without copying."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "fc234e8b-b4fd-4464-8f4b-75abeeb10639",
+   "subject": "Bahasa Melayu",
+   "topic": "KOMSAS: Drama",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah unsur drama yang paling menonjol dalam petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (BM 1103/2 KOMSAS is structured/subjective, not MCQ; BM has no objective paper)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 1
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "BM 1103 has no MCQ paper; KOMSAS drama in Kertas 2 is tested via structured questions at [6]/[7]/[8] markah on the set text, so this item type does not exist in SPM. The stimulus is also a vague invented summary that gives away the answer ('seorang diri', 'menyuarakan'), making it a recall/identification item rather than analysis.",
+    "student_view": "Real KOMSAS questions ask me to huraikan watak, pengajaran or nilai with evidence from the actual teks, not pick a term from four options. This teaches me to spot a keyword, not to write isi, huraian and bukti to score marks.",
+    "fixes": [
+     "Convert to a structured KOMSAS Kertas 2 question on a real prescribed drama text, e.g. 'Nyatakan satu persoalan dalam drama ini. Jelaskan dengan satu bukti. [4 markah]', with a marking scheme of isi + huraian/bukti.",
+     "If kept as practice MCQ, use an actual short extract with stage directions and dialogue, and make distractors (e.g. soliloki/aside, dialog) genuinely arguable; remove giveaway wording like 'seorang diri'.",
+     "Relabel the KBAT level to Mengingat/Memahami, or raise demand by asking students to justify why the technique suits the character's emotion (Menganalisis)."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "e31dc643-d27c-4637-8663-9eb478a5e78d",
+   "subject": "Bahasa Melayu",
+   "topic": "Pendidikan dan Ilmu",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah idea utama yang ingin disampaikan oleh penulis dalam petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 Bahagian A Pemahaman (comprehension) – but SPM uses open-ended/short-answer questions, not MCQ; closest is none for MCQ format",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "BM SPM has no MCQ paper (Kertas 2 Pemahaman is written, short-answer), so the format itself is off, and the item is a plain recall of the last sentence rather than inference. The key is fairly obvious because the explanation and option B copy the closing sentence almost verbatim, and distractors A and D are clearly wrong while C is a true-but-partial detail.",
+    "student_view": "I can spot B just by matching the last sentence ('pendidikan yang seimbang... generasi'), so it tests nothing and doesn't teach me how to write an idea utama answer in my own words. Real SPM would ask me to state it in a full sentence and I'd be marked on isi and language, not pick from options; the 'Memahami (Aplikasi konsep teks)' label also looks inflated.",
+    "fixes": [
+     "Convert to a Pemahaman-style written question (e.g. 'Nyatakan idea utama petikan di atas.' [2 markah]) with a mark scheme that accepts paraphrase and lists the required isi.",
+     "If kept as MCQ practice, make the passage longer with a different structure (idea not stated in the final sentence) and require inference, with distractors that are plausible partial or over-generalised ideas (e.g. C as detail, one on adab alone).",
+     "Relabel the KBAT level to Mengingat/Memahami (identifying main idea), and have the explanation show how to find the idea utama (topic sentence, concluding sentence, ruling out supporting details)."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "8f0ad8e9-dae2-45a8-99fa-db9761ea7b98",
+   "subject": "Bahasa Melayu",
+   "topic": "Nilai Murni Amalan Hidup",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah nilai murni yang paling tepat menggambarkan tindakan syarikat makanan tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (BM 1103 has no objective MCQ paper; nearest is Kertas 2 Pemahaman / Bahagian B Karangan with Nilai Murni as a theme)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "SPM Bahasa Melayu 1103 has no MCQ paper, so a single-answer nilai murni MCQ is not an SPM item type; nilai murni is assessed through written comprehension, summary, KOMSAS and essay content. The distractors (keuntungan, risiko, kesederhanaan) are obviously irrelevant to the stimulus, so the key is guessable without reading it.",
+    "student_view": "This feels like a school quiz, not SPM: I would never see MCQ in BM, and I would be asked to write out the nilai with evidence from the text. The distractors are so weak that I can answer without understanding anything, and it does not teach me how to write a point plus an elaboration to score marks.",
+    "fixes": [
+     "Convert to a Kertas 2 Pemahaman-style short-answer item: a short passage, then 'Nyatakan satu nilai murni yang ditunjukkan oleh syarikat itu dan jelaskan' with [2] or [3] markah and a mark scheme (nilai + bukti dari petikan).",
+     "If MCQ must stay, use distractors that are real nilai murni (hormat-menghormati, kerjasama, bersyukur) so the learner must distinguish between close values; also change 'tolak ansur' vs 'hormat-menghormati' ambiguity by making the key unambiguous.",
+     "Replace the 'Aplikasi' label with a correct KBAT/cognitive tag and make the explanation teach the exam technique: cite the textual clue (dialog dengan komuniti agama, pembungkusan) and link it to the nilai."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "5e82ded7-6204-4eb2-a983-60e95a5c5597",
+   "subject": "Bahasa Melayu",
+   "topic": "Kepimpinan dan Patriotisme",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah maksud tersirat bagi rangkai kata \"mengheret dirinya ke kancah perjuangan\" dalam petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "BM 1103/2 Pemahaman (comprehension) section; MCQ format is closer to school/trial objective items than the real SPM BM papers, which are essay and short-answer based",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "Real SPM BM 1103 has no MCQ; the Pemahaman section uses open-ended short answers (e.g. 'Berdasarkan petikan, nyatakan...' / 'Jelaskan maksud...') with marks shown, so this item is a school-test format, not SPM. The key is also too obvious: option C nearly copies the passage's own words ('sanggup', 'meskipun diancam rintangan'), so it can be answered by surface matching with no inference.",
+    "student_view": "I can pick C just because it repeats 'sanggup' and 'meskipun' from the passage, so it doesn't test whether I can interpret the idiom. A real paper would ask me to explain the meaning in my own words for 2 marks and the scheme would show what to write to score.",
+    "fixes": [
+     "Convert to an open-ended Pemahaman item: 'Berdasarkan petikan, jelaskan maksud \"mengheret dirinya ke kancah perjuangan\". [2 markah]' with a mark scheme giving the accepted answer (melibatkan diri secara sukarela dalam perjuangan + walaupun berdepan cabaran).",
+     "If keeping MCQ for practice, rewrite the distractors so they are plausible misreadings of 'mengheret' (e.g. literal dragging, being forced by others) and not copy the passage's wording in the key; vary the key position and option length.",
+     "Fix the explanation: 'mengheret' is normally literal 'to drag' and here is figurative; the explanation should show how to read the idiom from context and tie it to 'sanggup' and 'rintangan' so the student learns the technique, and the KBAT label should be Rendah/Sederhana (inference from context) rather than Aplikasi dan Analisis."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "62cba453-5bf8-4242-b079-06b31eda8af9",
+   "subject": "Bahasa Melayu",
+   "topic": "Ekonomi, Keusahawanan dan Pengurusan Kewangan",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah idea utama yang ingin disampaikan oleh penulis dalam petikan di atas?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (BM 1103 has no objective MCQ paper; closest is BM 1103/2 Bahagian A Pemahaman, which uses open-ended written answers)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 1,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 2,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "Real SPM BM 1103 has no MCQ paper; main idea comprehension is tested in Kertas 2 Pemahaman as a written answer ('Nyatakan idea utama...') with marks per point. This item is a low-level recall/identification task, and the claimed KBAT 'Aplikasi' is inflated because the student only spots the repeated theme stated explicitly in the passage.",
+    "student_view": "The passage literally says 'pengurusan kewangan yang sistematik amat penting', so C is obvious and A, B, D are easy to eliminate as just details; it doesn't test anything tricky. It also doesn't teach me how to write a full-sentence idea utama answer and earn the mark in Kertas 2.",
+    "fixes": [
+     "Convert to an open-ended Pemahaman item in Kertas 2 style: 'Nyatakan idea utama petikan tersebut. [2 markah]' with a mark scheme listing acceptable answers, or use a less explicit stimulus (e.g. an infographic or notice) requiring inference.",
+     "If kept as practice MCQ, make distractors partial truths that match more of the passage (e.g. 'Kepentingan menyimpan tabungan kecemasan') and avoid an explicit thesis sentence so the student must infer the main idea.",
+     "Reclassify KBAT as Mengingat/Memahami, or raise the demand by asking the student to evaluate or apply (e.g. suggest the best financial step for a different business using the passage's principles)."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "8f0ad8e9-dae2-45a8-99fa-db9761ea7b98",
+   "subject": "Bahasa Melayu",
+   "topic": "Nilai Murni Amalan Hidup",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "Ahmad ialah seorang pelajar Tingkatan 4 yang dikenali sebagai contoh tauladan di sekolahnya. Beliau sentiasa mengamalkan nilai-nilai murni dalam kehidupan seharian, baik di rumah mahupun di sekolah, sehingga disegani oleh rakan-rakan dan guru-gurunya.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "none - not an SPM item type (nearest: BM 1103/2 Pemahaman / KOMSAS short-answer, but with a generic civics stimulus and no passage or text)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 2,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 1,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "no",
+    "teacher_verdict": "BM SPM questions are anchored to a passage, poem, short story or novel (Pemahaman/KOMSAS), not a stand-alone civics-style stem about a generic 'Ahmad' with Moral Education-type questions. Part (c) asks for a three-paragraph evaluative answer for [2] marks, and the mark scheme does not specify isi/points, so marking would be inconsistent.",
+    "student_view": "This reads like a Pendidikan Moral question, not Bahasa Melayu; there is no text to read and quote from, so it would not teach me how to extract isi from a passage or write in the style the examiner rewards. In (c) I'm told to 'berikan penilaian' with reasons, yet only 2 marks, and the sample answer has three long points, so I would not know how much to write.",
+    "fixes": [
+     "Replace the Ahmad stem with a real passage or KOMSAS extract (poem/cerpen/novel), and ask questions that require evidence from the text, e.g. 'Nyatakan dua nilai murni yang terdapat dalam petikan' with [2] marks.",
+     "Rewrite the mark scheme in point form (1 mark per isi, 'mana-mana dua'), and make (c) either [4] marks with two points plus elaboration or cut the answer to two points to match [2]; use the 'Berikan pendapat anda' + 'Berikan satu contoh' style.",
+     "Use SPM-style wording such as 'Huraikan', 'Jelaskan' with a text-linked prompt, and drop the redundant phrase 'sebagai seorang pelajar' and the vague 'penilaian'; label KBAT honestly (C2 for (a)/(b), C3 only if text-based evaluation is genuinely required)."
+    ],
+    "kbat_claim_ok": false
+   }
+  }
+ ]
+}

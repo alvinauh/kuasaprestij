@@ -1,0 +1,659 @@
+{
+ "style": {
+  "positive": "flat-shaded storybook illustration, warm parchment palette with deep teal and amber accents, soft ink outlines, gentle paper texture, calm and dignified mood, clean silhouette, centered subject, no text, no letters, no numbers, no watermark",
+  "negative": "text, letters, words, numbers, watermark, signature, logo, photo-realistic, gore, blood, weapons pointed at viewer, flags, real people, celebrity likeness, religious symbols, deformed hands, extra fingers, blurry, low quality",
+  "notes": "Locked for the whole pack. Change it only before the pilot ends; changing it later forces a re-render of everything."
+ },
+ "assets": [
+  {
+   "id": "bg_w12",
+   "kind": "background",
+   "width": 1920,
+   "height": 1080,
+   "prompt": "wide scene, a grand archive hall of tall shelves and arched windows, scrolls and sealed documents, a carved wooden constitution cabinet, golden morning light, empty of people, space for UI at the bottom",
+   "variants": 4,
+   "pilot": true,
+   "status": "ready"
+  },
+  {
+   "id": "bg_w13",
+   "kind": "background",
+   "width": 1920,
+   "height": 1080,
+   "prompt": "wide scene, a harbour-side archive balcony overlooking a tropical coast with traditional boats and rainforest hills, map tables with rolled maps, warm dawn light, empty of people, space for UI at the bottom",
+   "variants": 4,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "bg_w14",
+   "kind": "background",
+   "width": 1920,
+   "height": 1080,
+   "prompt": "wide scene, an archive wing above a growing tropical town, rubber trees, rice fields and a modern skyline in the distance, rolled blueprints and ledgers, bright midday light, empty of people, space for UI at the bottom",
+   "variants": 4,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "bg_w15",
+   "kind": "background",
+   "width": 1920,
+   "height": 1080,
+   "prompt": "wide scene, an archive observatory with a large globe, windows to a starry sky, sailing-ship models and old maps, soft evening light, empty of people, space for UI at the bottom",
+   "variants": 4,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "archivist_neutral",
+   "kind": "character",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "the Archivist, a kindly ageless keeper of records in a long teal robe with amber trim, round glasses, holding a lantern and a small scroll, gender-neutral, calm friendly face, full body, plain light background",
+   "variants": 4,
+   "pilot": true,
+   "status": "ready"
+  },
+  {
+   "id": "archivist_happy",
+   "kind": "character",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "the Archivist (same character as archivist_neutral), happy expression, upper body portrait, plain light background",
+   "variants": 3,
+   "pilot": true,
+   "status": "ready"
+  },
+  {
+   "id": "archivist_worried",
+   "kind": "character",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "the Archivist (same character as archivist_neutral), worried expression, upper body portrait, plain light background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "archivist_thinking",
+   "kind": "character",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "the Archivist (same character as archivist_neutral), thinking expression, upper body portrait, plain light background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "archivist_proud",
+   "kind": "character",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "the Archivist (same character as archivist_neutral), proud expression, upper body portrait, plain light background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "archivist_stern",
+   "kind": "character",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "the Archivist (same character as archivist_neutral), stern expression, upper body portrait, plain light background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "avatar_base_a",
+   "kind": "character",
+   "width": 768,
+   "height": 1024,
+   "prompt": "a junior archive keeper child, plain apprentice tunic, friendly face, standing, full body, plain light background",
+   "variants": 4,
+   "pilot": true,
+   "status": "ready"
+  },
+  {
+   "id": "avatar_base_b",
+   "kind": "character",
+   "width": 768,
+   "height": 1024,
+   "prompt": "a different junior archive keeper child (variant b: different hair, skin tone and build), plain apprentice tunic, full body, plain light background",
+   "variants": 4,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "avatar_base_c",
+   "kind": "character",
+   "width": 768,
+   "height": 1024,
+   "prompt": "a different junior archive keeper child (variant c: different hair, skin tone and build), plain apprentice tunic, full body, plain light background",
+   "variants": 4,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "avatar_base_d",
+   "kind": "character",
+   "width": 768,
+   "height": 1024,
+   "prompt": "a different junior archive keeper child (variant d: different hair, skin tone and build), plain apprentice tunic, full body, plain light background",
+   "variants": 4,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "enemy_01",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": true,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_02",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": true,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_03",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_04",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_05",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_06",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_07",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_08",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_09",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_10",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "enemy_11",
+   "kind": "enemy",
+   "width": 768,
+   "height": 768,
+   "prompt": "a small mischievous inky smudge creature made of tangled ribbon and blotted ink, big expressive eyes, comical not scary, theme: TBD from logged misconception",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "boss_w12",
+   "kind": "enemy",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "a large towering tangle of ink and torn paper forming a looming but comical 'big lie' creature, muted colours, no weapons, theme: TBD from the Kajian Kes",
+   "variants": 4,
+   "pilot": true,
+   "status": "needs-theme"
+  },
+  {
+   "id": "boss_w13",
+   "kind": "enemy",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "a large towering tangle of ink and torn paper forming a looming but comical 'big lie' creature, muted colours, no weapons, theme: TBD from the Kajian Kes",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "boss_w14",
+   "kind": "enemy",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "a large towering tangle of ink and torn paper forming a looming but comical 'big lie' creature, muted colours, no weapons, theme: TBD from the Kajian Kes",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "boss_w15",
+   "kind": "enemy",
+   "width": 1024,
+   "height": 1024,
+   "prompt": "a large towering tangle of ink and torn paper forming a looming but comical 'big lie' creature, muted colours, no weapons, theme: TBD from the Kajian Kes",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-theme"
+  },
+  {
+   "id": "relic_01",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_02",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_03",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_04",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_05",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_06",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_07",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_08",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_09",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_10",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "relic_11",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a collectible charm icon of a real historical document or institution symbol, TBD from the Form 5 textbook",
+   "variants": 4,
+   "pilot": false,
+   "status": "needs-book"
+  },
+  {
+   "id": "gear_pena_t1",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot pena, tier 1 of 3 (tier 1 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": true,
+   "status": "ready"
+  },
+  {
+   "id": "gear_pena_t2",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot pena, tier 2 of 3 (tier 2 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_pena_t3",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot pena, tier 3 of 3 (tier 3 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_pelindung_t1",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot pelindung, tier 1 of 3 (tier 1 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_pelindung_t2",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot pelindung, tier 2 of 3 (tier 2 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_pelindung_t3",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot pelindung, tier 3 of 3 (tier 3 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_jubah_t1",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot jubah, tier 1 of 3 (tier 1 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_jubah_t2",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot jubah, tier 2 of 3 (tier 2 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_jubah_t3",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot jubah, tier 3 of 3 (tier 3 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_relik_slot_t1",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot relik_slot, tier 1 of 3 (tier 1 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_relik_slot_t2",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot relik_slot, tier 2 of 3 (tier 2 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gear_relik_slot_t3",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "RPG gear icon, slot relik_slot, tier 3 of 3 (tier 3 looks progressively more ornate), single object on plain background",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gerbang_geografi",
+   "kind": "icon",
+   "width": 768,
+   "height": 1024,
+   "prompt": "a locked stone gateway silhouette, dim and mysterious, hint of the subject geografi in the carvings (no text), padlock of light",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gerbang_sains",
+   "kind": "icon",
+   "width": 768,
+   "height": 1024,
+   "prompt": "a locked stone gateway silhouette, dim and mysterious, hint of the subject sains in the carvings (no text), padlock of light",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "gerbang_bahasa",
+   "kind": "icon",
+   "width": 768,
+   "height": 1024,
+   "prompt": "a locked stone gateway silhouette, dim and mysterious, hint of the subject bahasa in the carvings (no text), padlock of light",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "encounter_soalan",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "small circular encounter-type icon for 'soalan', simple shape, readable at 64px",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "encounter_bukti",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "small circular encounter-type icon for 'bukti', simple shape, readable at 64px",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "encounter_kekeliruan",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "small circular encounter-type icon for 'kekeliruan', simple shape, readable at 64px",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "encounter_pilihan",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "small circular encounter-type icon for 'pilihan', simple shape, readable at 64px",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "encounter_jawapan",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "small circular encounter-type icon for 'jawapan', simple shape, readable at 64px",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "encounter_bonus",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "small circular encounter-type icon for 'bonus', simple shape, readable at 64px",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "serpihan_1",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a glowing fragment of a shattered time-crystal, piece 1 of 4, fits with the others",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "serpihan_2",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a glowing fragment of a shattered time-crystal, piece 2 of 4, fits with the others",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "serpihan_3",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a glowing fragment of a shattered time-crystal, piece 3 of 4, fits with the others",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  },
+  {
+   "id": "serpihan_4",
+   "kind": "icon",
+   "width": 512,
+   "height": 512,
+   "prompt": "a glowing fragment of a shattered time-crystal, piece 4 of 4, fits with the others",
+   "variants": 3,
+   "pilot": false,
+   "status": "ready"
+  }
+ ]
+}

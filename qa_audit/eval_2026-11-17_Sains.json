@@ -1,0 +1,330 @@
+{
+ "questions": [
+  {
+   "row_id": "360ba9ea-626e-4ec2-aa1f-8aeeda633fc1",
+   "subject": "Sains",
+   "topic": "Sel dan Organisasi Hidup",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Sel darah merah dimasukkan ke dalam larutan garam pekat (hipertonik). Apakah yang berlaku kepada sel darah merah tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Sains 1511/1 Paper 1 objective (KSSM Form 4, Sel dan Organisasi Hidup)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a legitimate SPM-style stimulus (red blood cells in hypertonic solution) and the key is correct, but the wording 'Apakah yang berlaku' is too open and the distractors are weak, making it feel like a textbook recall item rather than a real SPM objective. Real SPM would use a more precise command like 'Apakah yang berlaku kepada sel darah merah itu?' with tighter, misconception-based options.",
+    "student_view": "The options are too easy to eliminate because B and D are obviously wrong, and the key is the longest option, which is a giveaway. It doesn't test analysis—just recall of 'hypertonic = crenation'—so it wouldn't teach me to handle SPM's trickier stimulus-based questions.",
+    "fixes": [
+     "Replace option B with a plausible misconception such as 'Sel mengecut kerana garam masuk ke dalam sel' and option D with 'Sel membengkak kerana air masuk melalui osmosis' to make distractors diagnostic.",
+     "Shorten the key to 'Sel mengecut (krenasi)' and move the explanation to the answer rationale, so option length does not cue the answer.",
+     "Add a small stimulus (e.g., a diagram or a table of solute concentrations) to raise the cognitive demand to true 'Menganalisis' level, as claimed."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "846103fe-9d48-41b0-8468-9bf245f6ba05",
+   "subject": "Sains",
+   "topic": "Ekosistem",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Dalam kitaran nitrogen, bakteria NITRIFIKASI menjalankan proses:",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Sains 1511/1 Paper 1 objective (Form 5 KSSM, Ekosistem)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a straight textbook-recall definition of nitrification, so the 'Menganalisis' KBAT label is unjustified; SPM would either ask this as plain recall (no KBAT tag) or wrap it in a nitrogen-cycle stimulus/diagram. Distractor B is also weak because 'menyerap nitrat' is an uptake process, not a bacterial conversion, so it is too obviously wrong.",
+    "student_view": "This is a memorise-the-definition item dressed up as KBAT — I would answer it in five seconds without analysing anything, and it teaches me nothing about how SPM rewards reading a stimulus. Option B is a giveaway because it is not even a conversion process, so the item does not test whether I can distinguish nitrification from denitrification or nitrogen fixation.",
+    "fixes": [
+     "Either drop the KBAT claim and present it as a straightforward recall item, or add a nitrogen-cycle diagram/stimulus and ask which labelled arrow represents nitrification, so 'Menganalisis' is earned.",
+     "Replace distractor B with a genuine misconception, e.g. 'Menukarkan nitrit kepada ammonia' or 'Mengikat nitrogen atmosfera kepada nitrat', so all options are conversion processes and the discrimination is real.",
+     "Tighten the stem wording to SPM register, e.g. 'Antara berikut, proses manakah dilakukan oleh bakteria nitrifikasi dalam kitar nitrogen?' and ensure the key matches the KSSM phrasing (ammonia → nitrit → nitrat)."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "175938d2-055d-4004-9b98-6ce6d58ac200",
+   "subject": "Sains",
+   "topic": "Asid, Bes dan Garam",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Asid hidroklorik (HCl) bertindak balas dengan natrium hidroksida (NaOH). Apakah produk tindak balas ini?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Sains 1511/1 Paper 1 objective (Form 5 KSSM, Asid, Bes dan Garam)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 2,
+     "syllabus_precision": 5,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a bare textbook recall of the neutralisation word equation, which SPM Sains rarely asks without a stimulus (table, pH data, or experiment setup). The distractors are weak: A and D are chemically absurd, so only B is a real misconception.",
+    "student_view": "This is a Form 2-level recall question dressed as Form 5 — I can answer it without knowing anything about titration or salt preparation. It doesn't teach me to read a stimulus or eliminate a plausible distractor like 'natrium klorida dan hidrogen' (which is the metal-acid reaction, not neutralisation).",
+    "fixes": [
+     "Add a short stimulus (e.g., a table of pH before/after mixing HCl and NaOH, or a labelled diagram of a titration) and ask for the product or the ionic equation.",
+     "Replace the absurd distractors A and D with plausible ones such as 'natrium klorida dan hidrogen' (metal + acid misconception) and 'natrium hidroksida dan air' (no reaction misconception).",
+     "If keeping it as a recall item, change the command to 'Namakan garam yang terbentuk' and drop the 'Mengaplikasi' KBAT claim."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "90264a6e-dc24-451d-9e63-c384d3f9ae9d",
+   "subject": "Sains",
+   "topic": "Sel dan Struktur Sel",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan fungsi struktur sel haiwan, struktur manakah yang bertanggungjawab menghasilkan tenaga untuk tindak balas tersebut?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Sains 1511/1 Paper 1 objective (KSSM Form 4, Bab 2 Sel dan Struktur Sel)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is over-written and the options are self-answering because each option states its own reason, so the item collapses to recall of 'mitokondria = tenaga' rather than testing understanding. Real SPM Paper 1 would use a shorter, cleaner stem and bare option labels (A. Mitokondria, B. Sitoplasma...) with the reasoning left to the candidate.",
+    "student_view": "Every option already contains the justification, so I can pick the one whose reason sounds like 'tenaga' without knowing any cell biology — that is not how I am scored in the real paper. The stimulus sentence about 'respirasi selular dengan cepat' is filler that does not change the answer, so it teaches me nothing about reading a stimulus.",
+    "fixes": [
+     "Shorten the stem to a clean SPM register: 'Sel haiwan yang memerlukan tenaga tinggi untuk respirasi selular mempunyai banyak struktur X. Apakah X?' and remove the redundant 'berdasarkan fungsi struktur sel haiwan' clause.",
+     "Make options bare organelle names (A. Mitokondria B. Sitoplasma C. Membran sel D. Nukleus) so the candidate must supply the function, not read it off the option.",
+     "Replace the weak distractors with genuine misconceptions (e.g. Ribosom, Kloroplas, Jalinan endoplasma kasar) so the item discriminates, and drop 'kerana ia menghasilkan tenaga' from the key."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "c7e1c28f-a3e8-4e81-afde-6001ca604db1",
+   "subject": "Sains",
+   "topic": "Cahaya dan Optik",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Sinar cahaya bergerak dari air (n=1.33) ke udara (n=1.00) pada sudut tuju 50°. Apakah yang berlaku kepada sinar cahaya tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/1 Paper 1 objective (optics item) — but topic is Sains, so closest is Sains 1511/2 or Fizik 4531/1 objective",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The physics is sound and total internal reflection is a legitimate SPM idea, but the stem gives no hint that TIR is even in play and option C hedges with 'mungkin', which is not how a real key is written. In Sains the critical-angle calculation is arguably beyond the intended depth, so this reads more like a Fizik item dropped into a Sains bank.",
+    "student_view": "Option C is the longest and the only one that mentions 'sudut genting', so I can guess it without doing the sine calculation — that teaches me nothing about scoring. Also 'mungkin melebihi' in the key is weird; a real paper would just state the outcome cleanly.",
+    "fixes": [
+     "Remove the hedge in C: 'Ia mengalami pantulan dalam penuh kerana sudut tuju melebihi sudut genting air' — and make all four options similar length so length is not a cue.",
+     "Add a stimulus (ray diagram or a small table of n values) so the item tests application from data rather than recall of the critical-angle formula.",
+     "Confirm scope: if this is Sains (not Fizik), either supply θc in the stem or drop the calculation and test the qualitative condition (air→udara, sudut tuju > sudut genting)."
+    ],
+    "kbat_claim_ok": true
+   }
+  },
+  {
+   "row_id": "92c64167-58e8-4dc5-bf54-a63a9c5fbd29",
+   "subject": "Sains",
+   "topic": "Tekanan",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Seekor ikan berenang lebih dalam di dalam air. Bagaimana tekanan air terhadap ikan berubah?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Sains 1511/1 Paper 1 objective (Form 5 KSSM, Tekanan)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem and option D are close to a real Sains Paper 1 item, but the distractors are weak and the 'Menganalisis' KBAT claim is inflated for what is essentially recall of P = P₀ + ρgh. Real SPM would either use a stimulus (diagram/graph) or make the distractors test a genuine misconception.",
+    "student_view": "Option A and C are obviously wrong to anyone who has done past papers, and B is a filler — so the answer is guessable from option length and position, not from understanding. It also does not teach me how SPM would phrase a 'bandingkan' or 'ramalkan' item on pressure.",
+    "fixes": [
+     "Replace distractors with plausible misconceptions: e.g. 'Berkurang kerana tekanan atmosfera berkurang dengan kedalaman' and 'Kekal sama kerana tekanan cecair bergantung kepada ketumpatan sahaja'.",
+     "Add a small stimulus (e.g. a diagram of two fish at different depths, or a graph of pressure vs depth) so the item tests interpretation, not just recall of the formula.",
+     "Either downgrade the KBAT label to 'Memahami/Mengaplikasi' or rewrite the stem as a comparison/prediction task (e.g. 'Bandingkan tekanan pada ikan X dan Y') to justify 'Menganalisis'."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "b4a1893e-77de-4473-9188-6e11328f26e0",
+   "subject": "Sains",
+   "topic": "Astronomi",
+   "language": "Bahasa Melayu",
+   "form_level": 5,
+   "type": "mcq",
+   "question": "Gambar rajah menunjukkan Matahari (M), Bumi (B), dan Bulan (L) dalam satu garisan: M — L — B. Apakah fenomena yang berlaku?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Sains 1511/1 Paper 1 objective (KSSM Form 5, Astronomi)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The diagram-in-a-line setup and 'Apakah fenomena' stem are consistent with Sains Paper 1, but the item is pure recall of a memorised alignment, not analysis. The distractors are weak because B is a non-event and C/D are both lunar eclipses, so the option set does not test a real misconception.",
+    "student_view": "I can answer this from memory without even reading the diagram carefully, so it does not train me to interpret a stimulus. Option B ('Bulan purnama tanpa gerhana') is a giveaway filler and having two lunar-eclipse options makes the answer obvious by elimination.",
+    "fixes": [
+     "Replace option B with a genuine misconception such as 'Gerhana matahari separa' or 'Gerhana bulan penuh' depending on the intended trap, and keep only one lunar-eclipse option.",
+     "Add a stimulus detail (e.g. label the shadow cone or show the Moon's position slightly off-axis) so the student must analyse the alignment rather than recall it.",
+     "Reword the stem to a command word matching the KBAT claim, e.g. 'Terangkan mengapa gerhana matahari berlaku apabila Bulan berada di kedudukan L.'"
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "919183a8-c1ab-401d-b151-a7242a009495",
+   "subject": "Sains",
+   "topic": "Biodiversiti",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah kesan utama penukaran hutan kepada ladang kelapa sawit terhadap keseimbangan alam berdasarkan kepentingan biodiversiti?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Sains 1511/1 Paper 1 objective (KSSM Form 4, Biodiversiti)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a genuine SPM-style stimulus and the key is defensible, but 'kesan utama... berdasarkan kepentingan biodiversiti' is a wordy, slightly ambiguous command that SPM would phrase more cleanly. Option A is also conspicuously the longest and most complete, which gives the answer away.",
+    "student_view": "I can pick A without understanding anything because it is the only long, fully-reasoned option while B, C and D are short throwaways. This teaches me option-length guessing, not how to link 'kepentingan biodiversiti' to ecological processes for a mark.",
+    "fixes": [
+     "Shorten and sharpen the question to a clean SPM command, e.g. 'Apakah kesan penebangan hutan terhadap keseimbangan alam?' or 'Terangkan mengapa penukaran hutan kepada ladang kelapa sawit mengganggu keseimbangan alam.'",
+     "Rebalance option lengths so all four are similar in length and structure; make distractors plausible misconceptions (e.g. 'Bilangan spesies meningkat kerana kelapa sawit menjadi habitat baharu', 'Hanya pendebungaan terganggu kerana pengurai masih kekal').",
+     "Remove the redundant 'berdasarkan kepentingan biodiversiti' clause or fold it into the stem so the cognitive demand is genuine application, not decoding a long phrase."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "538a3ca5-662e-4488-ab24-4d03e6c83949",
+   "subject": "Sains",
+   "topic": "Sel dan Struktur Sel",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which structure is directly composed of deoxyribonucleic acid (DNA) that carries the genetic information?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Sains 1511/1 Paper 1 objective (KSSM Form 4, Sel dan Struktur Sel)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is over-engineered for an SPM Paper 1 item and the stem plus options give away the answer through length and phrasing, which real SPM distractors would not do. The command word 'Which structure is directly composed of DNA' is acceptable, but the option wording ('as it regulates the flow of genetic material', 'as they store energy for genetic repair') is not SPM register.",
+    "student_view": "Option B is obviously the longest and most textbook-perfect, and the stimulus already says 'long strands of coiled molecules', so I can answer without knowing the topic. The explanation just restates the answer and would not teach me how SPM marks distractors or why the other options are wrong.",
+    "fixes": [
+     "Shorten the stimulus to a single SPM-style sentence or remove it entirely; SPM Paper 1 rarely uses a multi-clause experimental scenario for a recall item.",
+     "Rewrite options to be parallel in length and register, e.g. 'A. Cell membrane  B. Chromosome  C. Mitochondrion  D. Cytoplasm', and remove the explanatory 'as it...' clauses.",
+     "Replace the explanation with a mark-scheme-style justification that names the misconception in each distractor (e.g. membrane controls entry/exit, not genetic material)."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "c89cd872-3756-4a29-b152-35f4ccb3866e",
+   "subject": "Sains",
+   "topic": "Biodiversiti",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "On which date is World Biodiversity Day celebrated annually?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Sains 1511/1 Paper 1 objective (MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 2,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "SPM Sains Paper 1 does use stimulus-based MCQ, but a pure date-recall item on World Biodiversity Day is not a KSSM Biodiversiti learning outcome and would not be examined as a standalone fact. The stem is over-built for a one-fact answer.",
+    "student_view": "This feels like a general-knowledge quiz, not Sains — I've never seen SPM ask me to memorise an international day's date. It teaches me nothing about scoring because there's no concept being tested, just a fact I either know or don't.",
+    "fixes": [
+     "Replace the date-recall with a KSSM Biodiversiti concept, e.g. classify organisms or explain the importance of biodiversity, using the campaign as context rather than the answer.",
+     "Make distractors test misconceptions (e.g. 'species richness' vs 'species evenness', or endemic vs introduced species) instead of other commemorative dates.",
+     "Trim the stimulus to one short sentence or remove it, since SPM would not wrap a single recall fact in a scenario."
+    ],
+    "kbat_claim_ok": true
+   }
+  }
+ ]
+}

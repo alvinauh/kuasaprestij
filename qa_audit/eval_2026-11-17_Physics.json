@@ -1,0 +1,334 @@
+{
+ "questions": [
+  {
+   "row_id": "9b59ae21-38ce-4f2d-89db-007f1dcc5098",
+   "subject": "Physics",
+   "topic": "Force and Motion I",
+   "language": "English",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "A car of mass 800 kg accelerates from rest to a speed of 20 m s⁻¹ in 5 s on a level road.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/2 Paper 2 Section A structured item",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem and (a)/(b) are plausible SPM-style structured items, but (c) is a vague 'discuss' worth 2 marks with no mark-scheme precision, and the claimed C3 KBAT is not supported by the actual demand. Real SPM would use a sharper command word and a tighter marking point.",
+    "student_view": "Part (c) says 'discuss' but only gives 2 marks — I would not know whether to write one sentence or three, and the answer is just restating F=ma with a word problem. It does not teach me how SPM awards marks for a 'state the effect and explain' item.",
+    "fixes": [
+     "Replace (c) with a clearer SPM command: 'Calculate the new acceleration and state one effect on the car's motion' — 1 mark calculation, 1 mark effect.",
+     "Make (a) a 'State' recall item worth 1 mark, not 2, since the mark scheme would only award one point for F=ma.",
+     "Add a stimulus (e.g. a simple ticker-tape or velocity-time graph) to raise the item to genuine C3/KBAT rather than pure recall."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "9b59ae21-38ce-4f2d-89db-007f1dcc5098",
+   "subject": "Physics",
+   "topic": "Force and Motion I",
+   "language": "English",
+   "form_level": 4,
+   "type": "essay",
+   "question": "(a) State Newton's Second Law of Motion. [1 mark]\n\n(b) Explain why the acceleration of the trolley increases when more slotted weights are added, even though the mass of the trolley is kept constant. [3 marks]\n\n(c) The mass of the trolley is 1.5 kg. When a force of 3.0 N is applied, the trolley accelerates at 1.8 m s⁻². Calculate the frictional force acting on the trolley. [3 marks]\n\n(d) Describe how the acceleration of the trolley can be determined from the ticker-tape. [3 marks]\n\n(e) Another student suggests that the experiment should be repeated by keeping the force constant and changing the mass of the trolley. Design an experiment to investigate the relationship between acceleration and mass when the force is constant. In your answer, state the variables, apparatus, procedure, and how the results are analysed. [10 marks]",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/2 Paper 2 Bahagian B (structured/essay, stimulus-based)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 4,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The structure and stimulus are close to a real 4531/2 Bahagian B item, but part (e) is a generic 'design an experiment' template that SPM usually frames with a specific hypothesis/table and tighter mark breakdown, and the mark scheme for (b) and (d) is loose. The 10-mark design part also overweights the item relative to typical SPM allocation for a single stimulus.",
+    "student_view": "Part (e) feels like a copied generic planning question rather than something built from the trolley stimulus, and I can't tell exactly how the 10 marks are split (variables vs procedure vs analysis), so it wouldn't teach me where marks are lost. Part (d) is vague about what 'chosen time interval' means — real SPM would expect a specific method (e.g. 10-tick strips, average velocity) and the scheme would name it.",
+    "fixes": [
+     "Rewrite (e) to match SPM design-question style: state a hypothesis, list variables in a table, give a labelled apparatus list, and specify a results table with columns (mass, 1/mass, acceleration) plus a graph of a against 1/m to analyse — and break the 10 marks explicitly (e.g. 2 variables, 2 apparatus, 4 procedure, 2 analysis).",
+     "Tighten (b) mark scheme to three named points: weight of slotted weights increases → tension increases → net force increases → a = F/m with m constant, and cap at 3 points; remove the redundant restatement.",
+     "Make (d) SPM-precise: require determining average velocity from consecutive 10-tick strips (v = s/t with t = 0.2 s at 50 Hz), then a = (v2 − v1)/t, or gradient of v–t graph — and align marks to those steps."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "1487ae8a-a113-4a76-809d-fed0fa8b120e",
+   "subject": "Physics",
+   "topic": "Heat",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berapakah nilai kadar haba jenis (c) besi tersebut?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/1 Paper 1 objective",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is a standard specific-heat-capacity calculation, but the stem gives an inconsistent final temperature (30°C) and the key is a rounded value that does not match the exact calculation, which is not how SPM mark schemes work. The distractors are not plausible misconceptions and the 'KBAT Menganalisis' claim is overstated for a routine substitution.",
+    "student_view": "The numbers don't add up: if the final temperature is 30°C, the exact c is 168 J kg⁻¹ °C⁻¹, so why is 167 the key? Also, the distractors are just random numbers, not mistakes I might actually make, so this doesn't teach me how SPM tricks you.",
+    "fixes": [
+     "Make the final temperature consistent with the calculation (e.g. 30°C gives c = 168 J kg⁻¹ °C⁻¹) and set the key to the exact value, or adjust the masses/temperatures so the answer is exactly one of the options.",
+     "Replace the distractors with plausible errors: e.g. using the wrong temperature change (55°C instead of 50°C), swapping the masses, or forgetting to convert grams to kilograms.",
+     "Remove the 'KBAT Menganalisis' claim or redesign the item to require analysis (e.g. compare two metals or interpret a graph) rather than direct substitution."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "59b2ca93-c274-4c54-8e9d-d4c810485c92",
+   "subject": "Physics",
+   "topic": "Electronics",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah fungsi utama komponen semikonduktor tersebut dalam litar tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/1 Paper 1 objective (Section A MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a thin disguise for a straight recall question: 'what does a diode do' — SPM would either give a circuit/IV-graph stimulus or ask about the rectification process, not just name the function. Wording 'komponen semikonduktor tersebut' is vague and the answer is guessable from 'LED needs DC' alone, so it does not discriminate.",
+    "student_view": "I can answer this without reading the stimulus — LED + AC means rectifier, done; it teaches me nothing about scoring a real stimulus-based item. Option D is a dead giveaway too (it describes an amplifier, which is obviously wrong here), so it is really a 3-option question.",
+    "fixes": [
+     "Replace the vague 'komponen semikonduktor' with an actual circuit diagram or a labelled IV/AC-input-DC-output waveform so the student must interpret, not recall.",
+     "Make distractors genuinely tempting: include 'mengubah voltan AC kepada voltan DC yang lebih tinggi' (transformer misconception) and 'menyekat arus DC daripada mengalir ke belakang' (diode-as-blocker misconception) instead of the obvious amplifier option.",
+     "Tighten Baku wording: 'Apakah fungsi komponen itu dalam litar di atas?' and drop 'tersebut' repetition; align with SPM's concise stem style."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "6a77ee88-4258-4120-b3dd-7730bd88c3eb",
+   "subject": "Physics",
+   "topic": "Force and Motion I",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "Sebuah kereta berjisim 1 200 kg bergerak dengan halaju seragam 20 m/s di atas jalan lurus. Pemandu mengenakan brek dan daya brek malar sebanyak 6 000 N bertindak ke atas kereta sehingga ia berhenti.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/2 Paper 2 Bahagian B/C structured item (Force and Motion I)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem and (a)-(b) are close to a real SPM structured item, but (c) is a generic textbook recall of inertia rather than an analysis of the given 1 200 kg / 20 m/s / 6 000 N stimulus, and the mark scheme for (a) is loose. SPM would tie (c) to the calculated deceleration or stopping time and demand a consequence, not just a definition.",
+    "student_view": "Part (c) feels like a Form 4 textbook paragraph I could write without reading the stem — it does not test whether I can use the 5 m/s² deceleration or 4 s stopping time. Also, (a) gives two alternative answers for 2 marks, so I cannot tell whether the examiner wants the F=ma form or the momentum form, and the mark scheme does not show how the 2 marks are split.",
+    "fixes": [
+     "Rewrite (c) so it explicitly uses the calculated deceleration or stopping time, e.g. 'Dengan menggunakan nilai pecutan dalam (b), terangkan mengapa penumpang tanpa tali pinggang keledar terhumban ke hadapan dan nyatakan satu ciri keselamatan yang mengurangkan kecederaan.'",
+     "Tighten the mark scheme for (a): specify one mark for 'kadar perubahan momentum' and one for 'berkadar songsang dengan jisim' (or F=ma), and remove the alternative answer that is not required.",
+     "Add a short instruction in (b) to state the assumption of constant braking force and to give the answer with unit, matching SPM's mark-scheme habit of awarding the unit mark separately."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "c9d10abf-b726-4ab7-8312-fedf06e09a11",
+   "subject": "Physics",
+   "topic": "Electricity",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah voltan terminal bateri dalam litar ini?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/1 Paper 1 objective (Section A MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 4,
+     "syllabus_precision": 5,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The physics and wording are sound and within KSSM Form 4, but the distractor set is weak: 12.0 V is a trivial 'ignore internal resistance' option and 9.6 V is not a common misconception, so the item discriminates less than a real SPM MCQ. Real SPM Paper 1 would typically include the 'sum of emf' or 'I×R wrong branch' trap more deliberately.",
+    "student_view": "The stem is clean and the working is exactly what I'd write, but the options feel padded — 12.0 V is too obviously wrong and 9.6 V doesn't map to any mistake I'd actually make, so it doesn't test whether I really understand terminal voltage. It also doesn't teach me the SPM habit of checking which quantity the question wants (terminal vs emf) because the distractors don't punish that confusion sharply.",
+    "fixes": [
+     "Replace 9.6 V with a genuine misconception distractor such as 1.2 V (the lost volts, i.e. I×r) or 13.2 V (emf + Ir), which are the errors SPM actually targets.",
+     "Keep 12.0 V but ensure the stem wording makes clear terminal voltage is asked, so the 'emf = terminal voltage' trap is a real discrimination point rather than a giveaway.",
+     "Add a short instruction line consistent with SPM Paper 1 style (e.g. 'Rajah tidak diperlukan' is not needed here, but ensure option order is not ascending/descending in a way that hints at the answer)."
+    ],
+    "kbat_claim_ok": true
+   }
+  },
+  {
+   "row_id": "f3da86e7-3fb9-4dfc-be37-bc0c1dd82934",
+   "subject": "Physics",
+   "topic": "Electromagnetism",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Antara faktor berikut, yang manakah TIDAK mempengaruhi magnitud daya magnetik pada konduktor?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/1 Paper 1 objective",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is a straightforward recall question that tests the formula F = BIL, which is below the KBAT demand expected in SPM Paper 1. The wording 'Potential difference V (V)' is awkward and not typical of SPM Baku phrasing.",
+    "student_view": "This feels like a textbook exercise, not an SPM question—SPM would usually embed the concept in a stimulus or ask for a comparison. It doesn't teach me to apply the formula or analyse a situation, just to spot a missing variable.",
+    "fixes": [
+     "Replace the stimulus with a diagram showing a conductor in a magnetic field and ask which change would increase the magnetic force, requiring application of F = BIL.",
+     "Change the question to a 'compare and contrast' or 'predict' format to raise cognitive demand, e.g., 'If the potential difference across the conductor is doubled while resistance is constant, what happens to the magnetic force?'",
+     "Use standard SPM wording: 'Antara berikut, yang manakah tidak mempengaruhi magnitud daya magnetik?' and avoid mixing English symbols with Malay terms."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "1487ae8a-a113-4a76-809d-fed0fa8b120e",
+   "subject": "Physics",
+   "topic": "Heat",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan nilai kapasiti haba khusus, bahan mana yang lebih sesuai untuk mengurangkan perubahan suhu dalaman apabila suhu luar berubah secara mendadak?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/1 Paper 1 objective",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a reasonable SPM-style stimulus, but the options are poorly constructed: two are meta-answers about thickness and conductivity rather than physics misconceptions, and the key is the longest option. Real SPM distractors would test specific heat capacity misconceptions, not option-position logic.",
+    "student_view": "Option A and C feel like trick filler, not real physics distractors, and the correct answer is the longest and most 'complete' option—so I could guess from option length. This would not teach me to distinguish between specific heat capacity and thermal conductivity, which is what SPM actually tests.",
+    "fixes": [
+     "Replace options A and C with plausible specific-heat-capacity misconceptions (e.g., 'Batu bata, kerana ia menyerap haba lebih cepat' and 'Kayu, kerana ia menyerap haba lebih perlahan').",
+     "Make all options similar in length and grammatical structure to avoid length-based guessing.",
+     "Add a second stimulus detail (e.g., same mass and same heat supplied) to make the comparison explicit and SPM-like."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "ade96a6c-5c47-419b-adf9-680b338492bd",
+   "subject": "Physics",
+   "topic": "Pressure",
+   "language": "English",
+   "form_level": 4,
+   "type": "short_answer",
+   "question": "A rectangular tank is filled with water to a depth of 0.8 m. The tank has a base area of 0.5 m² and the water is at 20°C.",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/2 Paper 2 Bahagian B (structured, calculation + explanation)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is broadly in the SPM structured-question style, but part (a) is pure recall of a formula that SPM would normally embed in a calculation or ask as 'state' with a mark scheme that accepts the equation only, and part (c) is a textbook explanation rather than a stimulus-based reasoning task. The 2-mark allocation for (a) is generous for a single formula recall.",
+    "student_view": "Part (a) feels like a free mark that doesn't test understanding, and part (c) is a standard 'why shape doesn't matter' answer that I've memorised; it doesn't teach me how to handle a real SPM question where I have to apply the idea to a novel situation. Also, the tank base area is given but only used in (c), which feels a bit disjointed.",
+    "fixes": [
+     "Replace part (a) with a 1-mark 'state' or merge it into (b) so the formula is not a standalone 2-mark recall item.",
+     "Add a stimulus (e.g., a diagram of two differently shaped tanks with the same base area and depth) to part (c) so the explanation is based on given information, not pure recall.",
+     "Adjust mark allocation: part (a) 1 mark, part (b) 2 marks, part (c) 2 marks, and ensure the mark scheme for (c) specifies 'pressure at same depth is equal' and 'force = P × A' as separate marking points."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "9b59ae21-38ce-4f2d-89db-007f1dcc5098",
+   "subject": "Physics",
+   "topic": "Force and Motion I",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "What is the magnitude of the kinetic friction force acting on the block?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Physics 4531/1 Paper 1 objective",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is structurally sound and tests a core KSSM concept, but the distractors are weak and the stem is slightly over-specified for a Paper 1 MCQ. Real SPM would use more plausible misconceptions and tighter wording.",
+    "student_view": "The answer is obvious because 12 N is the only sensible option; the other choices are either too small, too large, or zero, so it doesn't test whether I really understand equilibrium. It also feels like a textbook example rather than an SPM stimulus.",
+    "fixes": [
+     "Replace distractors with values that arise from common errors: e.g., 0 N (thinking no friction at constant speed), 12 N (correct), 24 N (adding forces), 36 N (using weight).",
+     "Shorten the stem to: 'A 3.0 kg block moves at constant speed on a smooth horizontal table when pushed by a 12 N horizontal force. What is the kinetic friction force?'",
+     "Remove 'smooth' if friction is present, or clarify 'smooth tabletop' vs 'rough surface' to avoid contradiction."
+    ],
+    "kbat_claim_ok": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "questions": [
+  {
+   "row_id": "43a5df20-df0b-4f4c-80ec-ad26f6305b7c",
+   "subject": "Biologi",
+   "topic": "Sel",
+   "language": "ms",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan pemerhatian dan prinsip biologi yang diterangkan, pernyataan manakah yang betul mengenal pasti struktur yang diperhatikan dan fungsi utamanya?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Biologi 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is over-engineered for an SPM Paper 1 item and the 'prinsip biologi' phrasing is not standard Baku command language; real SPM would use a simpler observation or diagram. The distractors are weak because B and C are obviously wrong to any prepared candidate, so the item tests recall of 'nucleus = DNA' rather than analysis.",
+    "student_view": "The long chemical-damage story feels like a textbook puzzle, not an SPM stimulus, and option B is a giveaway because everyone knows respiration is mitochondria. It would not teach me to discriminate between close misconceptions, which is what SPM distractors usually do.",
+    "fixes": [
+     "Replace the chemical-damage stimulus with a simple diagram or table comparing the two cells, and ask a direct question about the structure observed.",
+     "Rewrite the question stem in standard Baku: 'Apakah struktur yang diperhatikan dan fungsi utamanya?' without the 'prinsip biologi' clause.",
+     "Make distractors plausible: e.g., 'mitokondria, tapak respirasi aerobik' and 'kloroplas, tapak fotosintesis' so students must use the 'kekal utuh' clue to eliminate them."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "b5599c6b-229b-423f-a5ac-2e7a665d6274",
+   "subject": "Biologi",
+   "topic": "Sel",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which cell structure is described by the student's observation?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a long, chatty narrative that gives away the answer twice ('stores genetic information', 'regulating all cellular processes'), so it is pure recall dressed as application. Real SPM Paper 1 would use a diagram or data stimulus and a tighter stem, with distractors that test misconceptions about organelles.",
+    "student_view": "This is not an SPM question — it's a definition with four options, and the answer is basically written in the stem. It wouldn't teach me to read a diagram or eliminate plausible wrong answers like 'mitochondrion' when the question is about control, not energy.",
+    "fixes": [
+     "Replace the narrative stem with a labelled diagram or micrograph of an animal cell and ask 'Which structure is labelled X?' or 'Which structure is responsible for storing genetic information?' without restating the functions in the stem.",
+     "Make distractors test common misconceptions: e.g. 'chloroplast', 'ribosome', 'Golgi apparatus' instead of obviously wrong options like 'cytoplasm' and 'cell membrane' for a dense thread-like structure.",
+     "Shorten the stem to one or two sentences and remove the redundant explanation; keep the command word 'Which' as in SPM Paper 1."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "43a5df20-df0b-4f4c-80ec-ad26f6305b7c",
+   "subject": "Biologi",
+   "topic": "Sel",
+   "language": "ms",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Fungsi manakah yang dipadankan dengan betul dengan struktur yang ditunjukkan oleh nota pelekat pada organel berbentuk bujur?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Biologi 4551/1 Paper 1 objective (KSSM Form 4)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is a contrived 'model cell' wrapper around a straight recall item, and the stem is wordy for a Paper 1 objective. Real SPM would either use a diagram micrograph or ask the function directly without the sticker narrative.",
+    "student_view": "The 'nota pelekat' story adds nothing — I still just match mitokondrion to 'pusat tenaga'. Option A and B are too close in wording ('menjana tenaga' vs 'medium untuk tindak balas') and I can guess A is longer/more specific, which is a scoring shortcut that won't help me in the real paper.",
+    "fixes": [
+     "Replace the sticker narrative with an actual labelled diagram or electron micrograph of a mitochondrion and ask 'Apakah fungsi struktur X?' to match SPM stimulus style.",
+     "Tighten distractors so each maps to a distinct organelle misconception (nucleus, plasma membrane, cytoplasm) without overlapping 'tenaga/tindak balas kimia' phrasing.",
+     "Shorten the stem to one sentence and use standard command word 'Nyatakan fungsi' or 'Apakah fungsi' rather than the long 'Fungsi manakah yang dipadankan dengan betul...' construction."
+    ],
+    "kbat_claim_ok": true
+   }
+  },
+  {
+   "row_id": "b5599c6b-229b-423f-a5ac-2e7a665d6274",
+   "subject": "Biologi",
+   "topic": "Sel",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which statement best explains why the cell stops producing most of its normal proteins after the nucleus is removed?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biology 4551/1 Paper 1 objective (KSSM Form 4)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 4,
+     "cognitive_demand": 4,
+     "syllabus_precision": 5,
+     "distractors_or_markscheme": 4,
+     "marks_vs_effort": 5,
+     "student_realism": 4
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The item is structurally sound and tests a core KSSM concept with plausible distractors, but the stem is slightly long and the 'best explains' phrasing is a bit loose for SPM, which usually uses 'Why' or 'Explain'. The KBAT 'Applying' claim is borderline because the reasoning is essentially recall of nuclear function.",
+    "student_view": "The stem feels like a textbook scenario rather than a real SPM stimulus, and option C is obviously the longest and most complete, which gives away the answer. It would not teach me to discriminate between close options under exam pressure.",
+    "fixes": [
+     "Shorten the stem to two sentences and use a more direct command like 'Why does the cell stop producing most of its normal proteins?'",
+     "Make all options similar in length and grammatical structure to avoid answer-position/length cues.",
+     "Replace one distractor with a misconception about the nucleus storing energy or controlling membrane permeability, and ensure the correct answer is not the only one with a causal 'so' clause."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "f1dd3da1-3d12-4e4c-9d46-720321178e9f",
+   "subject": "Biologi",
+   "topic": "Sel",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah fungsi utama organel yang digambarkan dalam situasi tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Biologi 4551/1 Paper 1 objective (MCQ)",
+    "confidence": "high",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is over-written and gives away the answer ('pembakar utama sel' plus the bean-with-folds description), so it is a recall item dressed as a stimulus item. Real SPM Paper 1 would use a cleaner diagram or a shorter stem and let the organelle be identified from the visual, not from a verbal giveaway.",
+    "student_view": "The phrase 'pembakar utama sel' is not standard Baku and basically tells me it's mitokondrion before I even read the options, so it doesn't test anything. Also option B and D are both 'energy/reaction' flavoured, which is the kind of near-duplicate distractor real SPM avoids.",
+    "fixes": [
+     "Replace the verbal giveaway with an actual labelled/blank diagram of the organelle and shorten the stem to a single sentence in Baku.",
+     "Remove 'pembakar utama sel' and rewrite as 'Organel yang manakah terlibat secara langsung dalam penghasilan tenaga?' style wording.",
+     "Make distractors mutually exclusive and misconception-based (e.g. nukleus, ribosom, membran sel) rather than two energy-related options."
+    ],
+    "kbat_claim_ok": false
+   }
+  }
+ ]
+}

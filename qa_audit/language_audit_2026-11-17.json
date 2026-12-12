@@ -1,0 +1,92 @@
+[
+ {
+  "row_id": "7144d502-8a36-431c-97d0-51a72efb4437",
+  "subject": "Bahasa Inggeris",
+  "topic": "Global Issues and Current Affairs",
+  "row_language": "Bahasa Melayu",
+  "where": "anchor",
+  "expected": "en",
+  "detected": "ms",
+  "question": "Apakah langkah dasar yang paling sesuai untuk mengurangkan pengangguran belia?"
+ },
+ {
+  "row_id": "d60c2f94-7a6a-4765-b8c5-c7fbb68f11e7",
+  "subject": "Bahasa Cina",
+  "topic": "Tatabahasa",
+  "row_language": "Bahasa Melayu",
+  "where": "anchor",
+  "expected": "zh",
+  "detected": "ms",
+  "question": "Pilihlah bentuk kata kerja pasif yang betul untuk melengkapkan ayat berikut: \"Buku itu ____ oleh Ali.\""
+ },
+ {
+  "row_id": "20eda6f8-40ec-4199-b705-9a4a4f02fa85",
+  "subject": "Bahasa Inggeris",
+  "topic": "Grammar in Context",
+  "row_language": "Bahasa Melayu",
+  "where": "anchor",
+  "expected": "en",
+  "detected": "ms",
+  "question": "Pilihlah bentuk kata kerja yang tepat untuk mengisi ruang kosong dalam ayat di atas."
+ },
+ {
+  "row_id": "bf8dd354-920e-470e-bc52-6e8170e11907",
+  "subject": "Bahasa Inggeris",
+  "topic": "Science and Technology",
+  "row_language": "Bahasa Melayu",
+  "where": "anchor",
+  "expected": "en",
+  "detected": "ms",
+  "question": "Apakah faktor utama yang menyebabkan penurunan kuasa output panel suria tersebut?"
+ },
+ {
+  "row_id": "04abad04-e814-46ea-a84a-eabe0c1e3f9c",
+  "subject": "Bahasa Inggeris",
+  "topic": "Consumerism and Financial Awareness",
+  "row_language": "Bahasa Melayu",
+  "where": "anchor",
+  "expected": "en",
+  "detected": "ms",
+  "question": "Berdasarkan situasi di atas, apakah tindakan yang paling berkesan untuk meningkatkan kesedaran kewangan di kalangan rema"
+ },
+ {
+  "row_id": "96234bfc-d59c-4186-a7d7-2c1220877d8b",
+  "subject": "Bahasa Inggeris",
+  "topic": "Global Issues and Current Affairs",
+  "row_language": "Bahasa Melayu",
+  "where": "anchor",
+  "expected": "en",
+  "detected": "ms",
+  "question": "Apakah faktor utama yang menyebabkan peningkatan paras laut tersebut?"
+ },
+ {
+  "row_id": "70a3d212-834c-42ee-bd9a-3c7d577994ee",
+  "subject": "Bahasa Cina",
+  "topic": "Tatabahasa Lanjutan",
+  "row_language": "Bahasa Melayu",
+  "where": "anchor",
+  "expected": "zh",
+  "detected": "ms",
+  "question": "Yang manakah ayat pasif yang betul bagi ayat aktif di atas?"
+ },
+ {
+  "row_id": "66fa29c6-bdb2-487d-b69b-a93d99dd9ef4",
+  "subject": "Sejarah",
+  "topic": "Kemerdekaan Tanah Melayu",
+  "row_language": "English",
+  "where": "bank1",
+  "expected": "en",
+  "detected": "ms",
+  "question": "Apakah kesan langsung daripada rundingan antara kerajaan British, Raja-raja Melayu dan pemimpin Perikatan selepas lapora"
+ },
+ {
+  "row_id": "66fa29c6-bdb2-487d-b69b-a93d99dd9ef4",
+  "subject": "Sejarah",
+  "topic": "Kemerdekaan Tanah Melayu",
+  "row_language": "English",
+  "where": "bank2",
+  "expected": "en",
+  "detected": "ms",
+  "question": "Apakah perjanjian yang ditandatangani untuk menubuhkan Persekutuan Tanah Melayu yang merdeka?"
+ }
+]

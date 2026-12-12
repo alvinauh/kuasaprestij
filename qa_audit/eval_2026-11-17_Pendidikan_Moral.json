@@ -1,0 +1,330 @@
+{
+ "questions": [
+  {
+   "row_id": "a064d643-5f34-46cb-a640-c6415ddd866f",
+   "subject": "Pendidikan Moral",
+   "topic": "Tanggungjawab Sosial",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah tindakan yang paling tepat untuk melaksanakan tanggungjawab sosial dalam program tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 (objective, Bahagian A/B MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a thin stimulus that only decorates a generic 'what is social responsibility' recall item, and the distractors are too obviously wrong to test analysis. Real SPM Moral MCQs use tighter nilai/definisi framing or a richer situation with two plausible competing actions.",
+    "student_view": "Option A is a joke distractor and C/D are not even wrong in the same way as B, so I can answer without reading the stimulus properly. It would not teach me how SPM discriminates between two 'good' actions using the nilai or the konteks program.",
+    "fixes": [
+     "Replace option A with a plausible but less direct action (e.g. 'Menghantar mesej peringatan kepada rakan tentang program kebersihan') so the discrimination is between degrees of penglibatan, not between doing and not doing.",
+     "Make options C and D parallel in form and seriousness to B (e.g. C: 'Menyumbang kewangan untuk membeli peralatan kebersihan'; D: 'Menjadi ketua kumpulan yang menyelia kerja-kerja kebersihan') so the key is defensible on tanggungjawab sosial, not on obvious absurdity.",
+     "Tie the stem explicitly to a nilai or konsep KSSM (e.g. 'Berdasarkan nilai bertanggungjawab, apakah tindakan...') and drop the 'paling tepat' phrasing unless two options are genuinely defensible."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "1d62f588-56fe-43a0-8f62-161fa63d1f35",
+   "subject": "Pendidikan Moral",
+   "topic": "Patriotisme",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which of the following actions best demonstrates patriotism according to the principles taught in Pendidikan Moral?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 objective (MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 2,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a stimulus but the options are moralising textbook statements, not the tight value-application distractors SPM uses; 'according to the principles taught in Pendidikan Moral' is not a real SPM command phrase. The item tests recall of a value label rather than analysis of the scenario.",
+    "student_view": "Option B is obviously the longest and most 'nice' answer, so I can guess without reading the stimulus; the other three are strawmen that no real paper would use as serious distractors. It does not teach me how SPM distinguishes between two plausible patriotic actions in a stimulus.",
+    "fixes": [
+     "Replace the stem with a real SPM-style stimulus (e.g., a short situation with two competing patriotic actions) and ask 'Apakah nilai yang paling sesuai?' or 'What is the best action based on the value of patriotism?' without the textbook-recall phrase.",
+     "Make all four options similar in length and plausibility, each representing a different value (e.g., patriotism vs. responsibility vs. respect vs. cooperation) so the student must analyse the scenario.",
+     "Align the claimed KBAT level: if it is 'Menganalisis', the options should require comparing two defensible actions, not eliminating three obviously wrong ones."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "7da43c6d-7d21-4b26-8f1d-24de0d60498b",
+   "subject": "Pendidikan Moral",
+   "topic": "Demokrasi dan Keadilan",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah prinsip keadilan sosial yang paling tepat dijelaskan oleh pelaksanaan program tersebut?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 (objektif) - SPM Moral Kertas 1",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus is a reasonable SPM-style moral scenario, but the stem 'paling tepat' plus three obviously wrong distractors (A, B, D are all clearly negative/absurd) makes this a giveaway, not an analysis item. Real SPM Moral Kertas 1 distractors are usually all morally defensible-sounding, forcing the candidate to discriminate on the actual principle.",
+    "student_view": "A, B and D are so obviously 'wrong values' that I can answer without reading the stimulus properly - that is not how SPM tests keadilan sosial. It also does not teach me the real skill, which is telling apart similar principles like kesamarataan vs keperluan vs ekuiti when all options sound reasonable.",
+    "fixes": [
+     "Rewrite distractors so each is a plausible but slightly-off principle (e.g. 'kesamarataan mutlak', 'bantuan berdasarkan sumbangan/pencapaian', 'keutamaan kepada golongan majoriti') rather than openly negative statements.",
+     "Drop 'paling tepat' or keep it but ensure at least two options are genuinely defensible, so the discrimination is on the principle, not on spotting the 'bad' option.",
+     "Tighten wording to Baku exam register and align the stem to a standard SPM command like 'Prinsip keadilan sosial yang manakah paling sesuai dengan situasi di atas?'"
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "8a5b55ff-9ee3-4af6-a39c-2fd978bd62c7",
+   "subject": "Pendidikan Moral",
+   "topic": "Tanggungjawab Sosial",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which of the following actions best reflects the principle of social responsibility as taught in Pendidikan Moral?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 objective (MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem and options are too long and chatty for a real SPM Moral objective item, which typically uses a short stimulus and concise options. The 'best reflects' phrasing is acceptable, but the cognitive demand is closer to applying than analysing, so the KBAT label is overstated.",
+    "student_view": "The options are wordy and the correct answer is obviously the longest and most 'nice' one, so I could guess without knowing the concept. It doesn't teach me how SPM would test a genuine misconception about social responsibility.",
+    "fixes": [
+     "Shorten the stem to a single sentence and trim each option to a concise phrase (e.g., 'Collects the bottles and asks classmates to help').",
+     "Replace the two obviously wrong options (river, ignore) with plausible misconceptions such as 'leaves it to the school gardener' or 'reports only to avoid being blamed'.",
+     "Relabel the KBAT level as 'Mengaplikasi' or add a second stimulus element that requires comparison/evaluation to justify 'Menganalisis'."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "1751d712-cea1-4fb8-a78b-f076f2c448d7",
+   "subject": "Pendidikan Moral",
+   "topic": "Hak Asasi Manusia",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which human right is most directly infringed upon in this scenario?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 objective (MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 3,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The scenario and option set are plausible for a Moral Paper 1 item, but the stem 'most directly infringed upon' is slightly un-SPM in register and the distractors are too easily eliminated by length/obviousness. Real SPM Moral MCQs tend to use tighter Baku phrasing and more balanced distractors.",
+    "student_view": "The answer is obvious because 'freedom of religion' is the only option that matches the headscarf, and the explanation just restates the stem—it doesn't teach me how to eliminate the other three. The wording 'most directly infringed upon' feels like a textbook sentence, not an SPM stem.",
+    "fixes": [
+     "Rewrite the stem in Baku SPM register: 'Apakah hak asasi yang paling terjejas dalam situasi di atas?' or English equivalent 'Which human right is most affected in the situation above?'",
+     "Make distractors more plausible by using rights that could also be argued (e.g. right to education, right to expression, right to equality) rather than property and privacy which are clearly irrelevant.",
+     "Add a second sentence to the stimulus that creates genuine ambiguity (e.g. the headscarf is also a cultural symbol) so the item tests analysis rather than simple matching."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "81859745-ae62-4a38-9f7d-1fff9d0aa14b",
+   "subject": "Pendidikan Moral",
+   "topic": "Hak Asasi Manusia",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan situasi di atas, hak asasi manusia manakah yang paling tepat untuk melindungi Ali?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 objective (MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 3,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a valid stimulus-based MCQ, but 'paling tepat' plus a single obvious keyword match ('menyuarakan pendapat' → 'kebebasan bersuara') makes it recall, not analysis. Real SPM Moral items usually test application of a nilai or hak with a tighter distractor set.",
+    "student_view": "This is too easy — I just match 'suara' to 'bersuara' without thinking, so it doesn't train me to discriminate between closely related rights. The distractors are obviously wrong and the explanation just restates the stem, so I learn nothing about how marks are actually awarded.",
+    "fixes": [
+     "Replace 'paling tepat' with a command that forces discrimination, e.g. 'Hak manakah yang paling sesuai dan mengapa penolakan sekolah itu boleh dipertikaikan?' — or keep MCQ but make two distractors genuinely arguable (e.g. hak untuk mendapat pendidikan vs hak kebebasan bersuara) so the student must weigh the situation.",
+     "Rewrite the stimulus to include a detail that creates tension between two rights (e.g. Ali's speech disrupts a class), so the 'best' answer requires analysis rather than keyword matching.",
+     "Upgrade the explanation to model mark-scheme reasoning: state why the key is correct in terms of the definition of the right, and explicitly why each distractor fails on the facts, not just on a label."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "9336d27e-ca81-43d4-b86d-6cfb02ddf924",
+   "subject": "Pendidikan Moral",
+   "topic": "Nilai Kemanusiaan",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Manakah nilai kemanusiaan yang paling sesuai untuk ditunjukkan oleh Ali dalam situasi tersebut?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 objective (MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 4,
+     "student_realism": 3
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stimulus-and-option structure is plausible for Moral Paper 1, but 'paling sesuai' with a single clean key makes it a near-recall item, not the analysing task it claims. Real SPM Moral MCQs usually test a value against a dilemma where two options are defensible, forcing discrimination.",
+    "student_view": "Empati is obviously right the moment I read 'kesusahan' — I don't have to weigh anything, so this teaches me nothing about the trap options SPM sets. Also 'paling sesuai' is vague; I'd want the stem to pin down what Ali is actually deciding.",
+    "fixes": [
+     "Rewrite the stem to force a judgement, e.g. 'Ali terus membantu warga emas itu tanpa diminta. Nilai yang mendasari tindakan Ali ialah...' so the key follows from the action, not the word 'kesusahan'.",
+     "Replace weak distractors (Kejujuran, Kesabaran) with values that genuinely compete in this scenario, e.g. 'Belas kasihan' vs 'Empati' vs 'Tanggungjawab', so the student must distinguish definitions.",
+     "Drop the KBAT 'Menganalisis' claim or upgrade the item to a two-step inference (compare two responses by Ali and identify the value difference)."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "4771c8b7-0e7a-475f-8c29-5f9cbeedbd30",
+   "subject": "Pendidikan Moral",
+   "topic": "Nilai Kemanusiaan",
+   "language": "English",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Which human value is Ahmad demonstrating in the scenario?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 objective (SPM Form 4-5 KSSM)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 3,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a plausible SPM-style stimulus, but the item collapses to a single keyword match ('helps' = compassion) with no real analysis, and the distractors are not the misconception-based options an examiner would set. It reads like a textbook exercise, not a Lembaga Peperiksaan objective item.",
+    "student_view": "I can answer this in two seconds by matching 'helps' to 'compassion' — there is nothing to analyse, so it teaches me nothing about how SPM tests nilai. The distractors are too obviously wrong (nobody would pick Patience), so it does not train me to discriminate between close values like kasih sayang vs. belas kasihan vs. tanggungjawab.",
+    "fixes": [
+     "Replace the weak distractors with values that genuinely compete in this scenario (e.g. Tanggungjawab, Kasih sayang, Belas kasihan, Kerjasama) so the student must justify why compassion is the best fit.",
+     "Make the stimulus require analysis: add a second conflicting cue (e.g. Ahmad also stays back to help the classmate find a lost assignment, or the classmate had earlier ignored Ahmad) so the value must be inferred, not keyword-matched.",
+     "Align the wording with SPM Baku register and command style — e.g. 'Based on the situation, which value is most clearly demonstrated by Ahmad?' — and drop the chatty explanation that simply restates the stem."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "c96bd732-f276-41ee-86d8-2384d6a7e3cc",
+   "subject": "Pendidikan Moral",
+   "topic": "Patriotisme",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Berdasarkan situasi di atas, tindakan mana yang paling menggambarkan semangat patriotisme?",
+   "flags": [
+    "no recognisable SPM command word in the stem"
+   ],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 objective (SPM Form 4-5 KSSM)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 4,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 3,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a reasonable stimulus but the options are transparently wrong and the key is a near-verbatim restatement of the stem, so it tests reading, not moral reasoning. Real SPM Moral MCQs use tighter, plausible distractors and avoid answer-by-length or answer-by-copying.",
+    "student_view": "The correct answer is just the stem copied back and it is the longest option, so I can score without knowing patriotism; the three wrong options are obviously bad, so it does not teach me to discriminate between close moral choices.",
+    "fixes": [
+     "Replace the three weak distractors with plausible but less patriotic alternatives (e.g., buying local only when cheaper, joining the clean-up only for the certificate, posting about the campaign without participating) so the key is not the only 'good' option.",
+     "Shorten and balance option lengths so the key is not the longest and does not repeat the stem wording verbatim.",
+     "Raise the demand to true 'menganalisis' by asking which action best reflects patriotism and why, or by making two options both positive but differing in scope (community vs national economy), so students must weigh, not just spot the good deed."
+    ],
+    "kbat_claim_ok": false
+   }
+  },
+  {
+   "row_id": "ba459c16-9603-47b1-b059-560a1ce305ba",
+   "subject": "Pendidikan Moral",
+   "topic": "Integriti",
+   "language": "Bahasa Melayu",
+   "form_level": 4,
+   "type": "mcq",
+   "question": "Apakah tindakan yang paling menunjukkan integriti dalam situasi ini?",
+   "flags": [],
+   "critique": {
+    "closest_spm_paper": "Pendidikan Moral 1225/1 Paper 1 objective (MCQ)",
+    "confidence": "medium",
+    "scores": {
+     "paper_format_fit": 3,
+     "command_words_and_wording": 3,
+     "cognitive_demand": 2,
+     "syllabus_precision": 4,
+     "distractors_or_markscheme": 2,
+     "marks_vs_effort": 4,
+     "student_realism": 2
+    },
+    "would_appear_in_spm": "with edits",
+    "teacher_verdict": "The stem is a bare one-line stimulus and the distractors are cartoonishly wrong, so the item tests recognition of an obviously good act rather than moral reasoning. Real SPM Moral MCQs use a richer situation and distractors that are all defensible-sounding but differ in the value applied.",
+    "student_view": "B, C and D are so obviously bad that I can answer without knowing integriti — the answer is also the longest option, which is a giveaway. It would not teach me to discriminate between two plausible integrity-based actions, which is what the real paper does.",
+    "fixes": [
+     "Lengthen the stimulus to 2-3 sentences with a genuine dilemma (e.g. dompet mengandungi wang dan kad pengenalan rakan sekelas yang pernah bermusuhan dengannya) so the choice is between competing values.",
+     "Replace B, C and D with plausible but flawed integrity-related actions (e.g. serahkan kepada guru disiplin tanpa menyemak pemilik, umumkan di media sosial, simpan sehingga pemilik datang menuntut) so all options sound moral.",
+     "Balance option lengths and avoid making the key the longest; phrase the stem as 'Apakah tindakan yang paling selaras dengan nilai integriti?' to match SPM command style."
+    ],
+    "kbat_claim_ok": false
+   }
+  }
+ ]
+}
