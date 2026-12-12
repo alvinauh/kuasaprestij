@@ -14,6 +14,7 @@ import {
   School,
   Trophy,
   Gamepad2,
+  CheckCheck,
   ClipboardList,
   ChevronDown,
   Sparkles,
@@ -55,9 +56,11 @@ import { AssignmentsPanel } from "@/components/teacher/AssignmentsPanel";
 import { AiControllerPanel } from "@/components/teacher/AiControllerPanel";
 import { CommandCentrePanel } from "@/components/teacher/CommandCentrePanel";
 import { useAuth } from "@/lib/auth";
+import { fetchReviewStats } from "@/services/api";
 import { cn } from "@/lib/utils";
 import { OfflineAppCard } from "@/components/OfflineAppCard";
 import { WrongAnswersDropdown } from "@/components/teacher/WrongAnswersDropdown";
+import { BADGE_LABEL, ReviewQueuePanel } from "@/components/teacher/ReviewQueuePanel";
 import { ClassRosterPanel } from "@/components/teacher/ClassRosterPanel";
 import { SupportTaskPreview } from "@/components/teacher/SupportTaskPreview";
 
@@ -70,7 +73,7 @@ function saveClass(id: string) {
   try { localStorage.setItem(INSIGHTS_CLASS_KEY, id); } catch { /* storage blocked: not remembered */ }
 }
 
-const TEACHER_TABS = ["ai", "insights", "classrooms", "assignments", "centre"] as const;
+const TEACHER_TABS = ["ai", "insights", "classrooms", "assignments", "centre", "review"] as const;
 type TeacherTab = (typeof TEACHER_TABS)[number];
 
 export const Route = createFileRoute("/teacher")({
@@ -92,6 +95,10 @@ function TeacherDashboard() {
   const { t, lang } = useI18n();
   const { profile, signOut } = useAuth();
   const navigate = useNavigate();
+  const [badge, setBadge] = useState<keyof typeof BADGE_LABEL | null>(null);
+  useEffect(() => {
+    fetchReviewStats().then((r) => setBadge(r.badge)).catch(() => undefined);
+  }, []);
 
   // Landing on the teacher dashboard means they're back in teacher mode — clear
   // the "view as student" swap so the student routes bounce them here again.
@@ -282,7 +289,10 @@ const [activeStudents, setActiveStudents] = useState<string>("-");
           <div className="flex min-w-0 items-center gap-3">
             <div className="min-w-0">
               <h1 className="font-display text-lg font-bold tracking-tight sm:text-xl">{t.teacherDashboard}</h1>
-              <p className="truncate text-xs text-muted-foreground">{profile?.school ? `${profile.school} · ${t.schoolMeta}` : t.schoolMeta}</p>
+              <p className="truncate text-xs text-muted-foreground">
+                {profile?.school ? `${profile.school} · ${t.schoolMeta}` : t.schoolMeta}
+                {badge && <span className="ml-2 rounded-full bg-amber-500/20 px-2 py-0.5 font-semibold text-amber-300">{BADGE_LABEL[badge]}</span>}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2">
@@ -340,6 +350,7 @@ const [activeStudents, setActiveStudents] = useState<string>("-");
             { key: "insights", label: "Insights", icon: LayoutDashboard },
             { key: "classrooms", label: "My Classrooms", icon: School },
             { key: "assignments", label: "Assigned Tasks", icon: ClipboardList },
+            { key: "review", label: "Review Questions", icon: CheckCheck },
           ] as const).map(({ key, label, icon: Icon }) => (
             <button
               key={key}
@@ -365,6 +376,8 @@ const [activeStudents, setActiveStudents] = useState<string>("-");
           <ClassroomsPanel />
         ) : tab === "assignments" ? (
           <AssignmentsPanel />
+        ) : tab === "review" ? (
+          <ReviewQueuePanel />
         ) : (
         <>
         {/* Insights header with manual refresh — insights are cached for 24h to

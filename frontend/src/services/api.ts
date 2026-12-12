@@ -2563,3 +2563,62 @@ export async function awardClassroomScore(
   if (!res.ok) throw new Error(typeof data?.detail === "string" ? data.detail : `Couldn't save the score (${res.status})`);
   return data as StudentScore;
 }
+
+// ── Teacher review queue ────────────────────────────────────────────────────
+export interface ReviewItem {
+  anchor_id: string;
+  q_hash: string;
+  subject: string;
+  topic: string;
+  form_level: number | null;
+  language: string | null;
+  item: {
+    question: string;
+    stimulus?: string | null;
+    options?: string[] | null;
+    correct_answer?: string | null;
+    why_correct?: string | null;
+    question_type?: string | null;
+    kbat_level?: string | null;
+  };
+}
+export interface ReviewStats {
+  mine: { approve: number; fix: number; reject: number; total: number; approved_pct: number | null };
+  all: { total: number; approved_pct: number | null };
+  mine_this_month: number;
+  reviewers: number;
+  badge: "reviewer" | "champion_candidate" | "champion" | null;
+}
+
+export async function fetchReviewQueue(subject?: string, limit = 10): Promise<{ remaining: number; items: ReviewItem[] }> {
+  const qs = new URLSearchParams({ limit: String(limit) });
+  if (subject) qs.set("subject", subject);
+  const res = await fetch(`${BASE_URL}/teacher/review_queue?${qs}`, { headers: await authHeader(), cache: "no-store" });
+  if (!res.ok) throw new ApiResponseError(res.status);
+  return res.json();
+}
+
+export async function submitReview(body: {
+  anchor_id: string;
+  q_hash: string;
+  action: "approve" | "fix" | "reject";
+  reason?: string;
+  edits?: Record<string, unknown>;
+}): Promise<void> {
+  const res = await fetch(`${BASE_URL}/teacher/review_question`, {
+    method: "POST",
+    headers: { ...(await authHeader()), "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    let detail = "";
+    try { detail = (await res.json()).detail ?? ""; } catch { /* no body */ }
+    throw new Error(detail || `Review failed (${res.status})`);
+  }
+}
+
+export async function fetchReviewStats(): Promise<ReviewStats> {
+  const res = await fetch(`${BASE_URL}/teacher/review_stats`, { headers: await authHeader(), cache: "no-store" });
+  if (!res.ok) throw new ApiResponseError(res.status);
+  return res.json();
+}

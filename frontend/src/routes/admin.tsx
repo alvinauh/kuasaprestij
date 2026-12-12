@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, type AppRole } from "@/lib/auth";
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminConsole,
 });
 
-type Tab = "users" | "classrooms" | "errors" | "leaderboard" | "monitor" | "quality" | "ai";
+type Tab = "users" | "classrooms" | "errors" | "leaderboard" | "monitor" | "quality" | "ai" | "zones";
 
 interface UserRow {
   id: string;
@@ -119,6 +119,7 @@ function AdminConsole() {
     { key: "monitor", label: "Platform", icon: Activity },
     { key: "quality", label: "Feedback Quality", icon: MessagesSquare },
     { key: "ai", label: "AI Personalization", icon: Brain },
+    { key: "zones", label: "Zones", icon: School },
   ];
 
   return (
@@ -189,6 +190,7 @@ function AdminConsole() {
         {tab === "monitor" && <MonitorPanel />}
         {tab === "quality" && <FeedbackQualityPanel />}
         {tab === "ai" && <AiPersonalizationPanel />}
+        {tab === "zones" && <ZonesPanel />}
       </main>
     </div>
   );
@@ -1523,5 +1525,146 @@ function AiPersonalizationPanel() {
         )}
       </section>
     </div>
+  );
+}
+
+// ── Zones: de-identified school / zone view for the KSTI pilot ──────────────
+interface ZoneRow { zone: string; schools: number; teachers: number; students: number | string; active_students: number | string; answers: number | string; reviews: number; reviewers: number }
+interface ZoneSchoolRow extends Omit<ZoneRow, "schools"> { school: string }
+
+function ZonesPanel() {
+  const [data, setData] = useState<{ zones: ZoneRow[]; schools: ZoneSchoolRow[] } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [days, setDays] = useState(30);
+  const [kpis, setKpis] = useState<Record<string, number | string | null> | null>(null);
+  const [teachers, setTeachers] = useState<{ id: string; full_name: string | null }[]>([]);
+  const [certId, setCertId] = useState("");
+  const [certPct, setCertPct] = useState("");
+
+  useEffect(() => {
+    adminFetch("/admin/ksti_kpis").then((r) => (r.ok ? r.json() : null)).then(setKpis).catch(() => undefined);
+    supabase.from("profiles").select("id,full_name").eq("role", "teacher").then(({ data }) => setTeachers(data ?? []));
+  }, []);
+
+  const certify = async (revoke: boolean) => {
+    if (!certId) return;
+    const res = await adminFetch("/admin/champion_certification", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: certId, agreement_pct: certPct ? Number(certPct) : null, revoke }),
+    });
+    if (res.ok) {
+      const r = await adminFetch("/admin/ksti_kpis");
+      if (r.ok) setKpis(await r.json());
+    } else setError("Could not save the certification.");
+  };
+
+  const load = useCallback(async () => {
+    setError(null);
+    try {
+      const res = await adminFetch(`/admin/zone_summary?days=${days}`);
+      if (!res.ok) throw new Error(String(res.status));
+      setData(await res.json());
+    } catch {
+      setError("Could not load the zone summary.");
+    }
+  }, [days]);
+
+  useEffect(() => { void load(); }, [load]);
+
+  const setZone = async (school: string, current: string) => {
+    const zone = window.prompt(`Zone for "${school}" (blank clears it)`, current === "(unassigned)" ? "" : current);
+    if (zone === null) return;
+    const res = await adminFetch("/admin/school_zone", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ school, zone }),
+    });
+    if (res.ok) void load();
+    else setError("Could not save the zone.");
+  };
+
+  const th = "px-3 py-2 text-left text-xs font-semibold text-muted-foreground";
+  const td = "px-3 py-2 text-sm";
+  return (
+    <section className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-muted-foreground">
+          No student names. Student counts under 5 are masked. Click a school's zone to change it.
+        </p>
+        <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="rounded-md border border-border bg-background px-2 py-1 text-sm">
+          <option value={7}>Last 7 days</option>
+          <option value={30}>Last 30 days</option>
+          <option value={90}>Last 90 days</option>
+        </select>
+      </div>
+      {error && <p className="text-sm text-red-400">{error}</p>}
+      {kpis && (
+        <div className="space-y-3 rounded-xl border border-border bg-card p-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {([
+              ["Teachers active (7 d)", kpis.teacher_weekly_active_pct == null ? "–" : `${kpis.teacher_weekly_active_pct}% (${kpis.teachers_active_7d}/${kpis.teachers_total})`],
+              ["Champions certified", kpis.champions_certified],
+              ["Reviewed this month", kpis.questions_reviewed_this_month],
+              ["Bank reviewed", kpis.bank_reviewed_pct == null ? "–" : `${kpis.bank_reviewed_pct}%`],
+              ["Approved as-is", kpis.approved_without_correction_pct == null ? "–" : `${kpis.approved_without_correction_pct}%`],
+              ["Median alert → action", kpis.median_alert_to_action_hours == null ? "–" : `${kpis.median_alert_to_action_hours} h`],
+            ] as const).map(([label, v]) => (
+              <div key={label}>
+                <p className="text-xl font-bold">{v ?? "–"}</p>
+                <p className="text-[11px] text-muted-foreground">{label}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            Alerts tracked: {kpis.alerts_tracked} ({kpis.alerts_acted} acted, {kpis.alerts_open} open). {String(kpis.note ?? "")}
+          </p>
+          <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-3 text-sm">
+            <span className="text-xs font-semibold">Certify champion:</span>
+            <select value={certId} onChange={(e) => setCertId(e.target.value)} className="rounded-md border border-border bg-background px-2 py-1">
+              <option value="">Choose a teacher</option>
+              {teachers.map((t) => <option key={t.id} value={t.id}>{t.full_name || t.id.slice(0, 8)}</option>)}
+            </select>
+            <input value={certPct} onChange={(e) => setCertPct(e.target.value.replace(/\D/g, "").slice(0, 3))} placeholder="Agreement %" className="w-28 rounded-md border border-border bg-background px-2 py-1" />
+            <button onClick={() => void certify(false)} disabled={!certId} className="rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white disabled:opacity-50">Certify</button>
+            <button onClick={() => void certify(true)} disabled={!certId} className="rounded-full border border-border px-3 py-1 text-xs disabled:opacity-50">Revoke</button>
+          </div>
+        </div>
+      )}
+      {!data ? (
+        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+      ) : (
+        <>
+          <div className="overflow-x-auto rounded-xl border border-border bg-card">
+            <table className="w-full">
+              <thead><tr><th className={th}>Zone</th><th className={th}>Schools</th><th className={th}>Teachers</th><th className={th}>Students</th><th className={th}>Active</th><th className={th}>Answers</th><th className={th}>Reviews</th><th className={th}>Reviewers</th></tr></thead>
+              <tbody>
+                {data.zones.map((z) => (
+                  <tr key={z.zone} className="border-t border-border/60">
+                    <td className={`${td} font-medium`}>{z.zone}</td><td className={td}>{z.schools}</td><td className={td}>{z.teachers}</td><td className={td}>{z.students}</td><td className={td}>{z.active_students}</td><td className={td}>{z.answers}</td><td className={td}>{z.reviews}</td><td className={td}>{z.reviewers}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="overflow-x-auto rounded-xl border border-border bg-card">
+            <table className="w-full">
+              <thead><tr><th className={th}>School</th><th className={th}>Zone</th><th className={th}>Teachers</th><th className={th}>Students</th><th className={th}>Active</th><th className={th}>Answers</th><th className={th}>Reviews</th></tr></thead>
+              <tbody>
+                {data.schools.map((s) => (
+                  <tr key={s.school} className="border-t border-border/60">
+                    <td className={td}>{s.school}</td>
+                    <td className={td}>
+                      <button onClick={() => void setZone(s.school, s.zone)} className="underline decoration-dotted">{s.zone}</button>
+                    </td>
+                    <td className={td}>{s.teachers}</td><td className={td}>{s.students}</td><td className={td}>{s.active_students}</td><td className={td}>{s.answers}</td><td className={td}>{s.reviews}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </section>
   );
 }

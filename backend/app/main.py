@@ -2825,6 +2825,7 @@ async def _refresh_insights_cache():
         try:
             print("[teacher_insights] refreshing cache...")
             data = await _compute_insights()
+            await _record_triage_alerts(data)
             _INSIGHTS_CACHE["data"] = data
             _INSIGHTS_CACHE["cached_at"] = _time.time()
             _save_insights_cache()
@@ -2844,12 +2845,27 @@ _SCOPED_INSIGHTS: dict = {}
 _scoped_insights_locks: dict = {}
 
 
+async def _record_triage_alerts(data: dict) -> None:
+    """Remember when each (student, topic) was first flagged, for the alert-to-action KPI.
+    Existing rows are left alone, so the time is the first refresh that saw the flag."""
+    try:
+        rows = {(f["student_id"], f["topic"]) for f in (data or {}).get("flagged_students") or []
+                if f.get("student_id") and f.get("topic")}
+        if rows:
+            await asyncio.to_thread(lambda: supabase.table("triage_alerts").upsert(
+                [{"student_id": a, "topic": b} for a, b in rows],
+                on_conflict="student_id,topic", ignore_duplicates=True).execute())
+    except Exception as e:
+        print(f"[triage_alerts] record failed: {e}")
+
+
 async def _refresh_scoped_insights(key: str, ids: set):
     lock = _scoped_insights_locks.setdefault(key, asyncio.Lock())
     async with lock:
         try:
             data = await _compute_insights(ids, roster=True)
             _SCOPED_INSIGHTS[key] = {"data": data, "cached_at": _time.time(), "ids": frozenset(ids)}
+            await _record_triage_alerts(data)
         except Exception as e:
             print(f"[teacher_insights] scoped refresh failed for {key}: {e}")
 
@@ -3756,6 +3772,120 @@ async def teacher_student_wrong_answers(student_id: str, limit: int = 20,
             .order("created_at", desc=True).limit(max(1, min(limit, 50))).execute()
     )
     return {"questions": res.data or []}
+
+
+# ── Teacher review queue (KSTI champions programme) ─────────────────────────
+_REVIEW_EDITABLE = ("question", "stimulus", "options", "correct_answer", "why_correct")
+
+
+def _q_hash(q: dict) -> str:
+    return hashlib.sha1(f"{q.get('question','')}\x1f{q.get('correct_answer','')}".encode()).hexdigest()[:16]
+
+
+class ReviewQuestionRequest(BaseModel):
+    anchor_id: str
+    q_hash: str
+    action: str  # approve | fix | reject
+    reason: Optional[str] = Field(default=None, max_length=500)
+    edits: Optional[Dict[str, object]] = None
+
+
+@app.get("/teacher/review_queue")
+async def teacher_review_queue(subject: Optional[str] = None, form_level: Optional[int] = None,
+                               limit: int = 10, teacher_uid: str = Depends(_teacher_auth)):
+    """A random sample of cached bank questions nobody has reviewed yet."""
+    def _load():
+        q = supabase.table("topic_anchors").select("id,subject,topic,form_level,language,question_bank") \
+            .not_.is_("question_bank", "null")
+        if subject:
+            q = q.eq("subject", subject)
+        if form_level:
+            q = q.eq("form_level", form_level)
+        return q.execute().data or []
+    rows = await asyncio.to_thread(_load)
+    pool = []
+    for r in rows:
+        bank = r.get("question_bank")
+        if not isinstance(bank, list):
+            continue
+        for item in bank:
+            if isinstance(item, dict) and item.get("question") and not item.get("review"):
+                pool.append({"anchor_id": r["id"], "subject": r["subject"], "topic": r["topic"],
+                             "form_level": r.get("form_level"), "language": r.get("language"),
+                             "q_hash": _q_hash(item),
+                             "item": {k: item.get(k) for k in ("question", "stimulus", "options", "correct_answer",
+                                                               "why_correct", "question_type", "kbat_level")}})
+    random.shuffle(pool)
+    return {"remaining": len(pool), "items": pool[:max(1, min(limit, 25))]}
+
+
+@app.post("/teacher/review_question")
+async def teacher_review_question(req: ReviewQuestionRequest, teacher_uid: str = Depends(_teacher_auth)):
+    """Approve, fix or reject one cached question. Rejected questions leave the bank."""
+    if req.action not in ("approve", "fix", "reject"):
+        raise HTTPException(400, "action must be approve, fix or reject")
+    if req.action == "reject" and not (req.reason or "").strip():
+        raise HTTPException(400, "Say why the question is rejected.")
+    row = (await asyncio.to_thread(lambda: supabase.table("topic_anchors").select("question_bank")
+           .eq("id", req.anchor_id).limit(1).execute())).data
+    if not row or not isinstance(row[0].get("question_bank"), list):
+        raise HTTPException(404, "Question set not found")
+    bank = row[0]["question_bank"]
+    idx = next((i for i, it in enumerate(bank) if isinstance(it, dict) and _q_hash(it) == req.q_hash), None)
+    if idx is None:
+        raise HTTPException(409, "That question changed or was already reviewed. Reload the queue.")
+    before = dict(bank[idx])
+    stamp = {"status": "approved" if req.action == "approve" else "fixed", "by": teacher_uid,
+             "at": datetime.now(timezone.utc).isoformat()}
+    after = None
+    if req.action == "reject":
+        bank.pop(idx)
+    else:
+        item = dict(before)
+        if req.action == "fix":
+            edits = {k: v for k, v in (req.edits or {}).items() if k in _REVIEW_EDITABLE}
+            if not edits:
+                raise HTTPException(400, "No edits supplied")
+            item.update(edits)
+            opts = item.get("options")
+            if isinstance(opts, list) and opts:
+                opts = [str(o).strip() for o in opts]
+                if len(opts) < 2 or len(set(o.lower() for o in opts)) != len(opts) or "" in opts:
+                    raise HTTPException(400, "Options must be distinct and not empty")
+                if str(item.get("correct_answer", "")).strip() not in opts:
+                    raise HTTPException(400, "The correct answer must match one of the options")
+                item["options"] = opts
+                if isinstance(item.get("distractor_rationale"), dict):
+                    item["distractor_rationale"] = {k: v for k, v in item["distractor_rationale"].items() if k in opts}
+        item["review"] = stamp
+        bank[idx] = item
+        after = item
+    await asyncio.to_thread(lambda: supabase.table("topic_anchors").update({"question_bank": bank})
+                            .eq("id", req.anchor_id).execute())
+    await asyncio.to_thread(lambda: supabase.table("question_reviews").insert({
+        "anchor_id": req.anchor_id, "q_hash": req.q_hash, "reviewer_id": teacher_uid, "action": req.action,
+        "reason": (req.reason or None), "before": before, "after": after}).execute())
+    return {"ok": True, "action": req.action}
+
+
+@app.get("/teacher/review_stats")
+async def teacher_review_stats(teacher_uid: str = Depends(_teacher_auth)):
+    """Reviewer counts and the share approved with no correction (the KPI in the KSTI paper)."""
+    rows = (await asyncio.to_thread(lambda: supabase.table("question_reviews")
+            .select("reviewer_id,action,created_at").limit(10000).execute())).data or []
+    def _agg(rs):
+        n = {a: sum(1 for r in rs if r["action"] == a) for a in ("approve", "fix", "reject")}
+        tot = sum(n.values())
+        return {**n, "total": tot, "approved_pct": round(100 * n["approve"] / tot) if tot else None}
+    mine = [r for r in rows if r["reviewer_id"] == teacher_uid]
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    n_mine = len(mine)
+    certified = bool((await asyncio.to_thread(lambda: supabase.table("champion_certifications")
+                      .select("user_id").eq("user_id", teacher_uid).limit(1).execute())).data)
+    badge = "champion" if certified else "champion_candidate" if n_mine >= 50 else "reviewer" if n_mine >= 10 else None
+    return {"mine": _agg(mine), "all": _agg(rows), "badge": badge,
+            "mine_this_month": len([r for r in mine if str(r["created_at"]).startswith(month)]),
+            "reviewers": len({r["reviewer_id"] for r in rows})}
 
 
 @app.get("/teacher/tasks")
@@ -5043,6 +5173,189 @@ async def admin_monitor(_admin: str = Depends(require_admin)):
 # ---------------------------------------------------------------------------
 # Platform insights — aggregated product signals from event_logs + mastery
 # ---------------------------------------------------------------------------
+
+# ── De-identified zone / school view for KSTI (admin only) ──────────────────
+_ZONE_MIN_CELL = 5  # counts below this are shown as "<5" (k-anonymity)
+
+
+def _paged(make_query, page: int = 1000, cap: int = 100000) -> list:
+    out: list = []
+    while len(out) < cap:
+        chunk = make_query().range(len(out), len(out) + page - 1).execute().data or []
+        out += chunk
+        if len(chunk) < page:
+            break
+    return out
+
+
+class SchoolZoneRequest(BaseModel):
+    school: str = Field(min_length=1, max_length=200)
+    zone: str = Field(default="", max_length=80)  # empty clears the zone
+
+
+@app.put("/admin/school_zone")
+async def admin_set_school_zone(req: SchoolZoneRequest, _admin: str = Depends(require_admin)):
+    school, zone = req.school.strip(), req.zone.strip()
+    if zone:
+        await asyncio.to_thread(lambda: supabase.table("school_zones").upsert(
+            {"school": school, "zone": zone, "updated_at": datetime.now(timezone.utc).isoformat()},
+            on_conflict="school").execute())
+    else:
+        await asyncio.to_thread(lambda: supabase.table("school_zones").delete().eq("school", school).execute())
+    return {"ok": True}
+
+
+@app.get("/admin/zone_summary")
+async def admin_zone_summary(days: int = 30, _admin: str = Depends(require_admin)):
+    """Per school and per zone: teachers, students, active students, answers and question reviews.
+    No names. Student counts under 5 are masked."""
+    days = max(1, min(days, 365))
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    profiles = await asyncio.to_thread(lambda: _paged(lambda: supabase.table("profiles").select("id,role,school").order("id")))
+    zones = {r["school"]: r["zone"] for r in (await asyncio.to_thread(
+        lambda: supabase.table("school_zones").select("school,zone").execute())).data or []}
+    events = await asyncio.to_thread(lambda: _paged(
+        lambda: supabase.table("event_logs").select("student_id").gte("created_at", since).order("id")))
+    reviews = await asyncio.to_thread(lambda: _paged(
+        lambda: supabase.table("question_reviews").select("reviewer_id,action").order("id")))
+
+    school_of = {p["id"]: (p.get("school") or "").strip() or "(no school set)" for p in profiles}
+    answers: Dict[str, int] = {}
+    for e in events:
+        answers[e["student_id"]] = answers.get(e["student_id"], 0) + 1
+
+    schools: Dict[str, dict] = {}
+    def _s(name: str) -> dict:
+        return schools.setdefault(name, {"school": name, "zone": zones.get(name) or "(unassigned)",
+                                         "teachers": 0, "students": 0, "active_students": 0,
+                                         "answers": 0, "reviews": 0, "reviewers": set()})
+    for p in profiles:
+        sc = _s(school_of[p["id"]])
+        if p["role"] == "student":
+            sc["students"] += 1
+            if p["id"] in answers:
+                sc["active_students"] += 1
+                sc["answers"] += answers[p["id"]]
+        elif p["role"] == "teacher":
+            sc["teachers"] += 1
+    for r in reviews:
+        sc = _s(school_of.get(r["reviewer_id"], "(no school set)"))
+        sc["reviews"] += 1
+        sc["reviewers"].add(r["reviewer_id"])
+
+    def _mask(n: int):
+        return "<5" if 0 < n < _ZONE_MIN_CELL else n
+
+    zone_rows: Dict[str, dict] = {}
+    for sc in schools.values():
+        z = zone_rows.setdefault(sc["zone"], {"zone": sc["zone"], "schools": 0, "teachers": 0, "students": 0,
+                                              "active_students": 0, "answers": 0, "reviews": 0, "reviewers": 0})
+        z["schools"] += 1
+        for k in ("teachers", "students", "active_students", "answers", "reviews"):
+            z[k] += sc[k]
+        z["reviewers"] += len(sc["reviewers"])
+    out_schools = [{**{k: v for k, v in sc.items() if k != "reviewers"}, "reviewers": len(sc["reviewers"]),
+                    "students": _mask(sc["students"]), "active_students": _mask(sc["active_students"]),
+                    "answers": sc["answers"] if sc["students"] >= _ZONE_MIN_CELL else "<5 students"}
+                   for sc in schools.values()]
+    out_schools.sort(key=lambda r: (r["zone"], r["school"]))
+    out_zones = []
+    for z in sorted(zone_rows.values(), key=lambda r: r["zone"]):
+        small = z["students"] < _ZONE_MIN_CELL
+        out_zones.append({**z, "students": _mask(z["students"]), "active_students": _mask(z["active_students"]),
+                          "answers": "<5 students" if small else z["answers"]})
+    return {"days": days, "zones": out_zones, "schools": out_schools}
+
+
+# ── KSTI KPIs + champion certification (admin) ──────────────────────────────
+class CertifyRequest(BaseModel):
+    user_id: str
+    agreement_pct: Optional[int] = Field(default=None, ge=0, le=100)
+    revoke: bool = False
+
+
+@app.put("/admin/champion_certification")
+async def admin_certify_champion(req: CertifyRequest, admin_uid: str = Depends(require_admin)):
+    if req.revoke:
+        await asyncio.to_thread(lambda: supabase.table("champion_certifications").delete().eq("user_id", req.user_id).execute())
+    else:
+        await asyncio.to_thread(lambda: supabase.table("champion_certifications").upsert(
+            {"user_id": req.user_id, "certified_by": admin_uid, "agreement_pct": req.agreement_pct,
+             "certified_at": datetime.now(timezone.utc).isoformat()}, on_conflict="user_id").execute())
+    return {"ok": True}
+
+
+@app.get("/admin/ksti_kpis")
+async def admin_ksti_kpis(_admin: str = Depends(require_admin)):
+    """The pilot KPIs from the KSTI paper, computed from live data."""
+    import statistics
+    now = datetime.now(timezone.utc)
+    month = now.strftime("%Y-%m")
+    certs = await asyncio.to_thread(lambda: supabase.table("champion_certifications").select("user_id").execute())
+    cert_ids = [c["user_id"] for c in certs.data or []]
+    reviews = await asyncio.to_thread(lambda: _paged(
+        lambda: supabase.table("question_reviews").select("reviewer_id,action,created_at").order("id")))
+    bank_rows = await asyncio.to_thread(lambda: _paged(
+        lambda: supabase.table("topic_anchors").select("question_bank").not_.is_("question_bank", "null").order("id")))
+    total_q = reviewed_q = 0
+    for r in bank_rows:
+        for it in (r.get("question_bank") or []) if isinstance(r.get("question_bank"), list) else []:
+            if isinstance(it, dict) and it.get("question"):
+                total_q += 1
+                reviewed_q += 1 if it.get("review") else 0
+    n = len(reviews)
+    approved = sum(1 for r in reviews if r["action"] == "approve")
+
+    alerts = await asyncio.to_thread(lambda: _paged(lambda: supabase.table("triage_alerts").select("student_id,first_flagged_at").order("student_id")))
+    since = min((a["first_flagged_at"] for a in alerts), default=None)
+    tasks = await asyncio.to_thread(lambda: _paged(
+        lambda: supabase.table("assigned_tasks").select("student_id,assigned_at").gte("assigned_at", since).order("assigned_at"))) if since else []
+    by_student: Dict[str, list] = {}
+    for t in tasks:
+        by_student.setdefault(t["student_id"], []).append(t["assigned_at"])
+    hours, open_n = [], 0
+    for a in alerts:
+        flagged = datetime.fromisoformat(a["first_flagged_at"].replace("Z", "+00:00"))
+        acts = [datetime.fromisoformat(x.replace("Z", "+00:00")) for x in by_student.get(a["student_id"], [])]
+        later = [x for x in acts if x >= flagged]
+        if later:
+            hours.append((min(later) - flagged).total_seconds() / 3600)
+        else:
+            open_n += 1
+    # Teacher weekly active: chatted with the AI controller, reviewed a question, or had a task
+    # assigned to one of their students (tasks carry no teacher id, so go through classrooms).
+    week_ago = (now - timedelta(days=7)).isoformat()
+    teachers = {p["id"] for p in await asyncio.to_thread(lambda: _paged(
+        lambda: supabase.table("profiles").select("id").eq("role", "teacher").order("id")))}
+    active: set = set()
+    chats = await asyncio.to_thread(lambda: _paged(lambda: supabase.table("teacher_chat")
+            .select("teacher_id").eq("role", "user").gte("created_at", week_ago).order("created_at")))
+    active |= {c["teacher_id"] for c in chats}
+    active |= {r["reviewer_id"] for r in reviews if str(r["created_at"]) >= week_ago}
+    recent_tasks = await asyncio.to_thread(lambda: _paged(lambda: supabase.table("assigned_tasks")
+            .select("student_id").gte("assigned_at", week_ago).order("assigned_at")))
+    if recent_tasks:
+        t_students = {t["student_id"] for t in recent_tasks}
+        cls = await asyncio.to_thread(lambda: _paged(lambda: supabase.table("classrooms").select("id,teacher_id").order("id")))
+        owner = {c["id"]: c["teacher_id"] for c in cls}
+        members = await asyncio.to_thread(lambda: _paged(
+            lambda: supabase.table("classroom_members").select("classroom_id,student_id").order("classroom_id")))
+        active |= {owner.get(m["classroom_id"]) for m in members if m["student_id"] in t_students}
+    active &= teachers
+    return {
+        "teachers_total": len(teachers), "teachers_active_7d": len(active),
+        "teacher_weekly_active_pct": round(100 * len(active) / len(teachers)) if teachers else None,
+        "champions_certified": len(cert_ids),
+        "questions_reviewed_this_month": sum(1 for r in reviews if str(r["created_at"]).startswith(month)),
+        "questions_reviewed_total": n,
+        "bank_reviewed_pct": round(100 * reviewed_q / total_q, 1) if total_q else None,
+        "bank_size": total_q,
+        "approved_without_correction_pct": round(100 * approved / n) if n else None,
+        "alerts_tracked": len(alerts), "alerts_acted": len(hours), "alerts_open": open_n,
+        "median_alert_to_action_hours": round(statistics.median(hours), 1) if hours else None,
+        "note": "Alert time = first refresh that flagged the student (tracking began 2026-12-11); action = first task assigned afterwards.",
+    }
+
 
 @app.get("/admin/ai_personalization")
 async def admin_ai_personalization(_: str = Depends(require_admin)):
